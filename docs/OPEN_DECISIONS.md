@@ -1,0 +1,43 @@
+# Offene Architektur- und Produktentscheidungen
+
+Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entschieden. Sicherheitsrelevante Vorschläge siehe [`SECURITY.md`](SECURITY.md), akzeptierte Grenzen siehe [`ARCHITECTURE_BASELINE.md`](ARCHITECTURE_BASELINE.md).
+
+## Fachmodell und Speicherung
+
+- Fachliches Pee-, Identitäts-, Metadaten- und Zustandsmodell; Interoperabilität und Versionierung.
+- Lokale Persistenztechnologie, Migrationen, Speichergrenzen, Retention sowie Verhalten von OS-/Cloud-Backups.
+- Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Zeit-/Standortgenauigkeit.
+- Gültigkeitsnachweise: Format, Aussteller, Laufzeit, Erneuerung, Offline-Nutzung und manipulierte Gerätezeit.
+- KeepAlive-Intervalle, Toleranzfristen, Offline-/Gerätewechselverhalten und Wiederherstellung.
+- Löschung, Tombstones (Vorschlag), Widerrufspropagation, Löschbestätigungen (Vorschlag) und Grenzen nicht erreichbarer Clients.
+- Replikationsfaktoren, Speicherfristen/-limits, Auswahl geeigneter Peers; Umsetzung muss ADR-029 respektieren.
+
+## Identität, Sicherheit und Kommunikation
+
+- Identitäts- und Authentifizierungsmodell, Autorisierung, Empfänger- und Sichtbarkeitsmodell.
+- Kryptografische Identitäten, Signaturen, E2E-Verschlüsselung, Schlüsselverwaltung, Austausch, Gerätewechsel und Wiederherstellung.
+- Konkrete sichere Protokolle und Verfahren; keine eigenen Algorithmen.
+- P2P-Technologie, Peer Discovery, Identifikatoren, Verbindung, NAT Traversal, Hintergrundkommunikation und Plattforminteroperabilität.
+- Relay-Strategie, Verfügbarkeit, Vertrauen, Missbrauchsresistenz und Sicherstellung, dass keine zentrale Inhaltsdatenbank entsteht.
+- Integritätsprüfung und Validierung kopierter Inhalte.
+
+## Backend, Datenschutz und Betrieb
+
+- Backend-Sprache, Framework, Datenbank, API, Hosting, Skalierung, Betrieb und Authentifizierungsinfrastruktur.
+- Exakte zulässige Metadaten, Aufbewahrung, Zugriff, Protokollierung, Löschung und Datenschutzfolgen.
+- Zentrales Peer-Verzeichnis: Identifikatoren, Erreichbarkeitsdaten, Aktualisierung und minimale Disclosure.
+- Missbrauchsprävention, Moderation, Meldungen, Blockierung und sichere Konfliktbehandlung.
+- Standortberechtigungen, Genauigkeit, Zugriffsradius, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen.
+- KeepAlive- und Gültigkeitsfristen einschließlich ADR-028; historische Fristen sind nicht überliefert.
+
+## Plattform und Produkt
+
+- Android-Technologie und gemeinsame plattformübergreifende Core-Implementierung.
+- Native UI-Umsetzung je Plattform, gemeinsame Datenformate und Kompatibilitätsregeln.
+- Barrierefreiheit, internationale Formate, Offline-Erlebnis und Datenschutztexte.
+- Soziale Funktionen: Freundschaften, Gruppen, Kontakte, Follower und Privatsphäre.
+- Benachrichtigungstrigger, Häufigkeit, Opt-in, Hintergrundmechanismen und Schutz vor Engagement-Manipulation.
+
+## Diskutierte Vorschläge – nicht beschlossen
+
+Tombstones, digitale Signaturen, kryptografische Identitäten, Löschbestätigungen regelkonformer Clients und aggregierte Überwachung von Löschvorgängen sind zu bewertende Vorschläge. Konkrete Schlüsselverwaltung, Kryptografie, Replikationsstrategie und Gültigkeitsintervalle sind ebenfalls nicht festgelegt. Entscheidungen benötigen Sicherheits-/Datenschutzbewertung, nachvollziehbare Begründung und gegebenenfalls ein Proposed ADR.

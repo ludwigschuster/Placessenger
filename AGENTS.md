@@ -1,0 +1,40 @@
+# Arbeitsregeln für Entwicklungsagenten
+
+Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie ergänzt die maßgeblichen Produkt- und Architekturquellen; sie autorisiert keine Implementierung außerhalb eines konkreten Auftrags.
+
+## Vor jeder Entwicklungsaufgabe
+
+1. Lies `AGENTS.md`, `docs/PROJECT_STATUS.md` und `docs/PRODUCT_VISION.md`.
+2. Lies die relevanten Abschnitte aus `docs/ARCHITECTURE_BASELINE.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md` und `docs/OPEN_DECISIONS.md`.
+3. Prüfe den ADR-Index in `docs/adr/README.md` und die aufgabenrelevanten akzeptierten ADRs.
+4. Ermittle Git-Root und `git status`; identifiziere und bewahre sämtliche Benutzeränderungen.
+5. Trenne implementierte, simulierte, geplante und berichtete, aber nicht verifizierte Eigenschaften. Erfinde keine Anforderungen.
+6. Erkenne Konflikte mit akzeptierten Entscheidungen und frage vor einer Änderung nach Freigabe.
+
+## Implementierung und Architektur
+
+- Ändere nur den beauftragten Umfang; bevorzuge kleine, nachvollziehbare Änderungen.
+- Erhalte bestehende Funktionalität; vermeide unnötiges Refactoring und externe Abhängigkeiten.
+- Trenne UI, Fachlogik und Infrastruktur; berücksichtige Testbarkeit, Swift Concurrency, Thread Safety, Datenschutz, Sicherheit, Barrierefreiheit und mobile Hintergrundgrenzen.
+- Verwende native iOS-Komponenten, sofern sinnvoll. Verändere Branding nicht ohne Auftrag.
+- Akzeptierte ADRs und akzeptierte Einträge in `ARCHITECTURE_BASELINE.md` sind verbindlich. Ändere sie nicht stillschweigend. Neue weitreichende Entscheidungen sind als Proposed zu dokumentieren und mit dem Projektinhaber abzustimmen.
+- Behandle offene Technologien nicht als beschlossen. Die Produktphilosophie hat Vorrang.
+
+## Schutz von Xcode-Projekt und Deployment
+
+- Keine unnötigen Änderungen an Xcode-Projektdateien. Prüfe zuerst das konkrete Format; setze niemals `project.pbxproj` voraus. Erhalte das Format und verwende kompatible Konfigurationsmechanismen.
+- Vermeide großflächige Text-Ersetzungen. Ändere Projektdateien nur, wenn der konkrete Auftrag dies erfordert.
+- Unmittelbar nach jeder Projektkonfigurationsänderung `xcodebuild -list -project <Projektpfad>` ausführen und danach die betroffene Build-Konfiguration prüfen. Schlägt die Prüfung fehl, keine weiteren Aufgaben beginnen. Eigene fehlerhafte Änderungen nur gezielt und ohne Überschreiben anderer Änderungen rückgängig machen; bei wiederholten Fehlern abbrechen und transparent berichten.
+- Bundle Identifier, Signing Team, Provisioning, Entitlements, Xcode-Cloud-Workflows, App-Store-Connect-Konfiguration, App-Icons, Gerätefamilien, Versionen/Buildnummern und Export-Compliance-Einstellungen sind geschützt. Ohne ausdrücklichen Auftrag nicht ändern.
+- Der aktuelle Prototyp hat laut Repository-Prüfung keine eigene Kryptografie; Export Compliance ist dennoch erneut zu prüfen, sobald Verschlüsselung, Kryptografie-Bibliotheken oder Peer-to-Peer-Kommunikation hinzukommen.
+
+## Tests, Git und Deployment
+
+- Prüfe relevante Builds und Tests. Dokumentiere exakt die ausgeführten Befehle und deren Ergebnis. Ein Build beweist keine fachliche Korrektheit; ein Archive beweist keine Apple-Validierung.
+- Behaupte keine nicht ausgeführten Tests, Builds, Validierungen oder TestFlight-Distributionen. Dokumentiere Fehler und verbleibende Risiken. Keine Lösungsschleifen ohne neue Erkenntnisse.
+- Überschreibe keine uncommitteten Änderungen. Keine destruktiven Git-Befehle, automatischen Commits, Pushes, Merges, Force-Pushes oder Deployments ohne ausdrückliche Freigabe.
+- Verändere Signing- oder Xcode-Cloud-Konfigurationen nicht ohne Auftrag; starte keine TestFlight-Distribution eigenständig.
+
+## Nach jeder Aufgabe
+
+Berichte über geänderte Dateien, Umfang, tatsächliche Testergebnisse und Build-Status, relevante Architekturentscheidungen, offene Punkte und Risiken, nicht ausgeführte Prüfungen sowie Abweichungen. Aktualisiere `docs/PROJECT_STATUS.md` bei einer tatsächlichen Änderung des Projektstands; andere Dokumente nur bei inhaltlicher Änderung.

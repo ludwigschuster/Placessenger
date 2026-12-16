@@ -1,0 +1,40 @@
+# Architekturgrundlagen (maßgebliche akzeptierte Entscheidungen)
+
+Dieses Dokument hält vom Projektinhaber bestätigte Produkt-/Architekturentscheidungen fest. **Accepted** bedeutet akzeptierte fachliche Grundlage, nicht implementiert und nicht automatisch eine technische Detailentscheidung. Historisch eindeutig zugeordnete Beschlüsse stehen zusätzlich als rekonstruierte ADRs in [`adr/`](adr/README.md). Unbekannte ADR-Titel oder Inhalte werden nicht erfunden.
+
+## Akzeptierte, nummerierte Grundlagen
+
+- **ADR-001 – Projektname (Accepted):** Projekt und Produkt heißen Placessenger; Verbindung von realen Orten und digitalen Nachrichten.
+- **ADR-002 – Zielplattformen (Accepted):** iOS und Android. Der aktuelle Code ist nativ Swift/SwiftUI für iOS; dies legt Android-Technik oder gemeinsame Core-Technologie nicht fest.
+- **ADR-003 – Ortsgebundene Kommunikation (Accepted):** Pees sind an reale geografische Orte gebunden. Entfernung, Genauigkeit, Zugriffsradius und Sichtbarkeit sind offen.
+- **ADR-004 – Dezentrale Inhaltspeicherung (Accepted):** Inhalte werden ausschließlich auf Teilnehmergeräten gespeichert; kein zentrales Backend als dauerhafter oder temporärer Inhaltspeicher. Lokale Persistenz sowie Betriebssystem-/Cloud-Backups sind offen.
+- **ADR-005 – Zentrales Metadatenverzeichnis (Accepted):** Backend darf Metadaten und Verwaltungsinformationen verwalten, nicht Nachrichteninhalte. Ursprünglich erwogen: Standort, Zeitstempel, Benutzername/Autorenreferenz. Zulässige Felder und Schema müssen noch bestimmt werden.
+- **ADR-006 – Bewusster Inhaltsabruf (Accepted):** Inhalte werden erst nach bewusster Benutzerinteraktion abgerufen; durch ADR-029 weiter eingeschränkt.
+- **ADR-007 – Soziale Vernetzung (Accepted):** Vernetzung ist vorgesehen. Freundschaften, Gruppen, Follower, Kontakte und Sichtbarkeit sind offen.
+- **ADR-008 – Standortbasierte Benachrichtigungen (Accepted, konzeptionell):** grundsätzlich vorgesehen; Trigger, Frequenz, Berechtigungen und Hintergrundmechanik offen, keine manipulative Nutzung.
+- **ADR-009 – Ende-zu-Ende-Verschlüsselung (Proposed):** wurde vorgeschlagen, ist kein akzeptierter technischer Beschluss. Identität, Schlüsselverwaltung, Austausch, Empfänger/Berechtigungen, Protokolle, lokale Verschlüsselung und Wiederherstellung offen.
+- **ADR-010 – Übertragungsprotokoll (Open):** P2P-Technologie offen; Interoperabilität, NAT Traversal, Mobil-Erreichbarkeit, Hintergrundausführung, Relay, Energie und Sicherheit untersuchen. Relays dürfen keine zentrale Inhaltsdatenbank entstehen lassen.
+- **ADR-011 – Mobile Implementierung (Open/teilweise konkretisiert):** Plattformen akzeptiert; iOS heute Swift/SwiftUI. Android-/Cross-Platform- und Core-Strategie offen.
+- **ADR-012 – Backend-Technologie (Open):** Sprache, Framework, Datenbank, API, Hosting, Authentifizierung, Skalierung und Betrieb nicht beschlossen.
+- **ADR-013 – Dezentrale Replikation (Accepted):** Kopien auf mehreren Teilnehmergeräten können Verfügbarkeit erhöhen; durch ADR-029 nur nach bewusstem Abruf. Faktor, Dauer, Grenzen und Peer-Wahl offen.
+- **ADR-014 – Inhaltsabruf von anderen Geräten (Accepted):** Abruf darf von einem anderen geeigneten Gerät mit zulässiger Kopie kommen, nicht ausschließlich vom Autorengerät. Peer-Auswahl, Autorisierung, Integrität und Validierung offen.
+- **ADR-015 – Globaler Kill Switch/Widerruf (Accepted):** Autor kann eigenen Pee widerrufen; regelkonforme Clients sollen Widerruf durchsetzen. Keine Garantie gegen externe/manipulierte Kopien.
+- **ADR-016 – Zentrale Gültigkeitsverwaltung (Accepted):** Backend darf Gültigkeit/Alive-Verwaltung prüfen, aber keine Inhalte speichern. `isAlive` ist kein festgelegtes Schema; mit zeitlich befristeten Nachweisen abstimmen.
+- **ADR-017 – Synchronisierte Löschung (Accepted):** regelkonforme Geräte sollen widerrufene/ungültige Kopien unzugänglich machen oder löschen. Offline-Verzögerungen und Gültigkeitsfristen berücksichtigen; keine absolute Garantie für Screenshots, Backups oder manipulierte Clients.
+- **ADR-029 – Passive Replikation (Accepted, verbindlich):** keine ungefragten vollständigen Downloads oder Hintergrundreplikation fremder Pees. Replikation erst nach bewusster Interaktion; Metadaten-Discovery kann separat stattfinden. Konkretisiert ADR-006 und begrenzt ADR-013.
+- **ADR-030 / Product Principle 001 – Real Life (inhaltlich Accepted; ID war Vorschlag):** echtes Leben, Bewegung, Entdeckung und Begegnung stehen im Mittelpunkt; Smartphone ist Werkzeug. Die drei deutschen Leitgedanken aus [`PRODUCT_VISION.md`](PRODUCT_VISION.md) sind maßgeblich. *Real Life First* bleibt interner Arbeitstitel, kein öffentlicher Claim.
+
+## Weitere akzeptierte Grundlagen ohne gesicherte historische ADR-Nummer
+
+Die folgenden Punkte sind akzeptiert, aber ihre Zuordnung zu Nummern 018–028 ist nicht sicher rekonstruierbar:
+
+- **Zentrales Peer-Verzeichnis:** Backend findet geeignete Peers über nur notwendige Metadaten; IDs, Erreichbarkeit, Datenschutz, Aktualisierung und Verbindung offen.
+- **Author KeepAlive:** Autor erhält Gültigkeit; Ausbleiben soll automatischen Widerruf auslösen. Intervalle, Toleranz, Offline, Gerätewechsel, Identitätswiederherstellung und Authentifizierung offen.
+- **Zeitlich begrenzte Gültigkeitsnachweise:** sollen unbegrenzte Nutzung lokaler Kopien ohne gültigen Nachweis verhindern. Format, Aussteller, Signatur, Laufzeit, Erneuerung, Ablauf und Gerätezeit offen.
+- **Grenzen der Datenhoheit:** regelkonforme Clients setzen Widerruf um; absolute Löschung außerhalb kontrollierter App technisch nicht zusicherbar.
+
+Historisch sind ADR-020, ADR-022 und ADR-023 als Accepted bekannt; konkrete Titel und Inhalte fehlen. Mit ADR-028 verknüpfte konkrete Fristen sind offen. Keine Rekonstruktion oder Neunummerierung ohne Projektinhaber.
+
+## Vorschläge ohne Beschluss
+
+Tombstones, Signaturen, kryptografische Identitäten, Löschbestätigungen regelkonformer Clients, aggregierte Löschüberwachung, konkrete Schlüsselverfahren/-protokolle, konkrete Replikationsstrategien und Gültigkeitsintervalle sind Vorschläge zur Prüfung, nicht implementierte oder beschlossene Details. Siehe [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) und [`SECURITY.md`](SECURITY.md).
