@@ -34,6 +34,10 @@
 - Ergänze geeignete Tests für das geänderte Verhalten. Führe verfügbare Builds und Tests aus und berichte transparent über Ergebnisse, Fehler und nicht durchgeführte Prüfungen.
 - Xcode-Projektdateien und Deployment-Konfiguration sind besonders geschützt: Dateiformat erhalten, unnötige Änderungen vermeiden und nach jeder beauftragten Projektkonfigurationsänderung unmittelbar `xcodebuild -list` sowie die betroffene Konfiguration validieren. Benutzeränderungen, Signing, Bundle-ID, Provisioning, Xcode Cloud, App-Icons, Gerätefamilien, Versionen und Export Compliance nicht ohne Auftrag verändern.
 - Lege keine Zugangsdaten, privaten Schlüssel oder Tokens im Repository ab.
+- Bei neuer oder wesentlich geänderter Kryptografie, Schlüsselverwaltung, Netzwerkverschlüsselung, Signaturen, Authentifizierungsprotokollen oder Kryptografie-Abhängigkeiten einschließlich transitiver und P2P-Bibliotheken Apple Export Compliance prüfen und den Projektinhaber bei möglicher Bewertungsänderung aktiv informieren. Der Hinweis umfasst Funktion, Bibliotheksversion, Algorithmen/Zweck, betroffene Plattformen/Release, bisherige Deklaration, Fragebogenempfehlung, nötige Info.plist-Änderungen, Nachweise, Apple-Quellen und Unsicherheiten; siehe `docs/SECURITY.md`.
+- Bei möglicherweise veränderter Compliance vor TestFlight-Upload oder Veröffentlichung die Bestätigung des Projektinhabers einholen. Keine eigenmächtige Deklaration oder Änderung von Info.plist-Werten; die letzte bestätigte Bewertung mit geprüftem Commit beziehungsweise Build in `docs/SECURITY.md` dokumentieren.
+- Git-Commits folgen `type(scope): concise description` auf Englisch. Wesentliche Implementierungen erhalten einen aussagekräftigen Body mit Motivation, Änderungen, Auswirkungen, relevanten ADRs, tatsächlichen und ausstehenden Prüfungen, Einschränkungen und gegebenenfalls Migrations-/Deployment-Schritten; kleine eindeutige Änderungen dürfen nur eine Überschrift haben. Keine generischen Beschreibungen, unbelegten Behauptungen oder unnötigen Dateilisten; Autorenschaft und Co-Author-Metadaten erhalten. Details und Beispiele stehen in `docs/DEVELOPMENT.md`.
+- Veröffentlichte Historie nicht umschreiben, kein Force-Push oder eigenmächtiges Rebase. Bei erforderlicher Abnahme vorher kein Commit oder Merge; danach nur ausdrücklich beauftragte Schritte ausführen und überprüfen.
 
 ## Sprache und Kommunikation
 
@@ -42,5 +46,6 @@
 - Halte Benutzeroberflächentexte für die spätere Lokalisierung vom fachlichen Code getrennt; berücksichtige dabei den bestehenden Projektstand.
 - Nenne bei relevanten Änderungen die betroffenen ADRs, Annahmen, offenen Fragen und Auswirkungen. Mache kenntlich, wenn etwas nicht überprüft werden konnte.
 - Wenn der Projektinhaber ausschließlich eine Analyse oder einen Abgleich ohne Codeänderungen beauftragt, ändere keine Projektdateien.
+- Ein Entwicklungsauftrag ist nicht allein durch Implementierung und Tests abgeschlossen. Berichte ausdrücklich Branch, Implementierungs-, Test-, Commit-, Merge- und Push-Status, Sauberkeit des Arbeitsbaums und gegebenenfalls ausstehende Abnahme. Vor dem nächsten Auftrag muss der Ausgangsstand gesichert und nachvollziehbar sein.
 
 Vollständige übergreifende Regeln stehen in `AGENTS.md`; pfadspezifische Regeln stehen in `.github/instructions/`.

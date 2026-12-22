@@ -28,7 +28,8 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 - Vermeide großflächige Text-Ersetzungen. Ändere Projektdateien nur, wenn der konkrete Auftrag dies erfordert.
 - Unmittelbar nach jeder Projektkonfigurationsänderung `xcodebuild -list -project <Projektpfad>` ausführen und danach die betroffene Build-Konfiguration prüfen. Schlägt die Prüfung fehl, keine weiteren Aufgaben beginnen. Eigene fehlerhafte Änderungen nur gezielt und ohne Überschreiben anderer Änderungen rückgängig machen; bei wiederholten Fehlern abbrechen und transparent berichten.
 - Bundle Identifier, Signing Team, Provisioning, Entitlements, Xcode-Cloud-Workflows, App-Store-Connect-Konfiguration, App-Icons, Gerätefamilien, Versionen/Buildnummern und Export-Compliance-Einstellungen sind geschützt. Ohne ausdrücklichen Auftrag nicht ändern.
-- Der aktuelle Prototyp hat laut Repository-Prüfung keine eigene Kryptografie; Export Compliance ist dennoch erneut zu prüfen, sobald Verschlüsselung, Kryptografie-Bibliotheken oder Peer-to-Peer-Kommunikation hinzukommen.
+- Bei erstmaliger Einführung oder relevanter Änderung von Kryptografie, Schlüsselverwaltung, Netzwerkverschlüsselung, Signaturen, Authentifizierungsprotokollen oder Kryptografie-Abhängigkeiten einschließlich transitiver und P2P-Bibliotheken die Apple Export Compliance erneut prüfen. Den Projektinhaber bei möglicher Bewertungsänderung aktiv über Funktion, Bibliotheksversion, Algorithmen/Zweck, Plattformen/Release, bisherige Deklaration, empfohlene Fragebogenantwort, gegebenenfalls Info.plist-Änderung, Nachweise, Apple-Quellen und Unsicherheiten informieren; Details und zuletzt bestätigte Bewertung siehe `docs/SECURITY.md`.
+- Bei möglicherweise veränderter Compliance vor TestFlight-Upload oder App-Store-Veröffentlichung die Bestätigung des Projektinhabers einholen. Weder Compliance-Deklarationen noch Info.plist-Werte eigenmächtig ändern.
 
 ## Tests, Git und Deployment
 
@@ -36,7 +37,12 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 - Behaupte keine nicht ausgeführten Tests, Builds, Validierungen oder TestFlight-Distributionen. Dokumentiere Fehler und verbleibende Risiken. Keine Lösungsschleifen ohne neue Erkenntnisse.
 - Überschreibe keine uncommitteten Änderungen. Keine destruktiven Git-Befehle, automatischen Commits, Pushes, Merges, Force-Pushes oder Deployments ohne ausdrückliche Freigabe.
 - Verändere Signing- oder Xcode-Cloud-Konfigurationen nicht ohne Auftrag; starte keine TestFlight-Distribution eigenständig.
+- Commit-Überschriften nach `type(scope): concise description` auf Englisch formulieren; geeignete Typen und Scopes stehen in `docs/DEVELOPMENT.md`. Keine generischen Beschreibungen; Autorenschaft und Co-Author-Metadaten korrekt erhalten.
+- Wesentliche Implementierungs-Commits benötigen einen aussagekräftigen englischen Body: soweit relevant Motivation, Änderungen, Auswirkungen, ADRs, tatsächlich ausgeführte und ausstehende Prüfungen, Einschränkungen sowie Migrations-/Deployment-Schritte. Kleine eindeutige Änderungen dürfen nur eine aussagekräftige Überschrift haben. Keine unbelegten Behauptungen oder unnötigen Dateilisten.
+- Veröffentlichte Commits nicht umschreiben; kein Force-Push und kein eigenmächtiges Rebase veröffentlichter Historie.
 
 ## Nach jeder Aufgabe
 
-Berichte über geänderte Dateien, Umfang, tatsächliche Testergebnisse und Build-Status, relevante Architekturentscheidungen, offene Punkte und Risiken, nicht ausgeführte Prüfungen sowie Abweichungen. Aktualisiere `docs/PROJECT_STATUS.md` bei einer tatsächlichen Änderung des Projektstands; andere Dokumente nur bei inhaltlicher Änderung.
+Berichte über geänderte Dateien, Umfang, tatsächliche Testergebnisse und Build-Status, relevante Architekturentscheidungen, offene Punkte und Risiken, nicht ausgeführte Prüfungen sowie Abweichungen. Nenne ausdrücklich Branch, Implementierungs-, Test-, Commit-, Merge- und Push-Status, Sauberkeit des Arbeitsbaums und gegebenenfalls ausstehende Abnahme. Code und Tests allein schließen einen Auftrag nicht automatisch ab.
+
+Wenn Abnahme erforderlich ist, vorher weder committen noch mergen. Nach ausdrücklicher Abnahme beauftragte Commit-, Merge- und Push-Schritte kontrolliert ausführen und prüfen; jeder Schritt benötigt die jeweilige Freigabe. Vor einem neuen Entwicklungsauftrag muss der Ausgangsstand gesichert und nachvollziehbar sein. Aktualisiere `docs/PROJECT_STATUS.md` bei einer tatsächlichen Änderung des Projektstands; andere Dokumente nur bei inhaltlicher Änderung.

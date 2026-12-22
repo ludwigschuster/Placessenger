@@ -39,6 +39,14 @@ Das Xcode-Projekt besitzt kein XCTest-/UI-Testtarget; der Scheme-Testabschnitt a
 
 Feature-Branches und kleine, prüfbare Änderungen bevorzugen. Commit, Push, Pull Request und Merge nur nach jeweiliger Freigabe. Remote-Branch-Protection und Repository-Policies sind aus dem lokalen Arbeitsbaum nicht verifizierbar.
 
+### Commit-Standard und Auftragsabschluss
+
+Commit-Überschriften sind englisch und folgen `type(scope): concise description`. Geeignete Typen sind `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `perf` und `security`; mögliche Scopes sind `ios`, `android`, `backend`, `domain`, `persistence`, `map`, `infra`, `security`, `docs` und `repo`. Die Überschrift beschreibt den tatsächlichen Inhalt; generische Meldungen wie `Update files` oder `Fix stuff` sind ungeeignet.
+
+Jeder wesentliche Implementierungs-Commit enthält zusätzlich einen aussagekräftigen englischen Body. Er beschreibt, soweit relevant, Ausgangssituation/Motivation, Änderungen und technische Auswirkungen, akzeptierte ADRs, tatsächlich erfolgreiche Tests/Builds, nicht ausgeführte Prüfungen, bekannte Einschränkungen und gegebenenfalls Migrations- oder Deployment-Schritte. Keine unbelegten Behauptungen und keine unnötigen Dateiaufzählungen. Für kleine, eindeutig verständliche Änderungen kann eine aussagekräftige Überschrift genügen. Autorenschaft und vorhandene Co-Author-Metadaten bleiben korrekt; veröffentlichte Commits werden nicht umgeschrieben, Force-Push und eigenmächtiges Rebase veröffentlichter Historie sind ausgeschlossen.
+
+Ein Entwicklungsauftrag ist nicht automatisch mit Code und Tests abgeschlossen. Der Abschlussbericht nennt Branch, Implementierungs-, Test-, Commit-, Merge- und Push-Status, Sauberkeit des Arbeitsbaums und gegebenenfalls ausstehende Abnahme. Ist Abnahme erforderlich, erfolgt vorher kein Commit oder Merge; danach werden ausdrücklich beauftragte Schritte kontrolliert ausgeführt und überprüft. Vor dem nächsten Entwicklungsauftrag muss der Ausgangsstand gesichert und nachvollziehbar sein.
+
 ## Backend-Foundation
 
 Go `1.27.5` ist für die technische Foundation festgelegt; PostgreSQL/PostGIS und Compose-Konfiguration sowie Architektureinschränkungen stehen in [`infra/README.md`](../infra/README.md). Go-Build, Tests, Konfiguration und Endpunkte sind in [`backend/README.md`](../backend/README.md) beschrieben. Die VS-Code-Tasks `Backend: Test`, `Backend: Build`, `Backend: Compose config`, `Backend: Container build`, `Backend: Start`, `Backend: Stop`, `Backend: Logs` und `Backend: Healthcheck` setzen lokal verfügbare Programme voraus; der Healthcheck-Task verwendet den Standardport 8080. Go- und Swift-Erweiterungen sind nur Empfehlungen, keine nachgewiesenen Installationen. Keine Container-, Datenbank- oder Synology-Validierung ohne tatsächlichen Lauf behaupten.
