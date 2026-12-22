@@ -14,7 +14,7 @@ Visual Studio Code mit GitHub Copilot ist die zentrale Agentenumgebung; Xcode un
 
 Das Projekt benötigt eine Xcode-Version, die das vorhandene `project.xcproj`-Format und die aktuellen Build-Einstellungen versteht. Verifizierte Toolchain bei der Migration: Xcode 27.3. Projektdatei: `ios/Placessenger.xcodeproj/project.xcproj`; Scheme und Target: `Placessenger`; Build-Konfigurationen: Debug und Release. Die aktive Installation kann lokal abweichen.
 
-Das konfigurierte iOS Deployment Target ist 27.2 (nicht iOS 17). Gerätfamilie laut Projekt: `1,2,7`. Swift-Versionseinstellung: 5.0. Abhängigkeiten: keine Package.resolved-/Package.swift-/Podfile-/Cartfile-Datei gefunden; `Playgrounds`-Import in `ContentView.swift` muss bei Toolchain-Wechsel verifiziert werden.
+Das konfigurierte iOS Deployment Target ist 27.2 (nicht iOS 17). Gerätfamilie laut Projekt: `1,2,7`. Swift-Versionseinstellung: 5.0. Das Projekt hat kein `Package.resolved`, Podfile oder Cartfile. `ios/Package.swift` stellt ein separates SwiftPM-Testtarget für Domain-Unit-Tests bereit; `Playgrounds`-Import in `ContentView.swift` muss bei Toolchain-Wechsel verifiziert werden.
 
 ## Build und Simulator
 
@@ -31,7 +31,7 @@ Archive werden mit Scheme `Placessenger`, Konfiguration Release und Archive Acti
 
 ## Tests
 
-Im Repository wurden keine Testdateien/Testtargets gefunden. Der Scheme-Testabschnitt allein belegt keine ausführbaren Tests. Eine `iOS: Test`-Aufgabe wird erst mit geeigneten Test-Targets ergänzt. Vor neuen Tests/Targets erst Umfang und Projektmechanik prüfen; dokumentiere jeden tatsächlich ausgeführten Test.
+Das Xcode-Projekt besitzt kein XCTest-/UI-Testtarget; der Scheme-Testabschnitt allein belegt keine ausführbaren Xcode-Tests. Die fachlichen Pee-Domain-Tests laufen separat über SwiftPM: `swift test --package-path ios`. Vor Änderungen an Xcode-Testtargets zuerst Projektformat und Projektmechanik prüfen; dokumentiere jeden tatsächlich ausgeführten Test.
 
 ## Git-Workflow
 

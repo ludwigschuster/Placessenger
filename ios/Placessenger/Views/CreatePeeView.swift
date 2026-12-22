@@ -9,15 +9,17 @@ struct CreatePeeView: View {
     @State private var validity: ValidityOption = .einTag
     @State private var includeImage = false
     @State private var didSave = false
+    @State private var showSaveError = false
+    @State private var saveError = ""
 
     private var canSave: Bool {
-        !title.trimmed.isEmpty && !message.trimmed.isEmpty && !didSave
+        !message.trimmed.isEmpty && !didSave
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Titel") {
+                Section("Titel (optional)") {
                     TextField("Ein kurzer Titel", text: $title)
                 }
 
@@ -26,11 +28,13 @@ struct CreatePeeView: View {
                         .lineLimit(4...10)
                 }
 
-                Section("Ort") {
-                    Label(MockData.demoLocationName, systemImage: "mappin.and.ellipse")
+                Section {
+                    Label("\(MockData.demoLocationName) (Demo)", systemImage: "mappin.and.ellipse")
                     Text(String(format: "Demo-Koordinaten: %.4f, %.4f", MockData.demoLatitude, MockData.demoLongitude))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } footer: {
+                    Text("Es wird weder dein aktueller Standort ermittelt noch dauerhaft gespeichert.")
                 }
 
                 Section {
@@ -42,12 +46,16 @@ struct CreatePeeView: View {
                     Text("Bildupload ist noch nicht implementiert. Der Platzhalter zeigt nur die Funktion.")
                 }
 
-                Section("Gültigkeit") {
+                Section {
                     Picker("Dauer", selection: $validity) {
                         ForEach(ValidityOption.allCases) { option in
                             Text(option.label).tag(option)
                         }
                     }
+                } header: {
+                    Text("Gültigkeit (Demo)")
+                } footer: {
+                    Text("Die Frist ist simuliert und keine freigegebene Produktregel.")
                 }
 
                 Section {
@@ -76,28 +84,38 @@ struct CreatePeeView: View {
                 }
             }
             .animation(.snappy, value: didSave)
+            .alert("Demo-Pee nicht erstellt", isPresented: $showSaveError) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(saveError)
+            }
         }
     }
 
     private func save() {
-        store.addOwnPee(
-            title: title.trimmed,
-            message: message.trimmed,
-            validity: validity,
-            hasImagePlaceholder: includeImage
-        )
-        didSave = true
+        do {
+            try store.addSimulatedOwnPee(
+                title: title.trimmed,
+                message: message.trimmed,
+                validity: validity,
+                hasImagePlaceholder: includeImage
+            )
+            didSave = true
 
-        Task {
-            try? await Task.sleep(for: .milliseconds(1_200))
-            dismiss()
+            Task {
+                try? await Task.sleep(for: .milliseconds(1_200))
+                dismiss()
+            }
+        } catch {
+            saveError = "Der Demo-Vorgang ist fehlgeschlagen: \(error)"
+            showSaveError = true
         }
     }
 }
 
 private struct SavedBanner: View {
     var body: some View {
-        Label("Pee hinterlassen", systemImage: "checkmark.circle.fill")
+        Label("Demo-Pee erstellt", systemImage: "checkmark.circle.fill")
             .font(.headline)
             .foregroundStyle(Brand.accent)
             .padding(.horizontal, 24)

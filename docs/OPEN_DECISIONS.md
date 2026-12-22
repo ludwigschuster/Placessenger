@@ -4,9 +4,9 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Fachmodell und Speicherung
 
-- Fachliches Pee-, Identitäts-, Metadaten- und Zustandsmodell; Interoperabilität und Versionierung.
+- Plattformübergreifendes Feld-/Serialisierungsformat und Versionierung des in ADR-032 festgelegten Domain Models; Discovery-Metadatenprojektion und Identität über die Installationsgrenze hinaus.
 - Lokale Persistenztechnologie, Migrationen, Speichergrenzen, Retention sowie Verhalten von OS-/Cloud-Backups.
-- Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Zeit-/Standortgenauigkeit.
+- Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Genauigkeit von Discovery-Geodaten.
 - Gültigkeitsnachweise: Format, Aussteller, Laufzeit, Erneuerung, Offline-Nutzung und manipulierte Gerätezeit.
 - KeepAlive-Intervalle, Toleranzfristen, Offline-/Gerätewechselverhalten und Wiederherstellung.
 - Löschung, Tombstones (Vorschlag), Widerrufspropagation, Löschbestätigungen (Vorschlag) und Grenzen nicht erreichbarer Clients.
@@ -27,7 +27,7 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 - Exakte zulässige Metadaten, Aufbewahrung, Zugriff, Protokollierung, Löschung und Datenschutzfolgen.
 - Zentrales Peer-Verzeichnis: Identifikatoren, Erreichbarkeitsdaten, Aktualisierung und minimale Disclosure.
 - Missbrauchsprävention, Moderation, Meldungen, Blockierung und sichere Konfliktbehandlung.
-- Standortberechtigungen, Genauigkeit, Zugriffsradius, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen.
+- Discovery-Radius/-Genauigkeit, Standortnachweis, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen. Die vorläufigen Qualitätsgrenzen eines Erstellungs-Fixes stehen in ADR-033; Core-Location-Integration und Validierung auf realen Geräten stehen noch aus.
 - KeepAlive- und Gültigkeitsfristen einschließlich ADR-028; historische Fristen sind nicht überliefert.
 
 ## Plattform und Produkt

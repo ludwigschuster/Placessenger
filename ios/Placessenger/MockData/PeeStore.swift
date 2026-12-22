@@ -4,53 +4,67 @@ import Observation
 /// Lokaler, sitzungsbasierter Mockdatenbestand. Keine Persistenz, keine Netzwerkkommunikation.
 @Observable
 final class PeeStore {
-    private(set) var pees: [Pee]
+    private(set) var pees: [PeePreview]
 
-    init(pees: [Pee] = MockData.seedPees()) {
+    init(pees: [PeePreview] = MockData.seedPees()) {
         self.pees = pees
     }
 
-    var ownPees: [Pee] {
+    var ownPees: [PeePreview] {
         pees.filter(\.isOwn).sorted { $0.createdAt > $1.createdAt }
     }
 
-    func pee(withID id: UUID) -> Pee? {
+    func pee(withID id: PeeID) -> PeePreview? {
         pees.first { $0.id == id }
     }
 
     @discardableResult
-    func addOwnPee(
+    func addSimulatedOwnPee(
         title: String,
         message: String,
         validity: ValidityOption,
         hasImagePlaceholder: Bool,
         now: Date = .now
-    ) -> Pee {
-        // Leichter Versatz, damit mehrere eigene Pees nicht exakt übereinanderliegen.
-        let offset = Double(pees.filter(\.isOwn).count) * 0.0003
-        let pee = Pee(
-            id: UUID(),
-            title: title,
-            message: message,
+    ) throws -> PeePreview {
+        let origin = try GeoLocation(
+            latitude: MockData.demoLatitude,
+            longitude: MockData.demoLongitude,
+            capturedAt: now,
+            horizontalAccuracyMeters: 8
+        )
+        let metadata = PeeMetadata(
+            authorID: MockData.localAuthorID,
+            origin: origin,
+            publishedAt: now,
+            title: title
+        )
+        let content = try PeeContent(text: message)
+        let pee = try Pee.publish(metadata: metadata, content: content)
+        let preview = PeePreview(
+            pee: pee,
             authorName: "Du",
             isOwn: true,
-            createdAt: now,
-            validUntil: now.addingTimeInterval(validity.duration),
-            revokedAt: nil,
+            demoValidUntil: now.addingTimeInterval(validity.duration),
             locationName: MockData.demoLocationName,
-            latitude: MockData.demoLatitude + offset,
-            longitude: MockData.demoLongitude,
             hasImagePlaceholder: hasImagePlaceholder,
-            authorKeepAlive: .aktiv
+            authorKeepAlive: .aktiv,
+            isSimulated: true
         )
-        pees.insert(pee, at: 0)
-        return pee
+
+        pees.insert(preview, at: 0)
+        return preview
     }
 
-    func revokePee(withID id: UUID, now: Date = .now) {
-        guard let index = pees.firstIndex(where: { $0.id == id }),
-              pees[index].isOwn,
-              pees[index].revokedAt == nil else { return }
-        pees[index].revokedAt = now
+    func revokePee(withID id: PeeID, now: Date = .now) throws {
+        guard let index = pees.firstIndex(where: { $0.id == id }) else {
+            throw PeeStoreError.notFound
+        }
+
+        let revokedPee = try pees[index].pee.revoked(by: MockData.localAuthorID, at: now)
+        pees[index] = pees[index].replacingPee(revokedPee)
     }
+}
+
+enum PeeStoreError: Error {
+    case notFound
 }

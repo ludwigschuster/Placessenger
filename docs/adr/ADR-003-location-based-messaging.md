@@ -17,7 +17,7 @@ Ortsbezug fördert reale Entdeckung und Begegnung.
 Standortdaten sind sensibel und müssen minimiert und transparent behandelt werden. Heute verwendet der Prototyp feste Demo-Koordinaten, keine echte Ortung.
 
 ## Offene Fragen
-Standortgenauigkeit, Sichtbarkeit, Entfernung, Zugriffsradius, Berechtigungen und Retention.
+Discovery-Standortgenauigkeit, Sichtbarkeit, Entfernung, Zugriffsradius, Berechtigungen und Retention. Die vorläufigen Qualitätsgrenzen eines Standortfixes bei der Erstellung sind in ADR-033 festgelegt; sie bestimmen weder Discovery-Genauigkeit noch Radius.
 
 ## Verwandte ADRs
 ADR-005, ADR-008; `../OPEN_DECISIONS.md`.

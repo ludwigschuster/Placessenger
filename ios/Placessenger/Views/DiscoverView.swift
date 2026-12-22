@@ -4,9 +4,9 @@ import MapKit
 struct DiscoverView: View {
     @Environment(PeeStore.self) private var store
 
-    @State private var path: [Pee] = []
+    @State private var path: [PeePreview] = []
     @State private var cameraPosition: MapCameraPosition = .region(MockData.demoRegion)
-    @State private var selectedPee: Pee?
+    @State private var selectedPee: PeePreview?
     @State private var showCreate = false
 
     var body: some View {
@@ -14,7 +14,7 @@ struct DiscoverView: View {
             ZStack(alignment: .bottom) {
                 Map(position: $cameraPosition) {
                     ForEach(store.pees.filter { $0.status() == .gueltig }) { pee in
-                        Annotation(pee.title, coordinate: pee.coordinate, anchor: .bottom) {
+                        Annotation(pee.title ?? "Ohne Titel", coordinate: pee.coordinate, anchor: .bottom) {
                             Button {
                                 selectedPee = pee
                             } label: {
@@ -47,7 +47,7 @@ struct DiscoverView: View {
             }
             .navigationTitle("Entdecken")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: Pee.self) { pee in
+            .navigationDestination(for: PeePreview.self) { pee in
                 PeeDetailView(peeID: pee.id)
             }
             .sheet(item: $selectedPee) { pee in

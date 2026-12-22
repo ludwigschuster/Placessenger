@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Kleine Informationskarte nach dem Antippen eines Markers. Der Inhalt bleibt bis zum bewussten Öffnen verborgen.
 struct PeeInfoCard: View {
-    let pee: Pee
+    let pee: PeePreview
     let onOpen: () -> Void
 
     var body: some View {
@@ -14,8 +14,10 @@ struct PeeInfoCard: View {
                     Text(pee.authorName)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text(pee.title)
-                        .font(.title3.bold())
+                    if let title = pee.title {
+                        Text(title)
+                            .font(.title3.bold())
+                    }
                 }
 
                 Spacer(minLength: 8)
@@ -27,7 +29,7 @@ struct PeeInfoCard: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            Text("Den Inhalt siehst du erst, wenn du den Pee bewusst öffnest.")
+            Text("Demo: Den Inhalt siehst du erst, wenn du den Pee bewusst öffnest.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 

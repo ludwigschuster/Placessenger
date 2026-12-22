@@ -24,6 +24,8 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-029 | Passive Replikation | Accepted, verbindlich | [029](ADR-029-passive-replication.md) |
 | ADR-030 / Product Principle 001 | Real Life | Inhalt Accepted; ID war Vorschlag | [030](ADR-030-real-life-principle.md) |
 | ADR-031 | Monorepo und native Entwicklungsumgebung | Accepted | [031](ADR-031-monorepo-development-environment.md) |
+| ADR-032 | Pee Domain Model | Accepted | [032](ADR-032-pee-domain-model.md) |
+| ADR-033 | Standortfix-Qualität bei Pee-Erstellung | Accepted, vorläufig zu validieren | [033](ADR-033-pee-location-fix-policy.md) |
 
 ## Historische Lücken
 

@@ -57,7 +57,7 @@ Der Assistent bezeichnete dieses Prinzip zunächst als „Real Life First“ (PP
 | Anforderung | Status / Herkunft |
 |---|---|
 | Nachrichten an der aktuellen geografischen Position erstellen und an diesem Ort hinterlassen | Beschlossen (G1/G2) |
-| Andere Nutzer entdecken/lesen Nachrichten, wenn sie sich ebenfalls am Ort befinden | Beschlossen (G1/G2); Nähe/Radien noch offen |
+| Andere Nutzer entdecken Pees ortsbezogen; bereits bewusst abgerufene gültige lokale Kopien sind auch außerhalb des Orts lesbar | Ursprüngliche Ortsbindung beschlossen (G1/G2); Off-site-Lesen durch ADR-032 konkretisiert; Nähe/Radien noch offen |
 | Vernetzung von Nutzern und bewegungsabhängige Hinweise auf Pees vernetzter Nutzer | Beschlossen (G1/G2); genaue soziale Semantik offen |
 | Zunächst nur Metadaten abrufen; Inhalte erst bei bewusster Interaktion | Beschlossen (G1/G2/G5) |
 | Inhalte leben ausschließlich auf Teilnehmergeräten, auch nach Replikation; keinerlei persistente Inhaltsablage auf dem Backend, auch nicht verschlüsselt | Beschlossen (G1/G3/G6) |
@@ -131,7 +131,7 @@ flowchart TB
 - **Entscheidung:** Pee wird mit aktuellem Ort verknüpft; Leser entdecken ihn vor Ort.
 - **Begründung:** Reale Umgebung als Kommunikationsmedium; Hundeverhalten als Inspiration.
 - **Konsequenzen:** Standortmetadaten und ortsabhängige Entdeckung erforderlich; keine globale Timeline als notwendige Grundlage.
-- **Offene Fragen:** Radius, GPS-Genauigkeit, Ortung im Hintergrund, Standortnachweis, Toleranzen, Indoor-Nutzung, Verhalten beim Verlassen des Ortes und Schutz sensibler Standorte.
+- **Offene Fragen:** Discovery-Radius und -Genauigkeit, Ortung im Hintergrund, Standortnachweis, Indoor-Nutzung, Verhalten beim Verlassen des Ortes und Schutz sensibler Standorte. Qualitätsgrenzen des Erstellungsfixes stehen separat in ADR-033.
 - **Änderungen:** G6 philosophisch präzisiert; G1-Titel bleibt historisch erhalten.
 
 ### ADR-004 – Dezentrale Speicherung von Nachrichteninhalten
@@ -575,10 +575,10 @@ E1 nennt Quellen zu WebRTC, RFC 8831, libp2p, UniFFI, Apple Background Tasks/Pus
 
 | Bereich | Offene Entscheidung |
 |---|---|
-| Discovery und Geodaten | Wie nah muss Leser/Autor am Ort sein? Radius, Genauigkeit, Standortspoofing, Karten-/Listenansicht, Geoabfragen und Metadatenbudget |
-| Sichtbarkeit und Zugriff | Öffentlich, Freunde, individuell? Wer darf Metadaten sehen und Inhalte abrufen? Zugriff nach Verlassen des Ortes und auf bereits gelesene Pees? |
+| Discovery und Geodaten | Wie nah muss Leser/Autor am Ort sein? Discovery-Radius/-Genauigkeit, Standortspoofing, Karten-/Listenansicht, Geoabfragen und Metadatenbudget. Erstellungs-Fixgrenzen siehe ADR-033. |
+| Sichtbarkeit und Zugriff | Öffentlich, Freunde, individuell? Wer darf Metadaten sehen und Inhalte abrufen? Bereits lokal vorhandene gültige Kopien dürfen gemäß ADR-032 ortsunabhängig gelesen werden. |
 | Lebensdauer und Identität | Standard-Lebensdauer, individuelle Fristen, KeepAlive-Auslöser, Mehrgerätebetrieb, Gerätewechsel, Verlust und Accountlöschung |
-| Inhaltstypen | Text als Ausgangsidee; Bilder, Video, Sprache, Anhänge noch nicht entschieden; Limits und Formate offen |
+| Inhaltstypen | ADR-032 legt Text als ersten Schritt sowie Bild, Audio und Video als spätere Inhaltstypen fest; Formate, Anhänge und Limits bleiben offen |
 | Reaktionen und Antworten | Likes/Emojis/Antworten, eigene Pees oder untergeordnete Entitäten, Ortspflicht von Antworten/Kommentaren, Replikation und Widerruf dieser Inhalte |
 | Social Graph | Folgen vs. gegenseitige Freundschaft, Kontakte/Gruppen, Blockieren |
 | Replikation | Aufbewahrung, Bookmark, lokaler Speicherverbrauch, Eviction, Nutzerkontrolle, Peer-Auswahl und Löschbestätigung |
@@ -591,7 +591,7 @@ E1 nennt Quellen zu WebRTC, RFC 8831, libp2p, UniFFI, Apple Background Tasks/Pus
 
 ### 10.1 Entwicklungsstand aus ergänzendem Projektkontext
 
-K1 beschreibt lokale native Entwicklung mit Xcode/SwiftUI und Android Studio/Kotlin, GitHub Copilot Agent, Repository in GitHub sowie einen iOS-UI-Mockup in TestFlight. Die Priorisierung des Pee Domain Model ist der nächste genannte Arbeitsschritt. Dies ist Entwicklungs-/Arbeitskontext, kein Nachweis fertiger Backendfunktionen, einer fertigen Domain-Implementierung oder bereits validierter P2P-Verbindungen. Die Codebasis wurde hier nicht geprüft.
+K1 beschreibt lokale native Entwicklung mit Xcode/SwiftUI und Android Studio/Kotlin, GitHub Copilot Agent, Repository in GitHub sowie einen iOS-UI-Mockup in TestFlight. Das Domain Model gemäß ADR-032 und die vorläufige Standortfix-Policy gemäß ADR-033 sind inzwischen implementiert und lokal getestet. Core-Location-Integration, Persistenz, Backendfunktionen und P2P-Verbindungen sind damit nicht implementiert oder validiert; die Standortgrenzwerte müssen noch auf realen Geräten geprüft werden.
 
 ## 11. Implementierungsleitplanken und Umgang mit diesem Dokument
 
@@ -602,7 +602,7 @@ Für Coding-Agenten und weitere Planung:
 3. Vorschläge (auch Datenfeldnamen, Status-Enums, Verfahren, Bibliotheken, Fristen, UI und PoC-Grenzwerte) nicht eigenmächtig in festgeschriebene Architekturentscheidungen umwandeln.
 4. Vor Implementierung eines offenen Architekturthemas die konkrete Entscheidung dokumentieren und freigeben lassen; experimentelle PoCs als solche kennzeichnen.
 5. Historische ADR-Nummernkollisionen sichtbar halten. Keine Nummern umwidmen; neue ADR-Nummern erst nach explizitem Registerabgleich vergeben. Zu Statuswechseln Datum, Entscheidungsträger, Grund, Konsequenzen und betroffene ADRs festhalten.
-6. Die Baseline enthält keine vollständige Spezifikation des Pee Domain Model. Insbesondere Metadaten, Inhalt, lokales Replikat, serverseitiger Gültigkeitszustand und Transportnachrichten sind fachlich zu unterscheiden; konkrete Entitäten und Felder bleiben zu entscheiden.
+6. Das freigegebene Pee Domain Model ist in ADR-032 beschrieben; vorläufige Erstellungs-Fixgrenzen stehen in ADR-033. Plattformübergreifendes Serialisierungsformat, konkrete Discovery-Projektion, serverseitiger Gültigkeitszustand und Transportnachrichten bleiben davon getrennte offene Spezifikationen.
 7. Keine absolute Lösch-, Sicherheits- oder Verfügbarkeitsgarantie für fremde Geräte behaupten.
 8. Neue Produktentscheidungen anhand der Frage prüfen: Unterstützt sie das reale Leben und echte Kontakte, statt das Telefon selbst zum Erlebnis zu machen?
 

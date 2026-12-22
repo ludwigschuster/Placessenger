@@ -3,10 +3,12 @@ import SwiftUI
 struct MyPeesView: View {
     @Environment(PeeStore.self) private var store
 
-    @State private var path: [Pee] = []
+    @State private var path: [PeePreview] = []
     @State private var showCreate = false
-    @State private var pendingRevoke: Pee?
+    @State private var pendingRevoke: PeePreview?
     @State private var showRevokeDialog = false
+    @State private var showActionError = false
+    @State private var actionError = ""
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -40,7 +42,7 @@ struct MyPeesView: View {
                     .accessibilityLabel("Pee erstellen")
                 }
             }
-            .navigationDestination(for: Pee.self) { pee in
+            .navigationDestination(for: PeePreview.self) { pee in
                 PeeDetailView(peeID: pee.id)
             }
             .sheet(isPresented: $showCreate) {
@@ -53,12 +55,22 @@ struct MyPeesView: View {
                 presenting: pendingRevoke
             ) { pee in
                 Button("Pee widerrufen", role: .destructive) {
-                    withAnimation(.snappy) {
-                        store.revokePee(withID: pee.id)
+                    do {
+                        try withAnimation(.snappy) {
+                            try store.revokePee(withID: pee.id)
+                        }
+                    } catch {
+                        actionError = "Der simulierte Widerruf ist fehlgeschlagen: \(error)"
+                        showActionError = true
                     }
                 }
             } message: { _ in
                 Text("Der Inhalt kann danach nicht mehr geöffnet werden.")
+            }
+            .alert("Aktion fehlgeschlagen", isPresented: $showActionError) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(actionError)
             }
         }
     }
@@ -79,7 +91,7 @@ struct MyPeesView: View {
 }
 
 private struct MyPeeRow: View {
-    let pee: Pee
+    let pee: PeePreview
     let onOpen: () -> Void
     let onRevoke: () -> Void
 
@@ -88,8 +100,10 @@ private struct MyPeeRow: View {
 
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(pee.title)
-                    .font(.headline)
+                if let title = pee.title {
+                    Text(title)
+                        .font(.headline)
+                }
                 Spacer(minLength: 8)
                 StatusBadge(status: status)
             }

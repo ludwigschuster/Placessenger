@@ -6,7 +6,7 @@ applyTo: "ios/**"
 
 - Dieser Bereich enthält den bestehenden nativen Swift-/SwiftUI-Prototyp; Xcode bleibt die native Entwicklungsumgebung.
 - Build vom Repository-Stamm: `xcodebuild -project ios/Placessenger.xcodeproj -scheme Placessenger -configuration Debug -destination 'generic/platform=iOS Simulator' build`. Alternativ die VS-Code-Aufgabe `iOS: Build` verwenden.
-- Es gibt noch keine Test-Targets. Geeignete Tests erst nach Klärung von Umfang und Projektmechanik ergänzen.
+- Das Xcode-Projekt hat kein Test-Target; Domain-Unit-Tests laufen separat über SwiftPM unter `ios/`. Keine Projektkonfiguration nur zum Einbinden dieser Tests ändern.
 - Projektformat `project.xcproj`, relative Referenzen und Benutzeränderungen erhalten. Signing, Bundle-ID, Provisioning, Capabilities, Entitlements, Versionen, Icons und Deployment nur auf ausdrücklichen Auftrag ändern.
 - Nach jeder Projektkonfigurationsänderung unmittelbar `xcodebuild -list -project ios/Placessenger.xcodeproj` und danach die betroffene Build-Konfiguration prüfen; Fehler gemäß `AGENTS.md` behandeln.
 - Produktgrundsätze, ADR-029 und die Statusgrenzen in `docs/ARCHITECTURE_BASELINE.md` beachten. Mockfunktionen nicht als produktiv darstellen.

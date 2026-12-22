@@ -4,7 +4,7 @@ struct PeeDetailView: View {
     @Environment(PeeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
-    let peeID: UUID
+    let peeID: PeeID
     @State private var isContentLoaded = false
 
     var body: some View {
@@ -29,16 +29,18 @@ struct PeeDetailView: View {
     }
 
     @ViewBuilder
-    private func detail(for pee: Pee) -> some View {
+    private func detail(for pee: PeePreview) -> some View {
         let status = pee.status()
 
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 header(for: pee, status: status)
 
-                Text(pee.title)
-                    .font(.largeTitle.bold())
-                    .fixedSize(horizontal: false, vertical: true)
+                if let title = pee.title {
+                    Text(title)
+                        .font(.largeTitle.bold())
+                        .fixedSize(horizontal: false, vertical: true)
+                }
 
                 content(for: pee, status: status)
 
@@ -50,7 +52,7 @@ struct PeeDetailView: View {
         }
     }
 
-    private func header(for pee: Pee, status: PeeStatus) -> some View {
+    private func header(for pee: PeePreview, status: PeeStatus) -> some View {
         HStack(alignment: .top, spacing: 12) {
             AvatarView(name: pee.authorName, size: 52)
 
@@ -69,7 +71,7 @@ struct PeeDetailView: View {
     }
 
     @ViewBuilder
-    private func content(for pee: Pee, status: PeeStatus) -> some View {
+    private func content(for pee: PeePreview, status: PeeStatus) -> some View {
         switch status {
         case .widerrufen:
             ContentUnavailableView(
@@ -94,7 +96,7 @@ struct PeeDetailView: View {
         }
     }
 
-    private func loadedContent(for pee: Pee) -> some View {
+    private func loadedContent(for pee: PeePreview) -> some View {
         VStack(alignment: .leading, spacing: 20) {
             if pee.hasImagePlaceholder {
                 ImagePlaceholder()
@@ -110,7 +112,7 @@ struct PeeDetailView: View {
                 Text(String(format: "Koordinaten (Demo): %.4f, %.4f", pee.latitude, pee.longitude))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Label("Gültig bis \(pee.validUntil.formatted(date: .abbreviated, time: .shortened))", systemImage: "clock")
+                Label("Gültig bis \(pee.demoValidUntil.formatted(date: .abbreviated, time: .shortened)) (Demo)", systemImage: "clock")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Label("Author KeepAlive: \(pee.authorKeepAlive.label) (Demo)", systemImage: "waveform.path.ecg")
