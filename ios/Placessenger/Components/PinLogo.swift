@@ -1,33 +1,14 @@
 import SwiftUI
 
-/// Vorläufige Logo-Interpretation: Standort-Pin mit Pfote, Signalstrichen und Ring.
 struct PinLogo: View {
     var size: CGFloat = 110
 
     var body: some View {
-        ZStack {
-            Ellipse()
-                .stroke(Brand.accent, lineWidth: size * 0.05)
-                .frame(width: size * 0.9, height: size * 0.3)
-                .offset(y: size * 0.55)
-
-            Image(systemName: "dot.radiowaves.left.and.right")
-                .font(.system(size: size * 0.28, weight: .semibold))
-                .foregroundStyle(Brand.accent)
-                .offset(x: size * 0.42, y: -size * 0.2)
-
-            Image(systemName: "mappin")
-                .font(.system(size: size * 0.8))
-                .foregroundStyle(.white)
-                .overlay {
-                    Image(systemName: "pawprint.fill")
-                        .font(.system(size: size * 0.26))
-                        .foregroundStyle(Brand.forest)
-                        .offset(y: -size * 0.12)
-                }
-        }
-        .frame(width: size, height: size * 1.4)
-        .accessibilityHidden(true)
+        Image("WelcomePin")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .frame(width: size, height: size * 1.4)
+            .accessibilityHidden(true)
     }
 }
 
