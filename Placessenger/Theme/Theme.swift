@@ -1,4 +1,9 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 extension Color {
     init(hex: UInt32) {
@@ -15,7 +20,11 @@ enum Brand {
     static let forest = Color(hex: 0x1E4D3B)
     static let deepForest = Color(hex: 0x0F2A20)
     static let accent = Color(hex: 0x7EE787)
+    #if os(macOS)
+    static let cardBackground = Color(nsColor: .controlBackgroundColor)
+    #else
     static let cardBackground = Color(uiColor: .secondarySystemGroupedBackground)
+    #endif
     static let cornerRadius: CGFloat = 20
 }
 
