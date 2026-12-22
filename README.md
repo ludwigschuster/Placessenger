@@ -2,66 +2,45 @@
 
 **Die Welt ist kein Feed.** Geh raus. Entdecke das Leben.
 
-Placessenger verbindet Menschen mit realen Orten und miteinander. Nutzer hinterlassen ortsgebundene Nachrichten – **Pees** –, die andere bewusst entdecken und abrufen können. Das Smartphone ist Werkzeug für das Erlebnis; das reale Leben steht im Mittelpunkt.
+Placessenger verbindet Menschen mit realen Orten und miteinander. Menschen hinterlassen ortsgebundene Nachrichten – **Pees** –, die andere bewusst entdecken und abrufen können. Das Smartphone ist nur das Werkzeug. Im Mittelpunkt steht das echte Leben.
 
-## Architektur in Kürze
+> Nicht das Telefon ist das Erlebnis, das Erlebnis ist das Erlebnis.
 
-Pee-Inhalte sollen ausschließlich dezentral auf Teilnehmergeräten liegen. Ein zentrales Backend ist für notwendige Metadaten, ein Peer-Verzeichnis und Gültigkeitsverwaltung vorgesehen, nicht für die Speicherung von Inhalten. Fremde Pees werden erst nach bewusster Interaktion abgerufen. Details und Grenzen stehen in den [Architekturgrundlagen](docs/ARCHITECTURE_BASELINE.md).
+## Wie die Idee entstand
 
-Die Apps entstehen nativ: Swift/SwiftUI für iOS, Kotlin für Android. Gemäß [ADR-035](docs/adr/ADR-035-backend-technology-and-infrastructure.md) verwendet das Backend Go, PostgreSQL/PostGIS, REST/JSON und OpenAPI als modularer Monolith; getrennte Container werden über Docker Compose orchestriert.
+Die Idee zu Placessenger kam mir bei einem Spaziergang mit meinem Hund im Wald. Hunde hinterlassen an Orten ihre Markierungen, die andere später entdecken. Daran angelehnt heißen die Nachrichten **Pee** und **Pees** – ein bewusst gewählter Name mit einer Anspielung auf *Peer*.
 
-## Aktueller Stand
+Placessenger ist mein persönliches Projekt. Ich entwickle es allein mit Unterstützung von KI-Agenten, und es gibt noch viel zu tun.
 
-- **Implementiert:** Ein lokaler iOS-Testprototyp erstellt Text-Pees mit Standortfix, speichert sie mit SwiftData, zeigt sie auf einer MapKit-Karte und in einer Liste an und erlaubt lokalen Widerruf. Globale Veröffentlichung und Gültigkeit werden nicht behauptet.
-- **Auf einem iPhone bestätigt:** Der Projektinhaber prüfte am 22. Dezember 2026 die Live-Karte sowie Erstellung und Anzeige eines lokalen Pee und dessen Erhalt nach vollständigem Beenden und Neustart der App.
-- **Automatisiert geprüft:** Domain, Anwendung, Persistenz, Standortdienst und Kartenlogik werden durch SwiftPM-Tests abgedeckt. Die Backend-Foundation wurde mit Go-Tests und Builds geprüft; der PostGIS-Integrationstest wurde mangels Datenbankzugang übersprungen.
-- **Backend-Foundation:** Technische Health-/Readiness-Endpunkte, PostgreSQL-Anbindung, PostGIS-Initialisierung und Compose-Konfiguration sind implementiert. Container-, Datenbank- und Synology-Betrieb sind **noch nicht validiert**; kein Deployment oder produktiver Backenddienst ist nachgewiesen.
-- **Geplant:** Android ist ein Platzhalter. Discovery, zentrale Gültigkeitsverwaltung, Peer-Verzeichnis, Authentifizierung und P2P-Inhaltsabruf sind noch nicht implementiert.
+## Was Placessenger anders machen soll
 
-Der [Projektstatus](docs/PROJECT_STATUS.md) unterscheidet Ergebnisse, frühere Berichte und ausstehende Geräte-, Backup- und TestFlight-Prüfungen im Detail.
+Pees gehören zu echten Orten. Wer unterwegs ist, soll sie dort entdecken können, statt durch einen endlosen Feed zu scrollen. Fremde Inhalte sollen erst dann abgerufen werden, wenn man sich bewusst dafür entscheidet.
 
-## Repository
+Die Inhalte sollen auf den Geräten der Beteiligten bleiben. Ein zentrales Backend ist für notwendige Metadaten und die Verwaltung der Gültigkeit vorgesehen, nicht als Speicher für Pee-Inhalte. Wie das zusammenspielt, steht in den [Architekturgrundlagen](docs/ARCHITECTURE_BASELINE.md).
 
-| Bereich | Inhalt |
-|---|---|
-| [ios/](ios/) | Native iOS-App und SwiftPM-Tests |
-| [android/](android/) | Platzhalter für die native Android-App |
-| [backend/](backend/) | Technische Go-Foundation und OpenAPI |
-| [infra/](infra/) | Compose-Konfiguration und private Deployment-Vorbereitung |
-| [docs/](docs/) | Produkt, Architektur, Sicherheit, Roadmap und ADRs |
-| [scripts/](scripts/) | Platzhalter für gemeinsame Automatisierung |
+## Was bisher funktioniert
 
-## Entwicklung und Tests
+Es gibt einen ersten lokalen iOS-Prototyp: Ich kann einen Text-Pee an meinem aktuellen Standort erstellen und auf der Karte und in einer Liste ansehen. Ein lokaler Widerruf ist ebenfalls implementiert. Auf meinem iPhone habe ich geprüft, dass die Karte funktioniert und ein erstellter Pee nach dem vollständigen Beenden und Neustarten der App erhalten bleibt.
 
-VS Code mit GitHub Copilot ist die zentrale Agentenumgebung; Xcode und Android Studio bleiben die nativen Entwicklungsumgebungen. Für iOS ist eine zum Projektformat kompatible Xcode-Version nötig; die dokumentierte Toolchain ist Xcode 27.3. Das Projekt verwendet `project.xcproj`, nicht `project.pbxproj`.
+Die technische Grundlage für das Backend ist ebenfalls implementiert. Der tatsächliche Betrieb der Container und Datenbank wurde aber noch nicht geprüft. Andere Pees zu entdecken oder Inhalte zwischen Geräten abzurufen, funktioniert noch nicht.
 
-```sh
-xcodebuild -list -project ios/Placessenger.xcodeproj
-xcodebuild -project ios/Placessenger.xcodeproj -scheme Placessenger -configuration Debug -destination 'generic/platform=iOS Simulator' build
-swift test --package-path ios --scratch-path "$HOME/Library/Developer/Xcode/DerivedData/Placessenger-SwiftPM"
-```
+Der Prototyp ist nur für **nicht vertrauliche Testinhalte** gedacht: Die lokale Speicherung hat noch keine eigene gerätegebundene Verschlüsselung, und bei Deinstallation oder Geräteverlust können Pees verloren gehen. Mehr dazu steht unter [Sicherheit](docs/SECURITY.md).
 
-Für die Backend-Foundation wird Go 1.27.5 benötigt:
+## Wie es weitergeht
 
-```sh
-cd backend
-go vet ./...
-go test -race -v ./...
-go build ./...
-```
+Als Nächstes stehen weitere Tests auf dem iPhone und die Prüfung von Backend und Datenbank an. Später sollen unter anderem die sichere Speicherung, das Entdecken und der bewusste Abruf fremder Pees sowie eine Android-App hinzukommen. Die [Roadmap](docs/ROADMAP.md) zeigt die Ideen und offenen Schritte; sie ist kein fester Zeitplan.
 
-Ohne gesondert eingerichtete Testdatenbank wird der PostGIS-Integrationstest übersprungen. Ein Build oder Test ersetzt keine reale Geräte-, Datenbank- oder Containerprüfung. Voraussetzungen und spätere private Compose-Schritte stehen in [backend/README.md](backend/README.md) und [infra/README.md](infra/README.md). Kein Deployment ohne ausdrückliche Freigabe.
+## Technik und Dokumentation
 
-## Sicherheitsgrenzen
+Die iOS-App entsteht mit Swift und SwiftUI und nutzt Apple MapKit für die Karte. Für Android sind Kotlin und Android Studio vorgesehen. Das Backend nutzt Go, PostgreSQL mit PostGIS, REST/JSON und OpenAPI; Docker Compose ist für die Container vorgesehen.
 
-Der lokale Store hat noch keine implementierte gerätegebundene Verschlüsselung; der Backup-Ausschluss ist keine Verschlüsselung. Bis zur gesondert zu beschließenden sicheren Speicherung nur **nicht vertrauliche Testinhalte** verwenden. Bei Geräteverlust oder Deinstallation können lokale Pees verloren gehen. MapKit ist ein externer Apple-Kartendienst; eine Übertragung von Pee-Inhalten an Apple ist nicht implementiert. Die [Sicherheitsdokumentation](docs/SECURITY.md) beschreibt Risiken und Export Compliance.
+Das Repository enthält die [iOS-App](ios/), den [Android-Platzhalter](android/), das [Backend](backend/) und die [Infrastruktur](infra/). Anleitungen zum Bauen und Testen stehen unter [Entwicklung](docs/DEVELOPMENT.md) sowie in den jeweiligen Backend- und Infrastrukturverzeichnissen.
 
-## Nächste Schritte und Dokumentation
+Wenn du tiefer einsteigen möchtest:
 
-Zunächst stehen Container-/PostGIS- und private Synology-Validierung sowie weitere iPhone-, Berechtigungs- und Backup-Prüfungen aus. Weitere mögliche Meilensteine – Identität und Sicherheit, Backend-Discovery, P2P und Android – sind in der [Roadmap](docs/ROADMAP.md) als Planungsvorschlag eingeordnet, nicht als bereits beschlossene Reihenfolge.
+- [Produktvision](docs/PRODUCT_VISION.md) und [Roadmap](docs/ROADMAP.md)
+- [Architektur](docs/ARCHITECTURE.md), [technische Entscheidungen](docs/adr/README.md) und [offene Fragen](docs/OPEN_DECISIONS.md)
+- [Projektstatus](docs/PROJECT_STATUS.md), [Sicherheit](docs/SECURITY.md) und [Changelog](CHANGELOG.md)
+- [Hinweise für KI-Agenten](AGENTS.md) und [Repository-Struktur](docs/REPOSITORY_STRUCTURE.md)
 
-- [Produktvision](docs/PRODUCT_VISION.md), [Architektur](docs/ARCHITECTURE.md) und [offene Entscheidungen](docs/OPEN_DECISIONS.md)
-- [ADR-Register](docs/adr/README.md), [Entwicklung und Versionsstrategie](docs/DEVELOPMENT.md) und [Changelog](CHANGELOG.md)
-- [Agentenregeln](AGENTS.md), [Copilot-Anweisungen](.github/copilot-instructions.md) und [Repository-Struktur](docs/REPOSITORY_STRUCTURE.md)
-
-Fachliche Versionen folgen plattformübergreifend der dokumentierten Strategie; Versionserhöhungen benötigen die Freigabe des Projektinhabers. Frühere Builds sind keine nachträglich erfundenen Produktversionen.
+Die [Versionsstrategie](docs/DEVELOPMENT.md#versionsmanagement) beschreibt, wie die fachlichen Versionen für iOS und Android vergeben werden.

@@ -42,6 +42,8 @@
 ## Sprache und Kommunikation
 
 - Antworte und dokumentiere fachliche Entscheidungen, ADRs und Umsetzungsvorschläge auf Deutsch.
+- Passe den Stil an die Zielgruppe an: Öffentliche Texte wie README und Roadmap sind persönlich, natürlich und auch ohne technische Vorkenntnisse verständlich; die Ich-Perspektive des Entwicklers ist erlaubt. Placessenger ist ein persönliches Projekt eines einzelnen Entwicklers mit KI-Unterstützung. Keine erfundenen Teams, Biografien oder Erfolge und keine unnötige Unternehmenssprache oder generischen KI-Marketingformulierungen.
+- Technische Dokumentation bleibt eindeutig und präzise. Fachliche Entscheidungen, Sicherheitsanforderungen, historische Nachweise und Status wie `Accepted`, `Proposed` und `Open` bei sprachlichen Änderungen unverändert erhalten.
 - Verwende englische Bezeichner im Quellcode, englische Code-Kommentare und englische Commit-Nachrichten.
 - Halte Benutzeroberflächentexte für die spätere Lokalisierung vom fachlichen Code getrennt; berücksichtige dabei den bestehenden Projektstand.
 - Nenne bei relevanten Änderungen die betroffenen ADRs, Annahmen, offenen Fragen und Auswirkungen. Mache kenntlich, wenn etwas nicht überprüft werden konnte.

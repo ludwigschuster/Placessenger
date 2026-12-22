@@ -41,6 +41,10 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 - Wesentliche Implementierungs-Commits benötigen einen aussagekräftigen englischen Body: soweit relevant Motivation, Änderungen, Auswirkungen, ADRs, tatsächlich ausgeführte und ausstehende Prüfungen, Einschränkungen sowie Migrations-/Deployment-Schritte. Kleine eindeutige Änderungen dürfen nur eine aussagekräftige Überschrift haben. Keine unbelegten Behauptungen oder unnötigen Dateilisten.
 - Veröffentlichte Commits nicht umschreiben; kein Force-Push und kein eigenmächtiges Rebase veröffentlichter Historie.
 
+## Learnings
+
+Öffentliche Texte wie README und Roadmap sollen persönlich, natürlich und auch ohne technische Vorkenntnisse verständlich sein; die Ich-Perspektive des Entwicklers ist erlaubt. Placessenger ist ein persönliches Projekt eines einzelnen Entwicklers mit KI-Unterstützung: keine Teams, Biografien oder Erfolge erfinden und keine Unternehmenssprache oder generischen KI-Marketingformulierungen verwenden. Technische Dokumentation bleibt klar und präzise; Entscheidungen, Sicherheitsregeln, Nachweise und Status wie `Accepted`, `Proposed` und `Open` dürfen durch sprachliche Änderungen nicht abgeschwächt oder verändert werden.
+
 ## Nach jeder Aufgabe
 
 Berichte über geänderte Dateien, Umfang, tatsächliche Testergebnisse und Build-Status, relevante Architekturentscheidungen, offene Punkte und Risiken, nicht ausgeführte Prüfungen sowie Abweichungen. Nenne ausdrücklich Branch, Implementierungs-, Test-, Commit-, Merge- und Push-Status, Sauberkeit des Arbeitsbaums und gegebenenfalls ausstehende Abnahme. Code und Tests allein schließen einen Auftrag nicht automatisch ab.

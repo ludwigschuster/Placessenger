@@ -1,4 +1,4 @@
-# Architektur – vorgeschlagenes Zielbild
+# Architektur – geplanter Aufbau
 
 Dieses Dokument beschreibt eine **vorgeschlagene, noch nicht implementierte** modulare Zielstruktur. Verbindliche fachliche Grenzen sind in [`ARCHITECTURE_BASELINE.md`](ARCHITECTURE_BASELINE.md); konkrete offene Technologien in [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md). Keine Schichtbeschreibung ist als heutiger Produktivzustand zu verstehen.
 

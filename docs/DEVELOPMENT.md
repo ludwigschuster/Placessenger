@@ -4,10 +4,10 @@
 
 Visual Studio Code mit GitHub Copilot ist die zentrale Agentenumgebung; Xcode und Android Studio bleiben die nativen Entwicklungsumgebungen. iOS verwendet Swift/SwiftUI, die zukünftige Android-App soll nativ mit Kotlin entstehen. VS-Code-Agentenzugriff, Swift-Codegenerierung und Simulator-Build wurden am 22. Dezember 2026 technisch validiert; die erfolgreiche VS-Code-Validierung wurde vom Projektinhaber bestätigt. Ein Simulator-Build ist kein funktionaler oder TestFlight-Nachweis.
 
-1. Produkt- und Architekturentscheidungen mit dem Projektinhaber abstimmen und im Repository dokumentieren.
+1. Produkt- und Architekturentscheidungen mit dem Entwickler abstimmen und im Repository dokumentieren.
 2. Copilot in VS Code mit einer abgegrenzten Implementierung beauftragen.
 3. Implementierung und geeignete Builds/Tests ausführen; Ergebnisse und Einschränkungen dokumentieren.
-4. Projektinhaber prüft das Ergebnis in Xcode beziehungsweise Android Studio und beauftragt nötige Korrekturen.
+4. Der Entwickler prüft das Ergebnis in Xcode beziehungsweise Android Studio und beauftragt nötige Korrekturen.
 5. Nach Abnahme und ausdrücklicher Freigabe versionieren. Push, Merge und Deployment benötigen eigene Freigabe.
 
 ## Voraussetzungen und Xcode

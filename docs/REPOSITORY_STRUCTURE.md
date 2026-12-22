@@ -4,7 +4,7 @@ Placessenger verwendet das in [ADR-031](adr/ADR-031-monorepo-development-environ
 
 | Bereich | Verantwortung und Stand |
 |---|---|
-| `ios/` | Bestehender nativer Swift-/SwiftUI-UI-Prototyp; Xcode-Projekt `ios/Placessenger.xcodeproj` und Quellen `ios/Placessenger/`. |
+| `ios/` | Nativer iOS-Testprototyp mit Swift und SwiftUI; Xcode-Projekt `ios/Placessenger.xcodeproj` und Quellen `ios/Placessenger/`. |
 | `android/` | Platzhalter für die zukünftige native Kotlin-App; noch kein Anwendungsprojekt. |
 | `backend/` | Go-Foundation mit technischen Endpunkten, Datenbankadapter, PostGIS-Migration und OpenAPI; noch keine fachlichen Dienste. |
 | `infra/` | Compose-Konfiguration für private Backend-Tests und Synology-Anleitung; Containerbetrieb und Deployment noch nicht validiert. |
