@@ -1,71 +1,112 @@
 import SwiftUI
-import MapKit
 
 struct DiscoverView: View {
-    @Environment(PeeStore.self) private var store
-
-    @State private var path: [PeePreview] = []
-    @State private var cameraPosition: MapCameraPosition = .region(MockData.demoRegion)
-    @State private var selectedPee: PeePreview?
+    let isActive: Bool
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var controller: LiveMapController
     @State private var showCreate = false
 
+    init(
+        isActive: Bool,
+        repositoryFactory: @escaping @MainActor () throws -> any PeeRepository = {
+            try SwiftDataPeeRepository(directoryURL: SwiftDataPeeRepository.applicationStoreDirectory())
+        }
+    ) {
+        self.isActive = isActive
+        _controller = State(initialValue: LiveMapController(
+            location: MapLocationService(),
+            repositoryFactory: repositoryFactory
+        ))
+    }
+
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack {
             ZStack(alignment: .bottom) {
-                Map(position: $cameraPosition) {
-                    ForEach(store.pees.filter { $0.status() == .gueltig }) { pee in
-                        Annotation(pee.title ?? "Ohne Titel", coordinate: pee.coordinate, anchor: .bottom) {
-                            Button {
-                                selectedPee = pee
-                            } label: {
-                                PeeMarker(isOwn: pee.isOwn)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        .annotationTitles(.hidden)
-                    }
-                }
-                .mapStyle(.standard)
-                .ignoresSafeArea(edges: .bottom)
+                NativeMapView(controller: controller)
+                    .ignoresSafeArea(edges: .bottom)
 
                 Button {
                     showCreate = true
                 } label: {
-                    Label("Pee hinterlassen", systemImage: "plus")
+                    Label("Pee erstellen (Demo)", systemImage: "plus")
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.horizontal, 48)
                 .padding(.bottom, 16)
             }
+            .overlay(alignment: .topTrailing) {
+                Button {
+                    controller.recenter()
+                } label: {
+                    Image(systemName: "location.fill")
+                        .padding(12)
+                        .background(.regularMaterial, in: Circle())
+                }
+                .disabled(controller.state.currentLocation == nil)
+                .accessibilityLabel("Auf meinen Standort zentrieren")
+                .padding()
+            }
             .safeAreaInset(edge: .top) {
-                Text("Demo-Karte · \(MockData.demoLocationName)")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.top, 4)
+                VStack(spacing: 4) {
+                    Text("Lokale Test-Pees · Gültigkeit ungeprüft")
+                    Text(locationMessage)
+                    if controller.mapLoadFailed {
+                        Text("Kartendaten konnten nicht geladen werden. Bitte prüfe deine Verbindung.")
+                    }
+                    if controller.repositoryError {
+                        Text("Lokale Pees konnten nicht geladen werden.")
+                        Button("Erneut versuchen") { controller.refresh() }
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(.ultraThinMaterial, in: Capsule())
+                .padding(.top, 4)
             }
             .navigationTitle("Entdecken")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: PeePreview.self) { pee in
-                PeeDetailView(peeID: pee.id)
-            }
-            .sheet(item: $selectedPee) { pee in
-                PeeInfoCard(pee: pee) {
-                    selectedPee = nil
-                    path.append(pee)
-                }
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
-            }
             .sheet(isPresented: $showCreate) {
                 CreatePeeView()
             }
+            .onAppear { updateActivity() }
+            .onDisappear { controller.stop() }
+            .onChange(of: isActive) { _, _ in updateActivity() }
+            .onChange(of: scenePhase) { _, _ in updateActivity() }
+            .onChange(of: showCreate) { _, _ in updateActivity() }
+        }
+    }
+
+    private var locationMessage: String {
+        switch controller.location.status {
+        case .inactive:
+            "Standortanzeige nicht aktiv"
+        case .locating:
+            "Standort wird ermittelt. Die Karte ist auch ohne Standort nutzbar."
+        case .available(let isApproximate):
+            isApproximate ? "Ungefährer Standort" : "Aktueller Standort"
+        case .denied:
+            "Standortzugriff verweigert. Du kannst ihn in den Einstellungen erlauben."
+        case .restricted:
+            "Standortzugriff ist eingeschränkt."
+        case .servicesDisabled:
+            "Die Ortungsdienste sind deaktiviert."
+        case .unavailable:
+            "Standort derzeit nicht verfügbar."
+        }
+    }
+
+    private func updateActivity() {
+        if isActive && scenePhase == .active && !showCreate {
+            controller.start()
+        } else {
+            controller.stop()
         }
     }
 }
 
 #Preview {
-    DiscoverView()
+    DiscoverView(isActive: false, repositoryFactory: { try InMemoryPeeRepository() })
         .environment(PeeStore())
 }

@@ -40,9 +40,16 @@ let package = Package(
                 "LocationTimeoutScheduler.swift",
             ]
         ),
+        .target(
+            name: "PeeMap",
+            dependencies: ["PeeDomain"],
+            path: "Placessenger/Map",
+            exclude: ["NativeMapView.swift"],
+            sources: ["LiveMapState.swift", "LiveMapController.swift", "MapLocationService.swift"]
+        ),
         .testTarget(
             name: "PeeDomainTests",
-            dependencies: ["PeeDomain", "PeePersistence", "PeeLocation"],
+            dependencies: ["PeeDomain", "PeePersistence", "PeeLocation", "PeeMap"],
             path: "PlacessengerTests"
         ),
     ]

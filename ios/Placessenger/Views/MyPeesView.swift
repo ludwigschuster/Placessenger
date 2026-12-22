@@ -31,7 +31,7 @@ struct MyPeesView: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("Meine Pees")
+            .navigationTitle("Meine Pees (Demo)")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {

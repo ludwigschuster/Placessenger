@@ -70,7 +70,7 @@ struct CreatePeeView: View {
                     .listRowInsets(EdgeInsets())
                 }
             }
-            .navigationTitle("Pee erstellen")
+            .navigationTitle("Pee erstellen (Demo)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

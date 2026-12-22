@@ -36,9 +36,9 @@ struct ProfileView: View {
                 }
 
                 Section {
-                    Text("Nachrichteninhalte bleiben auf deinem Gerät. Fremde Pees werden nur nach bewusstem Öffnen angezeigt. Diese Demo verwendet ausschließlich lokale Beispieldaten.")
+                    Text("Nachrichteninhalte bleiben auf deinem Gerät. Fremde Pees werden nur nach bewusstem Öffnen angezeigt. Dieses Profil verwendet lokale Beispieldaten.")
                         .font(.footnote)
-                    Label("Fester Demo-Standort, keine Standortberechtigung angefordert", systemImage: "location.slash")
+                    Label("Die Karte verwendet bei Erlaubnis deinen aktuellen Standort. Die Pee-Erstellung ist weiterhin eine Demo.", systemImage: "location")
                         .font(.footnote)
                 } header: {
                     Text("Datenschutz")
