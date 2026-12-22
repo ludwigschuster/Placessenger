@@ -5,6 +5,8 @@
 - **Entscheidung:** Projektinhaber
 - **Herkunft:** Ausdrücklicher Auftrag zur Monorepo-Migration und deren Freigabe.
 
+**Nachtrag:** Aussagen zu offenen Backend- und Infrastrukturtechnologien geben den damaligen Stand wieder; ADR-035 – Backend-Technologie und Infrastrukturstrategie konkretisiert diesen später teilweise.
+
 ## Kontext
 
 Placessenger umfasst eigenständige native mobile Anwendungen sowie zukünftiges Backend und Infrastruktur. Gemeinsame Produkt- und Architekturdokumentation soll zusammen mit dem bestehenden iOS-Prototyp gepflegt werden. Git-Historie und Repository-URL bleiben erhalten.

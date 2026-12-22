@@ -20,6 +20,7 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 - Verwende native iOS-Komponenten, sofern sinnvoll. Verändere Branding nicht ohne Auftrag.
 - Akzeptierte ADRs und akzeptierte Einträge in `ARCHITECTURE_BASELINE.md` sind verbindlich. Ändere sie nicht stillschweigend. Neue weitreichende Entscheidungen sind als Proposed zu dokumentieren und mit dem Projektinhaber abzustimmen.
 - Behandle offene Technologien nicht als beschlossen. Die Produktphilosophie hat Vorrang.
+- Beachte das Versionsmanagement in `docs/DEVELOPMENT.md`: Bei Abschluss eines Entwicklungsmeilensteins eine fachliche Version vorschlagen und die Freigabe des Projektinhabers abwarten. Versionsnummern nicht eigenmächtig erhöhen; Xcode-Cloud-Buildnummern sind davon getrennt.
 
 ## Schutz von Xcode-Projekt und Deployment
 

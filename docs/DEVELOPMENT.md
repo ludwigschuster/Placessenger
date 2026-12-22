@@ -45,8 +45,33 @@ Feature-Branches und kleine, prüfbare Änderungen bevorzugen. Commit, Push, Pul
 
 Der lokale Testablauf ist auch in Release enthalten und nur für nicht vertrauliche Inhalte bestimmt. Vor einem internen TestFlight-Test sind bestehende Signing-/Provisioning-Zuordnung, Version/Buildnummer, Workflowpfade, Export Compliance und App-Store-Connect-Voraussetzungen durch den Projektinhaber zu prüfen. Ein unsignierter Release-Build belegt weder ein Archive noch eine erfolgreiche Upload-, Apple- oder TestFlight-Validierung; ein Upload wurde nicht durchgeführt.
 
-## Versionen, Secrets und Projektdateien
+## Versionsmanagement
 
-Aktuell konfiguriert: Marketing-Version 1.0, Buildnummer 1. Diese Werte nicht ohne Auftrag ändern. Secrets/Token/Schlüssel gehören nicht ins Git; nutze freigegebene lokale/CI Secret-Verwaltung und logge keine sensiblen Inhalte.
+Placessenger orientiert sich an Semantic Versioning mit dem Format `MAJOR.MINOR.PATCH`:
+
+- Versionen vor `1.0.0` kennzeichnen Entwicklungs- und Testversionen; `1.0.0` ist für die erste produktiv nutzbare öffentliche Veröffentlichung vorgesehen.
+- `MINOR` wird bei wesentlichen neuen Funktionen und Entwicklungsmeilensteinen erhöht, `PATCH` bei Fehlerkorrekturen und kleineren Verbesserungen. Nicht jeder Commit und nicht jeder Build benötigt eine neue fachliche Version.
+- Bei Abschluss eines Entwicklungsmeilensteins schlägt der Agent eine geeignete fachliche Version vor und wartet auf die Freigabe des Projektinhabers. Er erhöht Versionsnummern nicht eigenmächtig; Änderungen an der Xcode-Version benötigen einen ausdrücklichen Auftrag.
+- Technische Buildnummern sind von der fachlichen Version getrennt und werden bei Xcode-Cloud-Builds weiterhin automatisch durch Xcode Cloud vergeben. Die lokal konfigurierte Buildnummer belegt nicht die Nummer eines Cloud-Builds.
+- Die nachvollziehbaren Meilensteine stehen im [`CHANGELOG.md`](../CHANGELOG.md). Historische Versionen, Veröffentlichungsdaten und Buildnummern werden nicht nachträglich erfunden.
+
+### Plattformübergreifende Grundsätze
+
+- Die fachliche Versionsnummer beschreibt den Funktionsumfang des Produkts und ist grundsätzlich plattformunabhängig. iOS und Android verwenden dieselbe Versionssystematik und orientieren sich an denselben fachlichen Entwicklungsmeilensteinen.
+- Unterschiedliche Entwicklungsstände sind zulässig. Android darf bereits unter iOS validierte Meilensteine schneller nachholen und nicht veröffentlichte Zwischenversionen überspringen.
+- Eine Produktversion darf für eine Plattform erst vergeben werden, wenn der dafür definierte Funktionsumfang dort tatsächlich implementiert und ausreichend getestet ist. Die Freigabe durch den Projektinhaber bleibt erforderlich.
+- Plattformen verwalten ihre technischen Buildnummern unabhängig voneinander. Plattformspezifische Fehlerkorrekturen dürfen zu unterschiedlichen Patch-Versionen führen.
+- Das zentrale [`CHANGELOG.md`](../CHANGELOG.md) dokumentiert plattformübergreifende sowie iOS- und Android-spezifische Änderungen nachvollziehbar und kennzeichnet ihren jeweiligen Geltungsbereich.
+- Backend und Kommunikationsprotokolle sind nicht automatisch an die Versionsnummer der mobilen Apps gebunden; ihre Versionierung wird bei Bedarf separat definiert.
+
+Der erste funktionierende lokale Prototyp soll fachlich als `0.1.0` eingeordnet werden; die technische Umstellung ist noch nicht freigegeben. Im iOS-Projekt sind weiterhin Marketing-Version `1.0` und lokale Buildnummer `1` konfiguriert. `1.0` wurde laut Projektinhaber für das frühere UI-Mockup verwendet und ist kein Nachweis einer produktiven öffentlichen Veröffentlichung. Die SwiftData-Schemaversion ist unabhängig von der fachlichen App-Version.
+
+Vor einer möglichen Umstellung auf `0.1.0` muss der Projektinhaber in App Store Connect prüfen, ob `1.0` ausschließlich in TestFlight verwendet oder bereits für den App Store freigegeben beziehungsweise ein Versionstrain geschlossen wurde. Apple verlangt für eine neue App-Store-Version eine aufsteigende Versionsnummer; die Zulässigkeit eines niedrigeren TestFlight-Builds ist für den konkreten App-Eintrag nicht lokal nachgewiesen. Das numerische Format `0.1.0` allein garantiert keine Annahme. Der Projektinhaber prüft außerdem bestehende Builds, die nächste Cloud-Buildnummer und die eindeutige Kombination aus App-Version und Buildnummer. Bestehende TestFlight-Installationen und lokale Daten dürfen nicht ohne Prüfung beziehungsweise ausdrückliche Freigabe entfernt werden: Die lokalen Pees sind vom Backup ausgeschlossen und können bei Deinstallation verloren gehen. Ein neuer Cloud-Build oder eine Verteilung erfolgt nur nach separater Freigabe.
+
+Quellen: [Apple: App-Version](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleshortversionstring), [neue App-Store-Version](https://developer.apple.com/help/app-store-connect/update-your-app/create-a-new-version/) und [Xcode-Cloud-Buildnummern](https://developer.apple.com/documentation/xcode/setting-the-next-build-number-for-xcode-cloud-builds).
+
+## Secrets und Projektdateien
+
+Secrets/Token/Schlüssel gehören nicht ins Git; nutze freigegebene lokale/CI Secret-Verwaltung und logge keine sensiblen Inhalte.
 
 Die Projektdatei heißt `project.xcproj` und ist kein klassisches `project.pbxproj`. Erst Dateiformat und Git-Status lesen. Projektkonfiguration ist geschützt: Änderungen nur bei ausdrücklichem Bedarf, direkt danach `xcodebuild -list -project ios/Placessenger.xcodeproj`, dann betroffene Konfiguration bauen. Bei Fehlern abbrechen, gezielt und ohne Übernahme fremder Änderungen rückgängig machen. Keine destruktiven Git-Befehle, automatischen Commits, Pushes, Merges, Signing- oder Xcode-Cloud-Änderungen.

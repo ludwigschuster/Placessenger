@@ -30,6 +30,7 @@
 - Prüfe vorhandenen Code und vorhandene Dokumentation, bevor du Änderungen vornimmst. Melde Widersprüche zur freigegebenen Architektur und schlage eine Lösung vor, bevor du den betreffenden Code oder die Dokumentation änderst.
 - Beschränke Änderungen auf den vereinbarten Aufgabenbereich. Vermeide unnötige Abhängigkeiten, große Refactorings und nicht beauftragte Funktionen.
 - Kennzeichne Experimente, Mockups und Proofs of Concept als solche. Stelle sie nicht als produktionsreife oder freigegebene Implementierung dar.
+- Beachte die Versionsregeln in `docs/DEVELOPMENT.md`: Schlage bei Abschluss eines Entwicklungsmeilensteins eine fachliche Version vor und warte auf Freigabe. Erhöhe Versionsnummern nicht eigenmächtig; Xcode-Cloud-Buildnummern sind davon getrennt.
 - Ergänze geeignete Tests für das geänderte Verhalten. Führe verfügbare Builds und Tests aus und berichte transparent über Ergebnisse, Fehler und nicht durchgeführte Prüfungen.
 - Xcode-Projektdateien und Deployment-Konfiguration sind besonders geschützt: Dateiformat erhalten, unnötige Änderungen vermeiden und nach jeder beauftragten Projektkonfigurationsänderung unmittelbar `xcodebuild -list` sowie die betroffene Konfiguration validieren. Benutzeränderungen, Signing, Bundle-ID, Provisioning, Xcode Cloud, App-Icons, Gerätefamilien, Versionen und Export Compliance nicht ohne Auftrag verändern.
 - Lege keine Zugangsdaten, privaten Schlüssel oder Tokens im Repository ab.

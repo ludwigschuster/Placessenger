@@ -26,7 +26,8 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Backend, Datenschutz und Betrieb
 
-- Backend-Sprache, Framework, Datenbank, API, Hosting, Skalierung, Betrieb und Authentifizierungsinfrastruktur.
+- Backend-Framework und konkrete API-Verträge; produktives Hosting, Skalierungsplattform, HTTPS-Reverse-Proxy und öffentliche Netzwerkarchitektur. Go, PostgreSQL/PostGIS, REST/JSON, OpenAPI, Docker Compose und die vorgesehenen Entwicklungs-/Testumgebungen sind durch ADR-035 entschieden; nicht implementiert.
+- Backend-Datenaufbewahrung und Backup-Verhalten, Betriebsüberwachung und Verfügbarkeitsanforderungen sowie Authentifizierungsinfrastruktur.
 - Exakte zulässige Metadaten, Aufbewahrung, Zugriff, Protokollierung, Löschung und Datenschutzfolgen.
 - Zentrales Peer-Verzeichnis: Identifikatoren, Erreichbarkeitsdaten, Aktualisierung und minimale Disclosure.
 - Missbrauchsprävention, Moderation, Meldungen, Blockierung und sichere Konfliktbehandlung.

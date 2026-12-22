@@ -15,7 +15,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-009 | Ende-zu-Ende-Verschlüsselung | Proposed | [009](ADR-009-end-to-end-encryption.md) |
 | ADR-010 | Übertragungsprotokoll | Open | [010](ADR-010-transport-protocol.md) |
 | ADR-011 | Mobile Implementierungstechnologie | Historisch Open; durch ADR-031 teilweise konkretisiert | [011](ADR-011-mobile-technology.md) |
-| ADR-012 | Backend-Technologie | Open | [012](ADR-012-backend-technology.md) |
+| ADR-012 | Backend-Technologie | Historisch Open; durch ADR-035 teilweise konkretisiert | [012](ADR-012-backend-technology.md) |
 | ADR-013 | Dezentrale Replikation | Accepted | [013](ADR-013-decentralized-replication.md) |
 | ADR-014 | Abruf von anderen Endgeräten | Accepted | [014](ADR-014-peer-content-retrieval.md) |
 | ADR-015 | Globaler Kill Switch / Widerruf | Accepted | [015](ADR-015-revocation.md) |
@@ -27,6 +27,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-032 | Pee Domain Model | Accepted | [032](ADR-032-pee-domain-model.md) |
 | ADR-033 | Standortfix-Qualität bei Pee-Erstellung | Accepted, vorläufig zu validieren | [033](ADR-033-pee-location-fix-policy.md) |
 | ADR-034 | Lokale Persistenz und Backup-Verhalten | Accepted | [034](ADR-034-local-pee-persistence-and-backup.md) |
+| ADR-035 | Backend-Technologie und Infrastrukturstrategie | Accepted | [035](ADR-035-backend-technology-and-infrastructure.md) |
 
 ## Historische Lücken
 

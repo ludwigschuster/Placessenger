@@ -4,6 +4,8 @@
 - **Status:** Open
 - **Herkunft:** Sinngemäß aus bisheriger Planung rekonstruiert.
 
+**Nachtrag:** ADR-035 – Backend-Technologie und Infrastrukturstrategie vom 22. Dezember 2026 konkretisiert diese historisch offene Entscheidung teilweise. Der folgende Text hält den ursprünglichen Stand fest; Framework, Authentifizierung und weitere dort nicht entschiedene Details bleiben offen.
+
 ## Kontext
 Ein Metadaten- und Verwaltungsbackend ist konzeptionell vorgesehen, Inhalte sollen nicht dort gespeichert werden.
 

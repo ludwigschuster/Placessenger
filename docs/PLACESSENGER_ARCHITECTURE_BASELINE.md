@@ -214,6 +214,8 @@ flowchart TB
 
 ### ADR-012 – Backend-Technologie
 
+**Nachtrag, 22. Dezember 2026:** ADR-035 – Backend-Technologie und Infrastrukturstrategie konkretisiert den nachfolgend festgehaltenen historischen Stand teilweise. Go, PostgreSQL/PostGIS, REST/JSON, OpenAPI und Docker Compose sind beschlossen; privates Synology-Netz für Entwicklung und netcup VPS für externe Tests sind vorgesehen. Produktives Hosting, P2P-Transport und weitere Sicherheits- und Betriebsdetails bleiben offen. Die ursprüngliche historische Belegung bleibt unverändert.
+
 - **Status:** Offen. G2: Offen.
 - **Entscheidung:** Kein konkreter Stack freigegeben.
 - **Begründung:** Erst fachliche Anforderungen und Transport-/Sicherheitsbedürfnisse klären.
@@ -585,7 +587,7 @@ E1 nennt Quellen zu WebRTC, RFC 8831, libp2p, UniFFI, Apple Background Tasks/Pus
 | Sicherheit | Kryptografische Architektur, Identität, Authentifizierung, Schlüssel, Metadatenzugriff, Standortnachweis, Missbrauchsschutz |
 | Datenschutz und Moderation | Schutz vor Bewegungsprofilen, Meldung rechtswidriger/missbräuchlicher Inhalte ohne regulären Server-Inhaltsspeicher, Aufbewahrung und Betroffenenrechte |
 | Benachrichtigung | Frequenz, Trigger, Filter sowie Standort-/Push-Berechtigungen, UX unter Hintergrundrestriktionen |
-| Technologie | Backend-Technologie, P2P-Transport/Relay, Datenbanken, API, Infrastruktur, Tests und Plattform-Mindestversionen |
+| Technologie | Nicht durch ADR-035 konkretisierte Backend-, API- und Infrastrukturdetails, P2P-Transport/Relay, Tests und Plattform-Mindestversionen |
 | Produktumfang und Geschäftsmodell | MVP-Abgrenzung, Priorisierung, Monetarisierung und Erfolgsmessung im Einklang mit PP-001 |
 | Design/Marke | Finales Icon, reduzierte Varianten, Designsystem, endgültiger Manifest-Wortlaut, englische Sprachfassung |
 

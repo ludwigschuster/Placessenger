@@ -11,7 +11,7 @@ Dieses Dokument beschreibt eine **vorgeschlagene, noch nicht implementierte** mo
 5. **Location Services:** Berechtigungen, Standortbestimmung, geografische Entdeckung und Distanzberechnung.
 6. **Identity & Security:** Identitäten, Schlüssel, Signaturen, Berechtigungsprüfung und Verschlüsselung. Noch nicht produktiv implementiert; keine eigenen Kryptografiealgorithmen.
 7. **Peer-to-Peer Communication:** Discovery, Verbindungsaufbau, bewusster Inhaltsabruf, passive Replikation, Integritätsprüfung und Verfügbarkeit. Plattform-Hintergrundgrenzen früh prüfen.
-8. **Backend Metadata Services:** minimale Metadaten-/Peer-Verzeichnisse, Verwaltungsinformationen, KeepAlive, Gültigkeits- und Widerrufsinformationen. Keine Nachrichteninhalte.
+8. **Backend Metadata Services:** minimale Metadaten-/Peer-Verzeichnisse, Verwaltungsinformationen, KeepAlive, Gültigkeits- und Widerrufsinformationen. Keine Nachrichteninhalte. ADR-035 akzeptiert Go, PostgreSQL/PostGIS, einen modularen Monolithen und REST/JSON mit OpenAPI sowie getrennte Container über Docker Compose; das Backend ist noch nicht implementiert.
 
 ## Heutiger Stand und Abweichungen
 
