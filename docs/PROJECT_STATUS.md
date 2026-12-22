@@ -1,11 +1,11 @@
 # Projektstatus – Bestandsaufnahme
 
-**Erfasst:** 16. Dezember 2026. **Phase:** früher, navigierbarer iOS-UI-Prototyp; Übergang zu Local Core ist geplant, nicht beauftragt oder begonnen. Statusangaben beziehen sich auf den lokalen Git-Arbeitsbaum, nicht auf einen unveränderlichen Release-Commit.
+**Aktualisiert:** 22. Dezember 2026. **Phase:** Monorepo-Migration zur Abnahme; früher, navigierbarer iOS-UI-Prototyp. Übergang zu Local Core ist geplant, nicht begonnen. Statusangaben beziehen sich auf den lokalen Git-Arbeitsbaum, nicht auf einen unveränderlichen Release-Commit.
 
 ## Tatsächlich vorhanden
 
-- Native SwiftUI-App im Projekt `Placessenger.xcodeproj` mit ungewöhnlichem, JSON-artigem `project.xcproj`-Dateiformat; nicht `project.pbxproj`.
-- Scheme/Target `Placessenger`; `xcodebuild -list -project Placessenger.xcodeproj` lief am Stichtag erfolgreich.
+- Native SwiftUI-App im Projekt `ios/Placessenger.xcodeproj` mit ungewöhnlichem, JSON-artigem `project.xcproj`-Dateiformat; nicht `project.pbxproj`.
+- Scheme/Target `Placessenger`; `xcodebuild -list -project ios/Placessenger.xcodeproj` erkennt nach der Verschiebung Target, Scheme und Konfigurationen.
 - Swift-Versionseinstellung 5.0; iOS Deployment Target 27.2; Device Family `1,2,7` (iPhone, iPad, weitere deklarierte Apple-Gerätefamilie). Bundle-ID `com.ludwigschusterpersonalteam.Placessenger` steht im Projektfile und ist hier nur Statusfakt, keine Aufforderung zur Änderung.
 - SwiftUI, Observation, Foundation, CoreLocation und MapKit sind im Code. Keine Paketmanifest-/Package.resolved-/Pods-/Carthage-Dateien im Arbeitsbaum. `Playgrounds` wird in `ContentView.swift` importiert; der Repository-Stand allein klärt nicht, ob es aus der aktiven Xcode-Toolchain oder einer anderen Projektmechanik bereitgestellt wird.
 - Ordner: `Views/`, `Components/`, `Models/`, `MockData/`, `Theme/`, `Assets.xcassets/`.
@@ -13,18 +13,22 @@
 - Mockdaten umfassen fremde und eigene Demo-Pees, Status-/Gültigkeitswerte und Platzhalter. `PeeStore` lebt nur während der App-Sitzung: keine Persistenz.
 - Bildfunktion ist nur Platzhalter. Kein echter Upload, Standortzugriff, KeepAlive, Netzwerk, Backend, P2P, Authentifizierung oder Kryptografie gefunden.
 - App-Icons Any/Dark/Tinted sind in Assets vorhanden; in dieser Aufgabe nicht verändert.
+- Monorepo-Entscheidung und native Toolchains siehe ADR-031; `android/`, `backend/`, `infra/` und `scripts/` enthalten nur Platzhalter.
 
 ## Tests, Builds und Distribution
 
+- Nach der Migration wurde die VS-Code-Aufgabe `iOS: Build` mit Xcode 27.3 für `generic/platform=iOS Simulator` ausgeführt: `BUILD SUCCEEDED`. Dies belegt weder einen Simulatorstart noch fachliche oder visuelle Korrektheit.
+- Abschließender CLI-Build am 22. Dezember 2026 mit Xcode 27.3 (Build 27C47): `xcodebuild -project ios/Placessenger.xcodeproj -scheme Placessenger -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$HOME/Library/Developer/Xcode/DerivedData/Placessenger-VSCode" build` – `BUILD SUCCEEDED`. Xcode meldete, dass App-Intents-Metadaten mangels AppIntents-Framework-Abhängigkeit nicht extrahiert wurden. Kein Simulatorstart oder Gerätetest wurde damit durchgeführt.
+- Die VS-Code-Aufgabe `iOS: Open Xcode` öffnete das Projekt am neuen Pfad. Nach dem Schließen einer Meldung zum alten Workspace durch den Projektinhaber zeigte Xcode Projektstruktur, Swift-Quelltext und Scheme `Placessenger`.
 - Keine XCTest-/UI-Testdateien oder Testtargets im Repository gefunden. Scheme enthält einen Test-Action-Block, aber keine Testtarget-Referenz ist im gelesenen Scheme erkennbar.
-- Ein früherer Archive-Build wurde in einer vorherigen Arbeitssitzung als erfolgreich berichtet; für diese Bestandsaufnahme wurde kein Build/Archive oder Simulatorstart ausgeführt.
-- Xcode Cloud Manifest im Repository referenziert Target `Placessenger`; Workflows, Trigger, Zugangsdaten und erfolgreiche Runs sind dort nicht enthalten und daher nicht überprüfbar.
+- Ein früherer Archive-Build wurde in einer vorherigen Arbeitssitzung als erfolgreich berichtet; ein Archive oder Simulatorstart wurde im Rahmen der Migration bislang nicht ausgeführt.
+- **Xcode Cloud und TestFlight nach der Pfadverschiebung ausdrücklich noch nicht validiert.** Das Xcode-Cloud-Manifest im Repository referenziert Target `Placessenger`; Workflows, Trigger, Zugangsdaten und erfolgreiche Runs sind dort nicht enthalten. Workflowpfade, App-Store-Connect-Zuordnung, Cloud-Build und ein freigegebener TestFlight-Lauf müssen noch gemeinsam mit dem Projektinhaber geprüft werden.
 - Der Projektinhaber berichtet von echter iPhone-Installation über TestFlight und funktionierendem Deployment. Nicht unabhängig durch Repository oder diese Bestandsaufnahme verifiziert.
 - Export Compliance: automatische Info.plist-Generierung aktiv. Kein `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption` und kein tatsächlicher `ITSAppUsesNonExemptEncryption`-Eintrag ist in der aktuellen Projektkonfiguration dokumentiert. Siehe [`SECURITY.md`](SECURITY.md); in dieser Dokumentationsaufgabe nicht verändert.
 
-## Git-/Konfigurationsstatus zum Beginn dieses Auftrags
+## Git-/Konfigurationsstatus
 
-Git-Root: dieses Verzeichnis. `git status --short` zeigte bereits vor den Dokumentationsänderungen gestagte Umbenennungen aus `Untitled Project` nach `Placessenger`, hinzugefügte App-Icon-Dateien und mehrere untracked Quellordner. Dies sind vorhandene Benutzer-/Arbeitsbaumänderungen und wurden nicht zurückgesetzt. Xcode-Projektdatei selbst war im Status als Rename mit zusätzlichen unstaged Änderungen markiert. Keine Aussage über deren Urheberschaft.
+Die vom Projektinhaber abgenommene Monorepo-Migration verschiebt den bestehenden iOS-Prototyp und ergänzt Repository-Struktur, VS-Code-Aufgaben sowie Entwicklungsregeln. Die App-Quellen, Assets und Xcode-Projektkonfiguration wurden inhaltlich nicht geändert. Temporäre Build-Artefakte wurden nicht in das Repository übernommen. Die fachliche Produktimplementierung hat nicht begonnen.
 
 ## Einschränkungen und Risiken
 

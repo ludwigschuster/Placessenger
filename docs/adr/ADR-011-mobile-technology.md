@@ -4,6 +4,8 @@
 - **Status:** Open; iOS teilweise durch Implementierung konkretisiert
 - **Herkunft:** Sinngemäß aus bisheriger Planung rekonstruiert.
 
+**Nachtrag vom 22. Dezember 2026:** [ADR-031](ADR-031-monorepo-development-environment.md) dokumentiert die spätere ausdrückliche Entscheidung für eigenständige native Implementierungen mit Swift/SwiftUI und Kotlin. Der folgende Text bewahrt den historischen Stand; gemeinsamer Core und weitere Android-Technologiedetails bleiben offen.
+
 ## Kontext
 iOS und Android sind Zielplattformen; derzeit existiert nur ein nativer iOS-Prototyp.
 

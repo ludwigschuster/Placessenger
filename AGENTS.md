@@ -13,6 +13,7 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 
 ## Implementierung und Architektur
 
+- Placessenger ist ein Monorepo. Zuständigkeiten, VS-Code-Aufgaben und native Toolchains stehen in `docs/REPOSITORY_STRUCTURE.md`, `docs/DEVELOPMENT.md` und ADR-031. Pfadspezifische Copilot-Anweisungen stehen in `.github/instructions/`.
 - Ändere nur den beauftragten Umfang; bevorzuge kleine, nachvollziehbare Änderungen.
 - Erhalte bestehende Funktionalität; vermeide unnötiges Refactoring und externe Abhängigkeiten.
 - Trenne UI, Fachlogik und Infrastruktur; berücksichtige Testbarkeit, Swift Concurrency, Thread Safety, Datenschutz, Sicherheit, Barrierefreiheit und mobile Hintergrundgrenzen.

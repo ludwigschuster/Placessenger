@@ -5,7 +5,7 @@ Dieses Dokument hält vom Projektinhaber bestätigte Produkt-/Architekturentsche
 ## Akzeptierte, nummerierte Grundlagen
 
 - **ADR-001 – Projektname (Accepted):** Projekt und Produkt heißen Placessenger; Verbindung von realen Orten und digitalen Nachrichten.
-- **ADR-002 – Zielplattformen (Accepted):** iOS und Android. Der aktuelle Code ist nativ Swift/SwiftUI für iOS; dies legt Android-Technik oder gemeinsame Core-Technologie nicht fest.
+- **ADR-002 – Zielplattformen (Accepted):** iOS und Android. Die spätere native Entwicklungsentscheidung für Swift/SwiftUI und Kotlin ist in ADR-031 dokumentiert; eine gemeinsame Core-Technologie ist nicht festgelegt.
 - **ADR-003 – Ortsgebundene Kommunikation (Accepted):** Pees sind an reale geografische Orte gebunden. Entfernung, Genauigkeit, Zugriffsradius und Sichtbarkeit sind offen.
 - **ADR-004 – Dezentrale Inhaltspeicherung (Accepted):** Inhalte werden ausschließlich auf Teilnehmergeräten gespeichert; kein zentrales Backend als dauerhafter oder temporärer Inhaltspeicher. Lokale Persistenz sowie Betriebssystem-/Cloud-Backups sind offen.
 - **ADR-005 – Zentrales Metadatenverzeichnis (Accepted):** Backend darf Metadaten und Verwaltungsinformationen verwalten, nicht Nachrichteninhalte. Ursprünglich erwogen: Standort, Zeitstempel, Benutzername/Autorenreferenz. Zulässige Felder und Schema müssen noch bestimmt werden.
@@ -14,7 +14,7 @@ Dieses Dokument hält vom Projektinhaber bestätigte Produkt-/Architekturentsche
 - **ADR-008 – Standortbasierte Benachrichtigungen (Accepted, konzeptionell):** grundsätzlich vorgesehen; Trigger, Frequenz, Berechtigungen und Hintergrundmechanik offen, keine manipulative Nutzung.
 - **ADR-009 – Ende-zu-Ende-Verschlüsselung (Proposed):** wurde vorgeschlagen, ist kein akzeptierter technischer Beschluss. Identität, Schlüsselverwaltung, Austausch, Empfänger/Berechtigungen, Protokolle, lokale Verschlüsselung und Wiederherstellung offen.
 - **ADR-010 – Übertragungsprotokoll (Open):** P2P-Technologie offen; Interoperabilität, NAT Traversal, Mobil-Erreichbarkeit, Hintergrundausführung, Relay, Energie und Sicherheit untersuchen. Relays dürfen keine zentrale Inhaltsdatenbank entstehen lassen.
-- **ADR-011 – Mobile Implementierung (Open/teilweise konkretisiert):** Plattformen akzeptiert; iOS heute Swift/SwiftUI. Android-/Cross-Platform- und Core-Strategie offen.
+- **ADR-011 – Mobile Implementierung (historisch Open/teilweise konkretisiert):** ADR-031 dokumentiert die spätere Entscheidung für eigenständige native Implementierungen mit Swift/SwiftUI und Kotlin. Android-UI-Framework und gemeinsame Core-Technologie bleiben offen.
 - **ADR-012 – Backend-Technologie (Open):** Sprache, Framework, Datenbank, API, Hosting, Authentifizierung, Skalierung und Betrieb nicht beschlossen.
 - **ADR-013 – Dezentrale Replikation (Accepted):** Kopien auf mehreren Teilnehmergeräten können Verfügbarkeit erhöhen; durch ADR-029 nur nach bewusstem Abruf. Faktor, Dauer, Grenzen und Peer-Wahl offen.
 - **ADR-014 – Inhaltsabruf von anderen Geräten (Accepted):** Abruf darf von einem anderen geeigneten Gerät mit zulässiger Kopie kommen, nicht ausschließlich vom Autorengerät. Peer-Auswahl, Autorisierung, Integrität und Validierung offen.
@@ -23,6 +23,7 @@ Dieses Dokument hält vom Projektinhaber bestätigte Produkt-/Architekturentsche
 - **ADR-017 – Synchronisierte Löschung (Accepted):** regelkonforme Geräte sollen widerrufene/ungültige Kopien unzugänglich machen oder löschen. Offline-Verzögerungen und Gültigkeitsfristen berücksichtigen; keine absolute Garantie für Screenshots, Backups oder manipulierte Clients.
 - **ADR-029 – Passive Replikation (Accepted, verbindlich):** keine ungefragten vollständigen Downloads oder Hintergrundreplikation fremder Pees. Replikation erst nach bewusster Interaktion; Metadaten-Discovery kann separat stattfinden. Konkretisiert ADR-006 und begrenzt ADR-013.
 - **ADR-030 / Product Principle 001 – Real Life (inhaltlich Accepted; ID war Vorschlag):** echtes Leben, Bewegung, Entdeckung und Begegnung stehen im Mittelpunkt; Smartphone ist Werkzeug. Die drei deutschen Leitgedanken aus [`PRODUCT_VISION.md`](PRODUCT_VISION.md) sind maßgeblich. *Real Life First* bleibt interner Arbeitstitel, kein öffentlicher Claim.
+- **ADR-031 – Monorepo und native Entwicklungsumgebung (Accepted):** Ein Repository für die eigenständigen nativen Apps, zukünftiges Backend und Infrastruktur sowie gemeinsame Dokumentation. VS Code mit Copilot ist zentrale Agentenumgebung; Xcode und Android Studio bleiben native Entwicklungsumgebungen.
 
 ## Weitere akzeptierte Grundlagen ohne gesicherte historische ADR-Nummer
 

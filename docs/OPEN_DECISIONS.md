@@ -32,7 +32,7 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Plattform und Produkt
 
-- Android-Technologie und gemeinsame plattformübergreifende Core-Implementierung.
+- Android-UI-Framework und Mindestversion sowie gemeinsame plattformübergreifende Core-Implementierung; die native Kotlin-Richtung ist in ADR-031 entschieden.
 - Native UI-Umsetzung je Plattform, gemeinsame Datenformate und Kompatibilitätsregeln.
 - Barrierefreiheit, internationale Formate, Offline-Erlebnis und Datenschutztexte.
 - Soziale Funktionen: Freundschaften, Gruppen, Kontakte, Follower und Privatsphäre.

@@ -21,3 +21,5 @@ Android-Technologie, gemeinsamer Core und Interoperabilitätsumfang.
 
 ## Verwandte ADRs
 ADR-011, ADR-010.
+
+**Nachtrag vom 22. Dezember 2026:** Die spätere Entscheidung für eigenständige native Implementierungen mit Swift/SwiftUI und Kotlin ist in [ADR-031](ADR-031-monorepo-development-environment.md) dokumentiert.

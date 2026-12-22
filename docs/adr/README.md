@@ -14,7 +14,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-008 | Standortbasierte Benachrichtigungen | Accepted (konzeptionell) | [008](ADR-008-location-notifications.md) |
 | ADR-009 | Ende-zu-Ende-Verschlüsselung | Proposed | [009](ADR-009-end-to-end-encryption.md) |
 | ADR-010 | Übertragungsprotokoll | Open | [010](ADR-010-transport-protocol.md) |
-| ADR-011 | Mobile Implementierungstechnologie | Open / teilweise konkretisiert | [011](ADR-011-mobile-technology.md) |
+| ADR-011 | Mobile Implementierungstechnologie | Historisch Open; durch ADR-031 teilweise konkretisiert | [011](ADR-011-mobile-technology.md) |
 | ADR-012 | Backend-Technologie | Open | [012](ADR-012-backend-technology.md) |
 | ADR-013 | Dezentrale Replikation | Accepted | [013](ADR-013-decentralized-replication.md) |
 | ADR-014 | Abruf von anderen Endgeräten | Accepted | [014](ADR-014-peer-content-retrieval.md) |
@@ -23,6 +23,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-017 | Synchronisierte Löschung lokaler Kopien | Accepted | [017](ADR-017-synchronized-local-deletion.md) |
 | ADR-029 | Passive Replikation | Accepted, verbindlich | [029](ADR-029-passive-replication.md) |
 | ADR-030 / Product Principle 001 | Real Life | Inhalt Accepted; ID war Vorschlag | [030](ADR-030-real-life-principle.md) |
+| ADR-031 | Monorepo und native Entwicklungsumgebung | Accepted | [031](ADR-031-monorepo-development-environment.md) |
 
 ## Historische Lücken
 

@@ -1,9 +1,44 @@
-# GitHub Copilot – Placessenger
+# GitHub Copilot – Projektanweisungen für Placessenger
 
-Vor jeder Entwicklungsaufgabe zuerst [`AGENTS.md`](../AGENTS.md), [`docs/PROJECT_STATUS.md`](../docs/PROJECT_STATUS.md) und [`docs/PRODUCT_VISION.md`](../docs/PRODUCT_VISION.md) lesen. Für den konkreten Auftrag außerdem [`docs/ARCHITECTURE_BASELINE.md`](../docs/ARCHITECTURE_BASELINE.md), relevante Architektur- und Sicherheitsdokumentation, den ADR-Index und aufgabenrelevante akzeptierte ADRs sowie [`docs/OPEN_DECISIONS.md`](../docs/OPEN_DECISIONS.md) prüfen.
+## Verbindliche Projektgrundlage
 
-Akzeptierte Entscheidungen sind verbindlich; offene Technologien sind nicht beschlossen. Implementiert, simuliert, geplant und nur berichtet müssen klar getrennt bleiben. Nur den beauftragten Umfang ändern und die Placessenger-Produktphilosophie berücksichtigen.
+- Lies vor jeder Entwicklungsaufgabe `AGENTS.md`, `docs/PROJECT_STATUS.md` und `docs/PRODUCT_VISION.md`. Prüfe außerdem `docs/ARCHITECTURE_BASELINE.md`, `docs/PLACESSENGER_ARCHITECTURE_BASELINE.md`, relevante Architektur- und Sicherheitsdokumentation, `docs/OPEN_DECISIONS.md`, den ADR-Index und aufgabenrelevante akzeptierte ADRs.
+- Die zuletzt vom Projektinhaber freigegebene Architekturdokumentation ist verbindliche Grundlage. Bekannte Widersprüche zwischen Baselines und historische ADR-Zuordnungen nicht eigenmächtig auflösen.
+- Unterscheide ausdrücklich zwischen beschlossenen Entscheidungen, Empfehlungen, Vorschlägen, offenen Fragen, Implementierung, Simulation und nur berichteten Eigenschaften. Entwürfe, Beispiele und Testwerte sind keine freigegebenen Anforderungen.
+- Falls die Dokumentation fehlt, widersprüchlich oder unklar ist, weise darauf hin und kläre die betroffene Entscheidung mit dem Projektinhaber, bevor du sie implementierst.
+- Ändere beschlossene Architekturentscheidungen nicht eigenmächtig. Neue Architekturentscheidungen und Änderungen bestehender Entscheidungen müssen vor ihrer Umsetzung abgestimmt und nach Freigabe als ADR dokumentiert werden.
+- Beachte historische ADR-Nummernkollisionen. Referenziere betroffene ADRs mit Nummer und Titel; vergib neue Nummern erst nach Abgleich mit dem ADR-Register.
 
-Xcode-Projektdateien und Deployment-Konfiguration sind besonders geschützt: Dateiformat erhalten, unnötige Änderungen vermeiden und nach jeder beauftragten Projektkonfigurationsänderung unmittelbar `xcodebuild -list` sowie die betroffene Konfiguration validieren. Benutzeränderungen, Signing, Bundle-ID, Provisioning, Xcode Cloud, App-Icons, Gerätefamilien, Versionen und Export Compliance nicht ohne Auftrag verändern.
+## Produkt- und Architekturprinzipien
 
-Änderungen, tatsächlich ausgeführte Tests/Builds und verbleibende Risiken dokumentieren. Keine nicht ausgeführten Prüfungen behaupten. Vollständige Regeln stehen in `AGENTS.md`.
+- Placessenger verbindet Menschen mit realen Orten und miteinander. Das Smartphone dient als Werkzeug für das reale Erlebnis. Berücksichtige PP-001 bei fachlichen und technischen Entscheidungen.
+- Verwende die Fachbegriffe Pee (Singular) und Pees (Plural).
+- Halte die zentrale Discovery-, Verzeichnis- und Gültigkeitsebene von der dezentralen Inhaltsebene getrennt.
+- Speichere Pee-Inhalte ausschließlich auf Teilnehmergeräten. Implementiere keine zentrale Inhaltsdatenbank, auch nicht verschlüsselt oder temporär.
+- Rufe fremde Pee-Inhalte ausschließlich bei bewusster Benutzerinteraktion ab (passive Replikation gemäß ADR-029). Kein automatischer Inhalts-Prefetch und keine aktive Hintergrundverteilung.
+- Berücksichtige autorabhängige Gültigkeit, Widerruf (Kill Switch), lokale Löschung und das zentrale Peer-Verzeichnis gemäß den beschlossenen Grundlagen. Leser dürfen die Gültigkeit eines Pee nicht unabhängig vom Autor verlängern.
+- Erhebe keine zusätzlichen personenbezogenen Metadaten ohne fachlich begründeten Bedarf und abgestimmte Entscheidung.
+- Behaupte keine garantierte Hintergrund-Erreichbarkeit, sofortige globale Löschung oder Kontrolle über externe Kopien.
+- Behandle insbesondere Transportprotokoll, Relay-Nutzung, Backend-Technologie, endgültige Datenmodelle, Kryptografie und konkrete Gültigkeitsfristen entsprechend ihrem dokumentierten Entscheidungsstatus. Übernimm keine offenen Vorschläge als Produktivanforderungen.
+
+## Entwicklung
+
+- Placessenger ist ein Monorepo; Zuständigkeiten und Entwicklungsabläufe stehen in `docs/REPOSITORY_STRUCTURE.md`, `docs/DEVELOPMENT.md` und ADR-031. VS Code mit Copilot ist die zentrale Agentenumgebung.
+- Berücksichtige die beschlossene native Entwicklungsrichtung: Swift/SwiftUI und Xcode für iOS sowie Kotlin und Android Studio für Android. Orientiere dich an der tatsächlich vorhandenen Projektstruktur und den freigegebenen Spezifikationen.
+- Bewahre die gemeinsame fachliche Semantik und die plattformübergreifende Interoperabilität.
+- Prüfe vorhandenen Code und vorhandene Dokumentation, bevor du Änderungen vornimmst. Melde Widersprüche zur freigegebenen Architektur und schlage eine Lösung vor, bevor du den betreffenden Code oder die Dokumentation änderst.
+- Beschränke Änderungen auf den vereinbarten Aufgabenbereich. Vermeide unnötige Abhängigkeiten, große Refactorings und nicht beauftragte Funktionen.
+- Kennzeichne Experimente, Mockups und Proofs of Concept als solche. Stelle sie nicht als produktionsreife oder freigegebene Implementierung dar.
+- Ergänze geeignete Tests für das geänderte Verhalten. Führe verfügbare Builds und Tests aus und berichte transparent über Ergebnisse, Fehler und nicht durchgeführte Prüfungen.
+- Xcode-Projektdateien und Deployment-Konfiguration sind besonders geschützt: Dateiformat erhalten, unnötige Änderungen vermeiden und nach jeder beauftragten Projektkonfigurationsänderung unmittelbar `xcodebuild -list` sowie die betroffene Konfiguration validieren. Benutzeränderungen, Signing, Bundle-ID, Provisioning, Xcode Cloud, App-Icons, Gerätefamilien, Versionen und Export Compliance nicht ohne Auftrag verändern.
+- Lege keine Zugangsdaten, privaten Schlüssel oder Tokens im Repository ab.
+
+## Sprache und Kommunikation
+
+- Antworte und dokumentiere fachliche Entscheidungen, ADRs und Umsetzungsvorschläge auf Deutsch.
+- Verwende englische Bezeichner im Quellcode, englische Code-Kommentare und englische Commit-Nachrichten.
+- Halte Benutzeroberflächentexte für die spätere Lokalisierung vom fachlichen Code getrennt; berücksichtige dabei den bestehenden Projektstand.
+- Nenne bei relevanten Änderungen die betroffenen ADRs, Annahmen, offenen Fragen und Auswirkungen. Mache kenntlich, wenn etwas nicht überprüft werden konnte.
+- Wenn der Projektinhaber ausschließlich eine Analyse oder einen Abgleich ohne Codeänderungen beauftragt, ändere keine Projektdateien.
+
+Vollständige übergreifende Regeln stehen in `AGENTS.md`; pfadspezifische Regeln stehen in `.github/instructions/`.
