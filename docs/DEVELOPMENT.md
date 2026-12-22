@@ -14,7 +14,9 @@ Visual Studio Code mit GitHub Copilot ist die zentrale Agentenumgebung; Xcode un
 
 Das Projekt benötigt eine Xcode-Version, die das vorhandene `project.xcproj`-Format und die aktuellen Build-Einstellungen versteht. Verifizierte Toolchain bei der Migration: Xcode 27.3. Projektdatei: `ios/Placessenger.xcodeproj/project.xcproj`; Scheme und Target: `Placessenger`; Build-Konfigurationen: Debug und Release. Die aktive Installation kann lokal abweichen.
 
-Das konfigurierte iOS Deployment Target ist 27.2 (nicht iOS 17). Gerätfamilie laut Projekt: `1,2,7`. Swift-Versionseinstellung: 5.0. Das Projekt hat kein `Package.resolved`, Podfile oder Cartfile. `ios/Package.swift` stellt getrennte Domain- und Persistenztargets sowie ein SwiftPM-Testtarget für Domain- und SwiftData-Unit-Tests bereit; `Playgrounds`-Import in `ContentView.swift` muss bei Toolchain-Wechsel verifiziert werden.
+Das konfigurierte iOS Deployment Target ist 27.2 (nicht iOS 17). Gerätfamilie laut Projekt: `1,2,7`. Swift-Versionseinstellung: 5.0. Das Projekt hat kein `Package.resolved`, Podfile oder Cartfile. `ios/Package.swift` stellt getrennte Domain-, Persistenz- und Standorttargets sowie ein SwiftPM-Testtarget für Domain-, Standortdienst- und SwiftData-Unit-Tests bereit; `Playgrounds`-Import in `ContentView.swift` muss bei Toolchain-Wechsel verifiziert werden. Das Xcode-App-Target verwendet Folder-Membership für `Placessenger`; neue Swift-Quelldateien in diesem Ordner benötigen daher keine manuelle Quelldateiliste.
+
+Die iOS-App-Konfiguration generiert ihre Info.plist. Der `INFOPLIST_KEY_NSLocationWhenInUseUsageDescription`-Buildsetting-Eintrag enthält den deutschen Zwecktext für die aktive Erstellung eines Pee. Es wird keine dauerhafte oder Hintergrundberechtigung angefordert. Nach einer Änderung der Projektkonfiguration zuerst `xcodebuild -list -project ios/Placessenger.xcodeproj` ausführen und danach die betroffene Build-Konfiguration prüfen.
 
 ## Build und Simulator
 
@@ -31,7 +33,7 @@ Archive werden mit Scheme `Placessenger`, Konfiguration Release und Archive Acti
 
 ## Tests
 
-Das Xcode-Projekt besitzt kein XCTest-/UI-Testtarget; der Scheme-Testabschnitt allein belegt keine ausführbaren Xcode-Tests. Domain- und dateibasierte Persistenztests laufen separat über SwiftPM: `swift test --package-path ios`. Persistenztests verwenden temporäre Testverzeichnisse außerhalb des Repositorys; der App-Store-Pfad ist `Application Support/Placessenger/SensitivePees/Pees.store`, wie in ADR-034 festgelegt. Vor Änderungen an Xcode-Testtargets zuerst Projektformat und Projektmechanik prüfen; dokumentiere jeden tatsächlich ausgeführten Test. Backup-Attribute in lokalen Tests ersetzen keine Geräte-/Backup-Validierung.
+Das Xcode-Projekt besitzt kein XCTest-/UI-Testtarget; der Scheme-Testabschnitt allein belegt keine ausführbaren Xcode-Tests. Domain-, Location-Service- und dateibasierte Persistenztests laufen separat über SwiftPM: `swift test --package-path ios`. Standortdiensttests verwenden einen simulierten Provider und einen kontrollierbaren Timeout-Scheduler; simulierte Koordinaten gehören ausschließlich in Tests/Previews. Die Core-Location-Integration ist im iOS-Simulator-Build kompilierbar, doch Simulator-/SwiftPM-Tests beweisen weder echte GPS-Qualität noch vollständige Berechtigungsabläufe auf einem iPhone. Persistenztests verwenden temporäre Testverzeichnisse außerhalb des Repositorys; der App-Store-Pfad ist `Application Support/Placessenger/SensitivePees/Pees.store`, wie in ADR-034 festgelegt. Vor Änderungen an Xcode-Testtargets zuerst Projektformat und Projektmechanik prüfen; dokumentiere jeden tatsächlich ausgeführten Test. Backup-Attribute in lokalen Tests ersetzen keine Geräte-/Backup-Validierung.
 
 ## Git-Workflow
 

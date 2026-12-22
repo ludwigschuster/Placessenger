@@ -29,9 +29,20 @@ let package = Package(
                 "SwiftDataPeeRepository.swift",
             ]
         ),
+        .target(
+            name: "PeeLocation",
+            dependencies: ["PeeDomain"],
+            path: "Placessenger/Location",
+            sources: [
+                "CoreLocationFixProvider.swift",
+                "LocationFixProvider.swift",
+                "LocationFixService.swift",
+                "LocationTimeoutScheduler.swift",
+            ]
+        ),
         .testTarget(
             name: "PeeDomainTests",
-            dependencies: ["PeeDomain", "PeePersistence"],
+            dependencies: ["PeeDomain", "PeePersistence", "PeeLocation"],
             path: "PlacessengerTests"
         ),
     ]

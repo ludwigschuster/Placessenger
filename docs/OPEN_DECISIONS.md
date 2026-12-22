@@ -30,7 +30,7 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 - Exakte zulässige Metadaten, Aufbewahrung, Zugriff, Protokollierung, Löschung und Datenschutzfolgen.
 - Zentrales Peer-Verzeichnis: Identifikatoren, Erreichbarkeitsdaten, Aktualisierung und minimale Disclosure.
 - Missbrauchsprävention, Moderation, Meldungen, Blockierung und sichere Konfliktbehandlung.
-- Discovery-Radius/-Genauigkeit, Standortnachweis, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen. Die vorläufigen Qualitätsgrenzen eines Erstellungs-Fixes stehen in ADR-033; Core-Location-Integration und Validierung auf realen Geräten stehen noch aus.
+- Discovery-Radius/-Genauigkeit, Standortnachweis, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen. Die vorläufigen Qualitätsgrenzen eines Erstellungs-Fixes stehen in ADR-033. Der native iOS-Core-Location-Dienst ist implementiert; praktische Prüfung auf realen Geräten sowie seine Anbindung an den Pee-Erstellungsablauf stehen noch aus.
 - KeepAlive- und Gültigkeitsfristen einschließlich ADR-028; historische Fristen sind nicht überliefert.
 
 ## Plattform und Produkt
