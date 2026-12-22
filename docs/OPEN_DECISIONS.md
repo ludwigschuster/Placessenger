@@ -5,7 +5,7 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 ## Fachmodell und Speicherung
 
 - Plattformübergreifendes Feld-/Serialisierungsformat und Versionierung des in ADR-032 festgelegten Domain Models; Discovery-Metadatenprojektion und Identität über die Installationsgrenze hinaus.
-- Lokale Persistenztechnologie, Migrationen, Speichergrenzen, Retention sowie Verhalten von OS-/Cloud-Backups.
+- Versionierte Persistenzmigrationen, Speichergrenzen, Retention und Lösch-/Eviction-Verhalten; die iOS-Technologie und der Backup-Ausschluss sind in ADR-034 entschieden.
 - Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Genauigkeit von Discovery-Geodaten.
 - Gültigkeitsnachweise: Format, Aussteller, Laufzeit, Erneuerung, Offline-Nutzung und manipulierte Gerätezeit.
 - KeepAlive-Intervalle, Toleranzfristen, Offline-/Gerätewechselverhalten und Wiederherstellung.
@@ -16,6 +16,9 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 - Identitäts- und Authentifizierungsmodell, Autorisierung, Empfänger- und Sichtbarkeitsmodell.
 - Kryptografische Identitäten, Signaturen, E2E-Verschlüsselung, Schlüsselverwaltung, Austausch, Gerätewechsel und Wiederherstellung.
+- Konkrete gerätegebundene Verschlüsselung und Schlüsselverwaltung sensibler lokaler Pee-Daten (ADR-034: Voraussetzung vor produktiver Nutzung).
+- Gerätemigration ist ein wichtiger späterer Entwicklungsmeilenstein: direkte Übertragung soll bewusst und autorisiert erfolgen. Autorisierung, Ablauf, Interoperabilität und Fehlerverhalten bleiben offen (ADR-034); bis zur Umsetzung ist der Verlust lokaler Pee-Daten bei Geräteverlust oder Deinstallation ausdrücklich akzeptiert. Keine automatische Wiederherstellung sensibler Pee-Daten auf neuen Geräten.
+- Praktische Verifikation des SwiftData-Backup-Ausschlusses auf realen iOS-Geräten und anhand tatsächlicher Betriebssystem-/Cloud-Backups.
 - Konkrete sichere Protokolle und Verfahren; keine eigenen Algorithmen.
 - P2P-Technologie, Peer Discovery, Identifikatoren, Verbindung, NAT Traversal, Hintergrundkommunikation und Plattforminteroperabilität.
 - Relay-Strategie, Verfügbarkeit, Vertrauen, Missbrauchsresistenz und Sicherstellung, dass keine zentrale Inhaltsdatenbank entsteht.

@@ -26,6 +26,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-031 | Monorepo und native Entwicklungsumgebung | Accepted | [031](ADR-031-monorepo-development-environment.md) |
 | ADR-032 | Pee Domain Model | Accepted | [032](ADR-032-pee-domain-model.md) |
 | ADR-033 | Standortfix-Qualität bei Pee-Erstellung | Accepted, vorläufig zu validieren | [033](ADR-033-pee-location-fix-policy.md) |
+| ADR-034 | Lokale Persistenz und Backup-Verhalten | Accepted | [034](ADR-034-local-pee-persistence-and-backup.md) |
 
 ## Historische Lücken
 

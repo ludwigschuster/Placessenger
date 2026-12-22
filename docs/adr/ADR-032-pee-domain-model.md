@@ -50,3 +50,7 @@ Discovery-Metadatenprojektion, über Installationen hinausgehende Identität, G�
 ## Verwandte ADRs
 
 ADR-003, ADR-004, ADR-005, ADR-006, ADR-013, ADR-014, ADR-015, ADR-016, ADR-017, ADR-020, ADR-021, ADR-023, ADR-028, ADR-029 und ADR-033.
+
+## Nachtrag
+
+Die bei Annahme noch offene iOS-Persistenz- und Backup-Entscheidung wurde durch ADR-034 – Lokale Persistenz und Backup-Verhalten akzeptiert. Diese Ergänzung ändert keine fachlichen Invarianten dieses Domain Models; plattformübergreifende Persistenz- und Serialisierungsfragen bleiben offen.

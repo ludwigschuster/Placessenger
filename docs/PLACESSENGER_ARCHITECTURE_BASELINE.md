@@ -591,7 +591,7 @@ E1 nennt Quellen zu WebRTC, RFC 8831, libp2p, UniFFI, Apple Background Tasks/Pus
 
 ### 10.1 Entwicklungsstand aus ergänzendem Projektkontext
 
-K1 beschreibt lokale native Entwicklung mit Xcode/SwiftUI und Android Studio/Kotlin, GitHub Copilot Agent, Repository in GitHub sowie einen iOS-UI-Mockup in TestFlight. Das Domain Model gemäß ADR-032 und die vorläufige Standortfix-Policy gemäß ADR-033 sind inzwischen implementiert und lokal getestet. Core-Location-Integration, Persistenz, Backendfunktionen und P2P-Verbindungen sind damit nicht implementiert oder validiert; die Standortgrenzwerte müssen noch auf realen Geräten geprüft werden.
+K1 ist ein historischer Projektkontext zu lokaler nativer Entwicklung mit Xcode/SwiftUI und Android Studio/Kotlin, GitHub Copilot Agent, Repository in GitHub sowie einem iOS-UI-Mockup in TestFlight. Das Domain Model gemäß ADR-032 und die vorläufige Standortfix-Policy gemäß ADR-033 sind implementiert und lokal getestet. Core-Location-Integration, Backendfunktionen und P2P-Verbindungen sind nicht implementiert oder validiert; die Standortgrenzwerte müssen noch auf realen Geräten geprüft werden. Der Persistenzstatus wurde nachträglich durch ADR-034 konkretisiert (siehe Abschnitt 11.1).
 
 ## 11. Implementierungsleitplanken und Umgang mit diesem Dokument
 
@@ -605,5 +605,9 @@ Für Coding-Agenten und weitere Planung:
 6. Das freigegebene Pee Domain Model ist in ADR-032 beschrieben; vorläufige Erstellungs-Fixgrenzen stehen in ADR-033. Plattformübergreifendes Serialisierungsformat, konkrete Discovery-Projektion, serverseitiger Gültigkeitszustand und Transportnachrichten bleiben davon getrennte offene Spezifikationen.
 7. Keine absolute Lösch-, Sicherheits- oder Verfügbarkeitsgarantie für fremde Geräte behaupten.
 8. Neue Produktentscheidungen anhand der Frage prüfen: Unterstützt sie das reale Leben und echte Kontakte, statt das Telefon selbst zum Erlebnis zu machen?
+
+### 11.1 Nachtrag – lokale iOS-Persistenz (ADR-034, Accepted)
+
+ADR-034 konkretisiert die zuvor offenen Punkte zu lokaler Persistenz und OS-/Cloud-Backups für iOS: SwiftData wird ohne CloudKit hinter einer Repository-Schnittstelle verwendet; sensible eigene und bewusst abgerufene fremde Pee-Daten werden vom regulären Backup ausgeschlossen. Das Backup-Attribut ist keine Verschlüsselung. Gerätegebundene Verschlüsselung ist Voraussetzung vor produktiver Nutzung und bleibt technisch offen. Die derzeitige Implementierung ist lokal testbar, aber noch nicht mit dem simulierten Veröffentlichungsablauf verbunden; reale iOS-Geräte- und Backup-Validierung steht aus. Frühere Aussagen in diesem historisch gewachsenen Dokument, die Persistenz und Backup als offen bezeichnen, sind für die in ADR-034 ausdrücklich geregelten iOS-Entscheidungen entsprechend nachträglich konkretisiert; weitere Plattform- und Schemafragen bleiben offen.
 
 **Ende der konsolidierten Baseline.**

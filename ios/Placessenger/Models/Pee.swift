@@ -163,6 +163,22 @@ public struct Pee: Hashable, Identifiable, Sendable {
         )
     }
 
+    public static func restore(
+        metadata: PeeMetadata,
+        content: PeeContent,
+        authorControlState: PeeAuthorControlState
+    ) throws -> Pee {
+        if case let .revoked(at) = authorControlState, at < metadata.publishedAt {
+            throw PeeDomainError.revocationBeforePublication
+        }
+
+        return Pee(
+            metadata: metadata,
+            content: content,
+            authorControlState: authorControlState
+        )
+    }
+
     public func revoked(by authorID: AuthorID, at date: Date) throws -> Pee {
         guard metadata.authorID == authorID else {
             throw PeeDomainError.unauthorizedRevocation

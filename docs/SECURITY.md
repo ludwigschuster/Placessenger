@@ -2,7 +2,7 @@
 
 ## Sicherheitsstatus
 
-Die Sicherheitsarchitektur ist im aktuellen UI-Prototyp **nicht produktiv implementiert**. Die Repository-Prüfung fand keine eigene Verschlüsselung, CryptoKit-, Security- oder CommonCrypto-Verwendung, kryptografischen Algorithmen, externen kryptografischen Pakete, Netzwerk-/P2P-Kommunikation, Authentifizierung oder Schlüsselverwaltung. Die App verwendet lokale Mockdaten im Arbeitsspeicher. Es wurden im Quellcode keine Netzwerk-APIs gefunden. Das ist eine Momentaufnahme des untersuchten Repository-Stands, keine Garantie über zukünftige Builds oder außerhalb des Repositorys eingebundene Toolchain-Komponenten.
+Die Sicherheitsarchitektur ist **nicht produktiv implementiert**. Die iOS-App enthält inzwischen eine lokale SwiftData-Persistenz gemäß ADR-034, die noch nicht mit dem UI-Veröffentlichungsablauf verbunden ist. Der Store ist nicht verschlüsselt; es wurden keine eigenen Kryptografiealgorithmen, CryptoKit-/Security-/CommonCrypto-Nutzung, externen Kryptografiepakete, Netzwerk-/P2P-Kommunikation, produktive Authentifizierung oder Schlüsselverwaltung festgestellt. Die UI verwendet weiterhin lokale Mockdaten. Es wurden im Quellcode keine Netzwerk-APIs gefunden. Das ist eine Momentaufnahme des untersuchten Repository-Stands, keine Garantie über zukünftige Builds oder außerhalb des Repositorys eingebundene Toolchain-Komponenten.
 
 Vorgesehen beziehungsweise diskutiert, aber nicht implementiert: kryptografische Identitäten, geeignete Signaturverfahren, verschlüsselte Peer-to-Peer-Kommunikation, E2E-Verschlüsselung (bisher Proposed), sichere Schlüsselverwaltung, zeitlich begrenzte Gültigkeitsnachweise und Widerruf. Konkrete Verfahren sind offen. Keine selbst erfundenen kryptografischen Algorithmen.
 
@@ -13,6 +13,12 @@ Vorgesehen beziehungsweise diskutiert, aber nicht implementiert: kryptografische
 - Datenschutz und Datensparsamkeit gelten für Inhalt **und Metadaten**. Ein Backend ohne Nachrichteninhalte ist nicht automatisch frei von personenbezogenen Daten.
 - Sicherheitsrelevante Architekturentscheidungen benötigen eigene ADRs und angemessene Prüfung.
 - Sichere Speicherung, Authentisierung, Autorisierung, Integrität, Schlüsselrotation, Wiederherstellung und Missbrauchsmodellierung sind vor produktiver Kommunikation zu entwerfen.
+
+## Lokale Pee-Persistenz
+
+ADR-034 legt SwiftData ohne CloudKit fest und schließt eigene sowie bewusst abgerufene fremde Pee-Daten über `isExcludedFromBackup` vom regulären OS-/Cloud-Backup aus. Dieser Dateisystemhinweis ist keine Verschlüsselung und keine kryptografische Garantie gegen Kopieren oder Zugriff. Die aktuelle Implementierung besitzt keine gerätegebundene Verschlüsselung und ist ausschließlich ein lokaler Entwicklungsstand; gerätegebundene Verschlüsselung muss vor produktiver Nutzung in einem separaten ADR entschieden und umgesetzt werden. Die Attribute wurden mit dateibasierten Tests auf dem lokalen macOS-Testhost geprüft, aber noch nicht auf einem iOS-Gerät oder anhand tatsächlicher Backups.
+
+Der Verlust lokaler Pee-Daten durch Geräteverlust oder Deinstallation ist im aktuellen Entwicklungsstand ausdrücklich akzeptiert. Eine spätere bewusste, autorisierte Gerätemigration ist ein eigener Meilenstein; bis dahin ist keine automatische Wiederherstellung vorgesehen.
 
 ## Grenzen dezentraler Datenhoheit
 

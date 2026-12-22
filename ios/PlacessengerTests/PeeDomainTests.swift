@@ -12,6 +12,32 @@ final class PeeDomainTests: XCTestCase {
         XCTAssertEqual(pee.authorControlState, .published)
     }
 
+    func testRestoreDoesNotRevalidateOriginalFixAgainstCurrentTime() throws {
+        let publishedAt = Date(timeIntervalSinceNow: -86_400)
+        let location = try GeoLocation(
+            latitude: 52.52,
+            longitude: 13.405,
+            capturedAt: publishedAt.addingTimeInterval(-5),
+            horizontalAccuracyMeters: 8
+        )
+        let metadata = PeeMetadata(
+            authorID: AuthorID(),
+            origin: location,
+            publishedAt: publishedAt,
+            title: nil
+        )
+        let content = try PeeContent(text: "Persistierter Text")
+
+        let restored = try Pee.restore(
+            metadata: metadata,
+            content: content,
+            authorControlState: .published
+        )
+
+        XCTAssertEqual(restored.metadata, metadata)
+        XCTAssertEqual(restored.content, content)
+    }
+
     func testContentRejectsEmptyText() {
         XCTAssertThrowsError(try PeeContent(text: " \n\t ")) {
             XCTAssertEqual($0 as? PeeDomainError, .emptyText)

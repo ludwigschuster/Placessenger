@@ -16,6 +16,7 @@
 - Halte die zentrale Discovery-, Verzeichnis- und Gültigkeitsebene von der dezentralen Inhaltsebene getrennt.
 - Speichere Pee-Inhalte ausschließlich auf Teilnehmergeräten. Implementiere keine zentrale Inhaltsdatenbank, auch nicht verschlüsselt oder temporär.
 - Rufe fremde Pee-Inhalte ausschließlich bei bewusster Benutzerinteraktion ab (passive Replikation gemäß ADR-029). Kein automatischer Inhalts-Prefetch und keine aktive Hintergrundverteilung.
+- Lokale iOS-Persistenz folgt ADR-034: SwiftData hinter einer Domain-unabhängigen Repository-Schnittstelle, CloudKit deaktiviert und sensible Pee-Daten vom regulären Backup ausgeschlossen. Backup-Ausschluss ist keine Verschlüsselung; gerätegebundene Verschlüsselung bleibt Voraussetzung vor produktiver Nutzung.
 - Berücksichtige autorabhängige Gültigkeit, Widerruf (Kill Switch), lokale Löschung und das zentrale Peer-Verzeichnis gemäß den beschlossenen Grundlagen. Leser dürfen die Gültigkeit eines Pee nicht unabhängig vom Autor verlängern.
 - Erhebe keine zusätzlichen personenbezogenen Metadaten ohne fachlich begründeten Bedarf und abgestimmte Entscheidung.
 - Behaupte keine garantierte Hintergrund-Erreichbarkeit, sofortige globale Löschung oder Kontrolle über externe Kopien.
