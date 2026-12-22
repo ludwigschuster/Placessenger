@@ -38,6 +38,70 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Backend: Test",
+      "type": "process",
+      "command": "go",
+      "args": ["test", "./..."],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Build",
+      "type": "process",
+      "command": "go",
+      "args": ["build", "./..."],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Compose config",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "-f", "compose.yaml", "config", "--quiet"],
+      "options": { "cwd": "${workspaceFolder}/infra" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Container build",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "-f", "compose.yaml", "build"],
+      "options": { "cwd": "${workspaceFolder}/infra" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Start",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "-f", "compose.yaml", "up", "-d"],
+      "options": { "cwd": "${workspaceFolder}/infra" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Stop",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "-f", "compose.yaml", "stop"],
+      "options": { "cwd": "${workspaceFolder}/infra" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Logs",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "-f", "compose.yaml", "logs", "--tail", "100", "backend"],
+      "options": { "cwd": "${workspaceFolder}/infra" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Healthcheck",
+      "type": "process",
+      "command": "curl",
+      "args": ["--fail", "--silent", "--show-error", "http://127.0.0.1:8080/healthz"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
     }
   ]
 }

@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Placessenger Backend Foundation
+  description: Technical probes only; no functional API or Pee data.
+  version: 0.0.0
+servers:
+  - url: http://127.0.0.1:8080
+    description: Default local development binding; not for public use.
+paths:
+  /healthz:
+    get:
+      summary: Check whether the process responds
+      operationId: health
+      security: []
+      responses:
+        "200":
+          description: The process is responding.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ok"
+  /readyz:
+    get:
+      summary: Check database connectivity and technical initialization
+      operationId: readiness
+      security: []
+      responses:
+        "200":
+          description: Database and PostGIS are ready.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ok"
+        "503":
+          description: A required dependency is unavailable or not initialized.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [unavailable]
+components:
+  schemas:
+    Ok:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]

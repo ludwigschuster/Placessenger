@@ -11,7 +11,7 @@ Dieses Dokument beschreibt eine **vorgeschlagene, noch nicht implementierte** mo
 5. **Location Services:** Berechtigungen, Standortbestimmung, geografische Entdeckung und Distanzberechnung.
 6. **Identity & Security:** Identitäten, Schlüssel, Signaturen, Berechtigungsprüfung und Verschlüsselung. Noch nicht produktiv implementiert; keine eigenen Kryptografiealgorithmen.
 7. **Peer-to-Peer Communication:** Discovery, Verbindungsaufbau, bewusster Inhaltsabruf, passive Replikation, Integritätsprüfung und Verfügbarkeit. Plattform-Hintergrundgrenzen früh prüfen.
-8. **Backend Metadata Services:** minimale Metadaten-/Peer-Verzeichnisse, Verwaltungsinformationen, KeepAlive, Gültigkeits- und Widerrufsinformationen. Keine Nachrichteninhalte. ADR-035 akzeptiert Go, PostgreSQL/PostGIS, einen modularen Monolithen und REST/JSON mit OpenAPI sowie getrennte Container über Docker Compose; das Backend ist noch nicht implementiert.
+8. **Backend Metadata Services:** minimale Metadaten-/Peer-Verzeichnisse, Verwaltungsinformationen, KeepAlive, Gültigkeits- und Widerrufsinformationen. Keine Nachrichteninhalte. ADR-035 akzeptiert Go, PostgreSQL/PostGIS, einen modularen Monolithen und REST/JSON mit OpenAPI sowie getrennte Container über Docker Compose. Eine technische Foundation ist vorhanden; fachliche Dienste sowie validierter Container-/Datenbankbetrieb fehlen.
 
 ## Heutiger Stand und Abweichungen
 
@@ -21,7 +21,7 @@ Der lokale Text-Erstellungsablauf wird durch `PeeEditorModel` und `LocalPeeAppli
 
 Die lokale Kartenansicht nutzt Apple MapKit als plattformspezifischen Kartendienst. Ihr eigener Vordergrund-Orientierungsdienst ist von der strengen Erstellungsfix-Policy getrennt, akzeptiert reduzierte Genauigkeit und stoppt bei inaktiver Karte oder geöffnetem Erstellungsdialog. Die Kartenprojektion filtert aus den Replikaten des `PeeRepository` ausschließlich eigene, nicht als widerrufen bekannte lokale Replikate für Testmarker; deren Gültigkeit wird nicht behauptet. Kartenanfragen an Apple sind keine Freigabe zur Übertragung von Pee-Inhalten an externe Dienste; eine solche Übertragung ist nicht implementiert. Backend-Discovery und globale Kartensichtbarkeit werden nicht vorweggenommen.
 
-Nicht vorhanden: Backend, Peer-Verzeichnis, P2P, produktive Authentifizierung, gerätegebundene Datenverschlüsselung, sichere Schlüsselverwaltung, produktive Gültigkeitszertifikate oder Synchronisierung. Android und gemeinsame Fach-/Protokollschicht existieren nicht. SwiftPM-Tests prüfen Domain, Anwendung, Kartenlogik, Core-Location-unabhängigen Standortdienst und dateibasierte SwiftData-Persistenz; es gibt kein Xcode-Testtarget. Siehe [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
+Nicht vorhanden: fachliche Backend-Dienste, Peer-Verzeichnis, P2P, produktive Authentifizierung, gerätegebundene Datenverschlüsselung, sichere Schlüsselverwaltung, produktive Gültigkeitszertifikate oder Synchronisierung. Android und gemeinsame Fach-/Protokollschicht existieren nicht. SwiftPM-Tests prüfen Domain, Anwendung, Kartenlogik, Core-Location-unabhängigen Standortdienst und dateibasierte SwiftData-Persistenz; es gibt kein Xcode-Testtarget. Siehe [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 
 ## Architekturübergreifende Anforderungen
 

@@ -9,3 +9,14 @@ xcuserdata/
 # Xcode build artifacts
 DerivedData/
 build/
+
+# Backend local configuration and secrets
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/secrets/
+infra/.env
+infra/.env.*
+!infra/.env.example
+infra/secrets/
+infra/data/

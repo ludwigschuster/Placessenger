@@ -1,0 +1,4 @@
+services:
+  backend:
+    ports: !override
+      - "${PRIVATE_BIND_ADDRESS:?Set PRIVATE_BIND_ADDRESS to the Synology private interface IP}:${API_PORT:-8080}:8080"

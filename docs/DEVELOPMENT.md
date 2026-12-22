@@ -39,6 +39,10 @@ Das Xcode-Projekt besitzt kein XCTest-/UI-Testtarget; der Scheme-Testabschnitt a
 
 Feature-Branches und kleine, prüfbare Änderungen bevorzugen. Commit, Push, Pull Request und Merge nur nach jeweiliger Freigabe. Remote-Branch-Protection und Repository-Policies sind aus dem lokalen Arbeitsbaum nicht verifizierbar.
 
+## Backend-Foundation
+
+Go `1.27.5` ist für die technische Foundation festgelegt; PostgreSQL/PostGIS und Compose-Konfiguration sowie Architektureinschränkungen stehen in [`infra/README.md`](../infra/README.md). Go-Build, Tests, Konfiguration und Endpunkte sind in [`backend/README.md`](../backend/README.md) beschrieben. Die VS-Code-Tasks `Backend: Test`, `Backend: Build`, `Backend: Compose config`, `Backend: Container build`, `Backend: Start`, `Backend: Stop`, `Backend: Logs` und `Backend: Healthcheck` setzen lokal verfügbare Programme voraus; der Healthcheck-Task verwendet den Standardport 8080. Go- und Swift-Erweiterungen sind nur Empfehlungen, keine nachgewiesenen Installationen. Keine Container-, Datenbank- oder Synology-Validierung ohne tatsächlichen Lauf behaupten.
+
 ## Xcode Cloud und TestFlight
 
 `ios/Placessenger.xcodeproj/xcshareddata/xcodecloud/manifest.json` nennt das Target `Placessenger`. Lokale Workflow-YAML/Definitionen, Trigger und konkrete Cloud-Runs sind nicht vorhanden. Nach der Verschiebung muss der Projektinhaber die Xcode-Cloud-Workflowpfade und die App-Store-Connect-Zuordnung prüfen und einen freigegebenen Cloud-Build beziehungsweise TestFlight-Lauf gemeinsam validieren. Die frühere Einrichtung wurde berichtet, aber nicht unabhängig verifiziert. Keine Workflow-, Signing- oder Distributionseinstellung ohne Auftrag verändern.

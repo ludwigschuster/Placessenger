@@ -6,7 +6,8 @@ Plattformübergreifende, iOS- und Android-spezifische Änderungen werden hier mi
 
 ## Bisherige Entwicklungsmeilensteine
 
-- **Backend- und Infrastrukturstrategie beschlossen:** ADR-035 legt die technologische Grundlage für ein späteres Metadaten-Backend fest; Backend und Infrastruktur sind noch nicht implementiert.
+- **Backend-Foundation in Entwicklung:** Technische Go-Foundation, PostgreSQL-/PostGIS-Initialisierung, Health-/Readiness-API und Compose-Konfiguration gemäß ADR-035; Container- und Datenbankbetrieb stehen noch zur Validierung aus. Keine fachlichen Backend-Dienste.
+- **Backend- und Infrastrukturstrategie beschlossen:** ADR-035 legt die technologische Grundlage für ein späteres Metadaten-Backend fest.
 - **Erster manueller iPhone-Praxistest, 22. Dezember 2026:** Der Projektinhaber bestätigte die Live-Karte, die Erstellung und korrekte Anzeige eines lokalen Pee sowie dessen Erhalt nach vollständigem Beenden und erneutem Starten der App. Der grundlegende lokale Ablauf ist damit erstmals auf einem realen Gerät praktisch bestätigt; weitere Geräte- und Backup-Prüfungen bleiben offen.
 - **Lokaler funktionaler iOS-Testprototyp** (`facc728`): Text-Pees mit tatsächlichem Standortfix erstellen, lokal speichern und wiederherstellen, auf Karte und in eigener Liste anzeigen sowie lokal widerrufen. Installationslokale Testidentität und Wiederaufnahme unbestätigter Speichervorgänge sind integriert. Keine globale Veröffentlichung oder produktive Gültigkeitsprüfung.
 - **iOS-Live-Karte** (`d342dd9`): MapKit-Kartenorientierung und Anzeige lokal gespeicherter eigener Pees; bekannte Widerrufe werden ausgeblendet. Keine Backend-Discovery.
