@@ -18,6 +18,7 @@ final class LiveMapController {
     private(set) var cameraRequest: MapCameraRequest?
     private(set) var repositoryError = false
     var mapLoadFailed = false
+    var selectedPeeID: PeeID?
 
     let location: any MapLocationProviding
     private let repositoryFactory: @MainActor () throws -> any PeeRepository

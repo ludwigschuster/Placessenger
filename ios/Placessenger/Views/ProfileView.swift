@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ProfileView: View {
-    @Environment(PeeStore.self) private var store
+    @Environment(LocalPeeApplication.self) private var application
     @AppStorage("appearance") private var appearance = AppAppearance.system.rawValue
 
     var body: some View {
@@ -9,11 +9,11 @@ struct ProfileView: View {
             Form {
                 Section {
                     HStack(spacing: 16) {
-                        AvatarView(name: "Mara Wanderer", size: 64)
+                        AvatarView(name: "Lokaler Test", size: 64)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Mara Wanderer")
+                            Text("Lokales Testprofil")
                                 .font(.title3.bold())
-                            Text("Demo-Profil")
+                            Text("Kein Account")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
@@ -21,24 +21,27 @@ struct ProfileView: View {
                     .padding(.vertical, 4)
                 }
 
-                Section("Aktivität (Demo)") {
-                    LabeledContent("Eigene Pees", value: "\(store.ownPees.count)")
-                    LabeledContent("Gültig", value: "\(store.ownPees.filter { $0.status() == .gueltig }.count)")
-                    LabeledContent("Widerrufen", value: "\(store.ownPees.filter { $0.status() == .widerrufen }.count)")
+                Section("Lokale Aktivität") {
+                    if application.loadFailed {
+                        Text("Lokale Pees konnten nicht geladen werden.")
+                    } else {
+                        LabeledContent("Eigene Pees", value: "\(application.ownReplicas.count)")
+                        LabeledContent("Widerrufen", value: "\(application.ownReplicas.filter { if case .revoked = $0.pee.authorControlState { true } else { false } }.count)")
+                    }
                 }
 
                 Section {
-                    Label("Author KeepAlive: aktiv (Demo)", systemImage: "waveform.path.ecg")
+                    Label("Author KeepAlive: nicht implementiert", systemImage: "waveform.path.ecg")
                 } header: {
                     Text("KeepAlive")
                 } footer: {
-                    Text("Platzhalter. Ein echter KeepAlive-Nachweis ist noch nicht implementiert.")
+                    Text("Es gibt noch keinen KeepAlive- oder Gültigkeitsnachweis.")
                 }
 
                 Section {
-                    Text("Nachrichteninhalte bleiben auf deinem Gerät. Fremde Pees werden nur nach bewusstem Öffnen angezeigt. Dieses Profil verwendet lokale Beispieldaten.")
+                    Text("Lokale Test-Pees bleiben auf deinem Gerät. Verwende keine vertraulichen Inhalte: Eine gerätegebundene Verschlüsselung ist noch nicht implementiert.")
                         .font(.footnote)
-                    Label("Die Karte verwendet bei Erlaubnis deinen aktuellen Standort. Die Pee-Erstellung ist weiterhin eine Demo.", systemImage: "location")
+                    Label("Die Karte verwendet bei Erlaubnis deinen aktuellen Standort. Für die lokale Erstellung wird der Standort erneut geprüft.", systemImage: "location")
                         .font(.footnote)
                 } header: {
                     Text("Datenschutz")
@@ -54,11 +57,16 @@ struct ProfileView: View {
                 }
             }
             .navigationTitle("Profil")
+            .onAppear { application.refresh() }
         }
     }
 }
 
 #Preview {
     ProfileView()
-        .environment(PeeStore())
+        .environment(LocalPeeApplication(
+            repositoryFactory: { try InMemoryPeeRepository() },
+            identityFactory: { _ in AuthorID() },
+            pendingStoreFactory: { InMemoryPendingCreationStore() }
+        ))
 }

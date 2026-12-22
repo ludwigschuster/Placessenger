@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @Environment(LocalPeeApplication.self) private var application
     private enum Tab {
         case discover, myPees, profile
     }
@@ -9,7 +10,10 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $selection) {
-            DiscoverView(isActive: selection == .discover)
+            DiscoverView(
+                isActive: selection == .discover,
+                repositoryFactory: { try application.repository() }
+            )
                 .tabItem { Label("Entdecken", systemImage: "map") }
                 .tag(Tab.discover)
 
@@ -27,5 +31,9 @@ struct MainTabView: View {
 
 #Preview {
     MainTabView()
-        .environment(PeeStore())
+        .environment(LocalPeeApplication(
+            repositoryFactory: { try InMemoryPeeRepository() },
+            identityFactory: { _ in AuthorID() },
+            pendingStoreFactory: { InMemoryPendingCreationStore() }
+        ))
 }

@@ -1,141 +1,133 @@
 import SwiftUI
 
 struct MyPeesView: View {
-    @Environment(PeeStore.self) private var store
-
-    @State private var path: [PeePreview] = []
+    @Environment(LocalPeeApplication.self) private var application
     @State private var showCreate = false
-    @State private var pendingRevoke: PeePreview?
+    @State private var pendingRevoke: PeeID?
     @State private var showRevokeDialog = false
-    @State private var showActionError = false
-    @State private var actionError = ""
+    @State private var revokeFailed = false
+    @State private var creationSucceeded = false
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack {
             Group {
-                if store.ownPees.isEmpty {
-                    emptyState
+                if application.loadFailed {
+                    ContentUnavailableView {
+                        Label("Lokale Pees nicht verfügbar", systemImage: "externaldrive.badge.exclamationmark")
+                    } actions: {
+                        Button("Erneut versuchen") { application.refresh() }
+                    }
+                } else if application.ownReplicas.isEmpty {
+                    ContentUnavailableView {
+                        Label("Noch keine lokalen Pees", systemImage: "pawprint")
+                    } description: {
+                        Text("Erstelle einen lokalen Test-Pee an deinem aktuellen Standort.")
+                    } actions: {
+                        Button("Pee lokal erstellen") { showCreate = true }
+                            .buttonStyle(PrimaryButtonStyle())
+                            .padding(.horizontal, 40)
+                    }
                 } else {
                     List {
-                        ForEach(store.ownPees) { pee in
-                            MyPeeRow(
-                                pee: pee,
-                                onOpen: { path.append(pee) },
-                                onRevoke: {
-                                    pendingRevoke = pee
+                        Section {
+                            ForEach(application.ownReplicas, id: \.peeID) { replica in
+                                LocalPeeRow(replica: replica) {
+                                    pendingRevoke = replica.peeID
                                     showRevokeDialog = true
                                 }
-                            )
+                            }
+                        } header: {
+                            Text("Lokaler Testbetrieb · Gültigkeit ungeprüft")
                         }
                     }
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("Meine Pees (Demo)")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showCreate = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("Pee erstellen")
+            .navigationTitle("Meine Pees")
+            .safeAreaInset(edge: .top) {
+                if creationSucceeded {
+                    Text("Pee lokal gespeichert")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Brand.forest)
                 }
             }
-            .navigationDestination(for: PeePreview.self) { pee in
-                PeeDetailView(peeID: pee.id)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showCreate = true } label: {
+                        Image(systemName: "plus")
+                    }
+                    .accessibilityLabel("Pee lokal erstellen")
+                }
+            }
+            .navigationDestination(for: PeeID.self) { peeID in
+                LocalPeeDetailView(peeID: peeID)
             }
             .sheet(isPresented: $showCreate) {
-                CreatePeeView()
+                CreatePeeView(application: application) { creationSucceeded = true }
             }
             .confirmationDialog(
-                "Pee widerrufen?",
+                "Pee lokal widerrufen?",
                 isPresented: $showRevokeDialog,
                 titleVisibility: .visible,
                 presenting: pendingRevoke
-            ) { pee in
-                Button("Pee widerrufen", role: .destructive) {
+            ) { peeID in
+                Button("Lokal widerrufen", role: .destructive) {
                     do {
-                        try withAnimation(.snappy) {
-                            try store.revokePee(withID: pee.id)
-                        }
+                        try application.revoke(peeID)
                     } catch {
-                        actionError = "Der simulierte Widerruf ist fehlgeschlagen: \(error)"
-                        showActionError = true
+                        revokeFailed = true
                     }
+                    pendingRevoke = nil
                 }
             } message: { _ in
-                Text("Der Inhalt kann danach nicht mehr geöffnet werden.")
+                Text("Der Pee wird auf diesem Gerät unzugänglich. Eine globale Widerrufsverteilung ist nicht implementiert.")
             }
-            .alert("Aktion fehlgeschlagen", isPresented: $showActionError) {
+            .alert("Widerruf nicht bestätigt", isPresented: $revokeFailed) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text(actionError)
+                Text("Der lokale Widerruf konnte nicht bestätigt werden. Bitte lade die Liste erneut.")
             }
-        }
-    }
-
-    private var emptyState: some View {
-        ContentUnavailableView {
-            Label("Noch keine Pees", systemImage: "pawprint")
-        } description: {
-            Text("Hinterlasse deinen ersten Pee an einem Ort, den du magst.")
-        } actions: {
-            Button("Pee erstellen") {
-                showCreate = true
-            }
-            .buttonStyle(PrimaryButtonStyle())
-            .padding(.horizontal, 40)
+            .onAppear { application.refresh() }
         }
     }
 }
 
-private struct MyPeeRow: View {
-    let pee: PeePreview
-    let onOpen: () -> Void
+private struct LocalPeeRow: View {
+    let replica: LocalPeeReplica
     let onRevoke: () -> Void
 
+    private var isRevoked: Bool {
+        if case .revoked = replica.pee.authorControlState { return true }
+        return false
+    }
+
     var body: some View {
-        let status = pee.status()
-
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                if let title = pee.title {
-                    Text(title)
-                        .font(.headline)
-                }
-                Spacer(minLength: 8)
-                StatusBadge(status: status)
-            }
-
-            Text("Erstellt \(pee.createdAt.formatted(date: .abbreviated, time: .shortened))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
-            Label("Author KeepAlive: \(pee.authorKeepAlive.label) (Demo)", systemImage: "waveform.path.ecg")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-
             HStack {
-                Button(action: onOpen) {
-                    Label("Öffnen", systemImage: "eye")
-                }
-                .disabled(status == .widerrufen)
-
+                Text(replica.pee.metadata.title ?? "Pee ohne Titel")
+                    .font(.headline)
                 Spacer()
-
-                Button(role: .destructive, action: onRevoke) {
-                    Label("Pee widerrufen", systemImage: "arrow.uturn.backward.circle")
-                }
-                .disabled(status == .widerrufen)
+                Text(isRevoked ? "Lokal widerrufen" : "Gültigkeit ungeprüft")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            .buttonStyle(.bordered)
+            Text("Erstellt \(replica.pee.metadata.publishedAt.formatted(date: .abbreviated, time: .shortened))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            if !isRevoked {
+                HStack {
+                    NavigationLink(value: replica.peeID) {
+                        Label("Öffnen", systemImage: "eye")
+                    }
+                    Spacer()
+                    Button(role: .destructive, action: onRevoke) {
+                        Label("Lokal widerrufen", systemImage: "arrow.uturn.backward.circle")
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .padding(.vertical, 6)
     }
-}
-
-#Preview {
-    MyPeesView()
-        .environment(PeeStore())
 }

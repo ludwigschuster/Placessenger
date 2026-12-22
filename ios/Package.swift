@@ -19,11 +19,13 @@ let package = Package(
         ),
         .target(
             name: "PeePersistence",
-            dependencies: ["PeeDomain"],
+            dependencies: ["PeeDomain", "PeeApplication"],
             path: "Placessenger/Persistence",
             sources: [
                 "BackupExclusionManager.swift",
                 "InMemoryPeeRepository.swift",
+                "LocalAuthorIdentityStore.swift",
+                "LocalPendingCreationStore.swift",
                 "PeePersistenceError.swift",
                 "PersistedPeeRecord.swift",
                 "SwiftDataPeeRepository.swift",
@@ -47,9 +49,14 @@ let package = Package(
             exclude: ["NativeMapView.swift"],
             sources: ["LiveMapState.swift", "LiveMapController.swift", "MapLocationService.swift"]
         ),
+        .target(
+            name: "PeeApplication",
+            dependencies: ["PeeDomain", "PeeLocation"],
+            path: "Placessenger/Application"
+        ),
         .testTarget(
             name: "PeeDomainTests",
-            dependencies: ["PeeDomain", "PeePersistence", "PeeLocation", "PeeMap"],
+            dependencies: ["PeeDomain", "PeePersistence", "PeeLocation", "PeeMap", "PeeApplication"],
             path: "PlacessengerTests"
         ),
     ]

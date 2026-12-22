@@ -3,8 +3,10 @@ import SwiftUI
 struct DiscoverView: View {
     let isActive: Bool
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(LocalPeeApplication.self) private var application
     @State private var controller: LiveMapController
     @State private var showCreate = false
+    @State private var creationSucceeded = false
 
     init(
         isActive: Bool,
@@ -26,9 +28,10 @@ struct DiscoverView: View {
                     .ignoresSafeArea(edges: .bottom)
 
                 Button {
+                    creationSucceeded = false
                     showCreate = true
                 } label: {
-                    Label("Pee erstellen (Demo)", systemImage: "plus")
+                    Label("Pee lokal erstellen", systemImage: "plus")
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.horizontal, 48)
@@ -48,6 +51,10 @@ struct DiscoverView: View {
             }
             .safeAreaInset(edge: .top) {
                 VStack(spacing: 4) {
+                    if creationSucceeded {
+                        Text("Pee lokal gespeichert")
+                            .foregroundStyle(Brand.forest)
+                    }
                     Text("Lokale Test-Pees · Gültigkeit ungeprüft")
                     Text(locationMessage)
                     if controller.mapLoadFailed {
@@ -68,13 +75,19 @@ struct DiscoverView: View {
             .navigationTitle("Entdecken")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showCreate) {
-                CreatePeeView()
+                CreatePeeView(application: application) { creationSucceeded = true }
+            }
+            .sheet(item: $controller.selectedPeeID) { peeID in
+                NavigationStack {
+                    LocalPeeDetailView(peeID: peeID)
+                }
             }
             .onAppear { updateActivity() }
             .onDisappear { controller.stop() }
             .onChange(of: isActive) { _, _ in updateActivity() }
             .onChange(of: scenePhase) { _, _ in updateActivity() }
             .onChange(of: showCreate) { _, _ in updateActivity() }
+            .onChange(of: controller.selectedPeeID) { _, _ in updateActivity() }
         }
     }
 
@@ -98,7 +111,7 @@ struct DiscoverView: View {
     }
 
     private func updateActivity() {
-        if isActive && scenePhase == .active && !showCreate {
+        if isActive && scenePhase == .active && !showCreate && controller.selectedPeeID == nil {
             controller.start()
         } else {
             controller.stop()
@@ -108,5 +121,9 @@ struct DiscoverView: View {
 
 #Preview {
     DiscoverView(isActive: false, repositoryFactory: { try InMemoryPeeRepository() })
-        .environment(PeeStore())
+        .environment(LocalPeeApplication(
+            repositoryFactory: { try InMemoryPeeRepository() },
+            identityFactory: { _ in AuthorID() },
+            pendingStoreFactory: { InMemoryPendingCreationStore() }
+        ))
 }

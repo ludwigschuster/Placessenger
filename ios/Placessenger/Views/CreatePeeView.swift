@@ -1,131 +1,145 @@
 import SwiftUI
 
 struct CreatePeeView: View {
-    @Environment(PeeStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    private let application: LocalPeeApplication
+    private let onSaved: () -> Void
+    @State private var model: PeeEditorModel
+    @State private var operation: Task<Void, Never>?
 
-    @State private var title = ""
-    @State private var message = ""
-    @State private var validity: ValidityOption = .einTag
-    @State private var includeImage = false
-    @State private var didSave = false
-    @State private var showSaveError = false
-    @State private var saveError = ""
-
-    private var canSave: Bool {
-        !message.trimmed.isEmpty && !didSave
+    init(application: LocalPeeApplication, onSaved: @escaping () -> Void) {
+        self.application = application
+        self.onSaved = onSaved
+        _model = State(initialValue: PeeEditorModel(
+            application: application,
+            location: LocationFixService(provider: CoreLocationFixProvider())
+        ))
     }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("Titel (optional)") {
-                    TextField("Ein kurzer Titel", text: $title)
+                    TextField("Ein kurzer Titel", text: $model.title)
+                        .disabled(model.isBusy || model.phase == .saved || application.pendingPeeID != nil)
                 }
 
                 Section("Nachricht") {
-                    TextField("Was möchtest du hinterlassen?", text: $message, axis: .vertical)
+                    TextField("Was möchtest du hinterlassen?", text: $model.message, axis: .vertical)
                         .lineLimit(4...10)
+                        .disabled(model.isBusy || model.phase == .saved || application.pendingPeeID != nil)
                 }
 
                 Section {
-                    Label("\(MockData.demoLocationName) (Demo)", systemImage: "mappin.and.ellipse")
-                    Text(String(format: "Demo-Koordinaten: %.4f, %.4f", MockData.demoLatitude, MockData.demoLongitude))
+                    Label("Der Standort wird beim Erstellen ermittelt.", systemImage: "location")
+                    Label("Bild, Audio und Video sind noch nicht verfügbar.", systemImage: "photo")
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Label("Nur lokaler Testbetrieb", systemImage: "externaldrive")
+                    Text("Nur nicht vertrauliche Testinhalte verwenden. Die Daten sind nicht gerätegebunden verschlüsselt, werden nicht global veröffentlicht und ihre Gültigkeit wird nicht geprüft.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                } footer: {
-                    Text("Es wird weder dein aktueller Standort ermittelt noch dauerhaft gespeichert.")
                 }
 
-                Section {
-                    Toggle("Bild anhängen", isOn: $includeImage)
-                    if includeImage {
-                        ImagePlaceholder()
+                if let failure = model.failure {
+                    Section {
+                        Text(message(for: failure))
+                            .foregroundStyle(.red)
                     }
-                } footer: {
-                    Text("Bildupload ist noch nicht implementiert. Der Platzhalter zeigt nur die Funktion.")
+                } else if application.pendingPeeID != nil {
+                    Section {
+                        Text("Eine frühere Speicherung ist noch nicht bestätigt. Bitte prüfe sie, bevor du einen neuen Pee erstellst.")
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Section {
-                    Picker("Dauer", selection: $validity) {
-                        ForEach(ValidityOption.allCases) { option in
-                            Text(option.label).tag(option)
+                    switch model.phase {
+                    case .editing:
+                        Button {
+                            operation = Task { await model.submit() }
+                        } label: {
+                            Label(
+                                application.pendingPeeID == nil ? "Pee lokal speichern" : "Speicherung prüfen",
+                                systemImage: "pawprint.fill"
+                            )
                         }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .disabled(
+                            application.pendingPeeID == nil &&
+                            model.message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        )
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                    case .locating:
+                        ProgressView("Standort wird ermittelt …")
+                        Button("Standortermittlung abbrechen") { operation?.cancel() }
+                    case .saving:
+                        ProgressView("Pee wird lokal gespeichert …")
+                    case .saved:
+                        Label("Pee lokal gespeichert", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(Brand.forest)
+                        Button("Fertig") { dismiss() }
                     }
-                } header: {
-                    Text("Gültigkeit (Demo)")
-                } footer: {
-                    Text("Die Frist ist simuliert und keine freigegebene Produktregel.")
-                }
-
-                Section {
-                    Button {
-                        save()
-                    } label: {
-                        Label("Pee hinterlassen", systemImage: "pawprint.fill")
-                    }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .disabled(!canSave)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
                 }
             }
-            .navigationTitle("Pee erstellen (Demo)")
+            .navigationTitle("Pee lokal erstellen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Abbrechen") { dismiss() }
+                    Button("Schließen") { dismiss() }
+                        .disabled(model.isBusy)
                 }
             }
-            .overlay {
-                if didSave {
-                    SavedBanner()
-                        .transition(.scale(scale: 0.9).combined(with: .opacity))
+            .interactiveDismissDisabled(model.isBusy)
+            .onAppear { application.refresh() }
+            .onChange(of: model.phase) { _, phase in
+                if phase == .saved {
+                    onSaved()
+                    dismiss()
                 }
             }
-            .animation(.snappy, value: didSave)
-            .alert("Demo-Pee nicht erstellt", isPresented: $showSaveError) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(saveError)
-            }
+            .onDisappear { operation?.cancel() }
         }
     }
 
-    private func save() {
-        do {
-            try store.addSimulatedOwnPee(
-                title: title.trimmed,
-                message: message.trimmed,
-                validity: validity,
-                hasImagePlaceholder: includeImage
-            )
-            didSave = true
-
-            Task {
-                try? await Task.sleep(for: .milliseconds(1_200))
-                dismiss()
+    private func message(for failure: PeeEditorFailure) -> String {
+        switch failure {
+        case .emptyText:
+            "Bitte gib eine Nachricht ein."
+        case .identityOrStorage:
+            "Der lokale Speicher oder die Testidentität ist nicht verfügbar. Bitte versuche es erneut."
+        case .unconfirmedSave:
+            "Die Speicherung konnte nicht bestätigt werden. Der Pee wurde möglicherweise bereits gespeichert. Versuche es erneut, um dies zu prüfen."
+        case .location(let error):
+            switch error {
+            case .permissionDenied:
+                "Der Standortzugriff ist verweigert. Erlaube ihn in den Einstellungen und versuche es erneut."
+            case .permissionRestricted:
+                "Der Standortzugriff ist eingeschränkt."
+            case .authorizationNotGranted:
+                "Die Standortberechtigung wurde noch nicht erteilt."
+            case .reducedAccuracy:
+                "Für das Erstellen ist der genaue Standort erforderlich. Aktiviere ihn in den Einstellungen."
+            case .locationServicesDisabled:
+                "Die Ortungsdienste sind deaktiviert."
+            case .insufficientAccuracy:
+                "Der Standort war nicht genau genug. Bitte versuche es erneut."
+            case .staleFix:
+                "Der Standort war nicht aktuell genug. Bitte versuche es erneut."
+            case .invalidMeasurement:
+                "Die Standortmessung war ungültig. Bitte versuche es erneut."
+            case .timedOut:
+                "Es konnte rechtzeitig kein geeigneter Standort ermittelt werden. Bitte versuche es erneut."
+            case .cancelled:
+                "Die Standortermittlung wurde abgebrochen. Deine Eingaben bleiben erhalten."
+            case .requestAlreadyInProgress:
+                "Eine Standortanfrage läuft bereits. Bitte versuche es erneut."
+            case .technicalFailure:
+                "Die Standortermittlung ist fehlgeschlagen. Bitte versuche es erneut."
             }
-        } catch {
-            saveError = "Der Demo-Vorgang ist fehlgeschlagen: \(error)"
-            showSaveError = true
         }
     }
-}
-
-private struct SavedBanner: View {
-    var body: some View {
-        Label("Demo-Pee erstellt", systemImage: "checkmark.circle.fill")
-            .font(.headline)
-            .foregroundStyle(Brand.accent)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 16)
-            .background(Brand.forest, in: Capsule())
-            .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
-    }
-}
-
-#Preview {
-    CreatePeeView()
-        .environment(PeeStore())
 }

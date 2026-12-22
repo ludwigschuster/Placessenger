@@ -65,7 +65,7 @@ struct NativeMapView: UIViewRepresentable {
                 if let existing = markers[marker.id] {
                     annotation = existing
                 } else {
-                    annotation = PeeAnnotation()
+                    annotation = PeeAnnotation(peeID: marker.id)
                     annotation.coordinate = marker.coordinate.clLocationCoordinate
                     annotation.title = marker.title ?? "Pee ohne Titel"
                     annotation.subtitle = "Lokaler Test-Pee · Gültigkeit ungeprüft"
@@ -121,6 +121,12 @@ struct NativeMapView: UIViewRepresentable {
             return nil
         }
 
+        func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+            guard let annotation = view.annotation as? PeeAnnotation else { return }
+            mapView.deselectAnnotation(annotation, animated: false)
+            Task { @MainActor in controller.selectedPeeID = annotation.peeID }
+        }
+
         func mapView(_ mapView: MKMapView, regionWillChangeAnimated animated: Bool) {
             guard hasActiveGesture(in: mapView) else { return }
             Task { @MainActor in controller.userMovedMap() }
@@ -151,7 +157,14 @@ private extension MapCoordinate {
     }
 }
 
-private final class PeeAnnotation: MKPointAnnotation {}
+private final class PeeAnnotation: MKPointAnnotation {
+    let peeID: PeeID
+
+    init(peeID: PeeID) {
+        self.peeID = peeID
+        super.init()
+    }
+}
 private final class UserAnnotation: MKPointAnnotation {}
 
 private final class PeeAnnotationView: MKAnnotationView {
