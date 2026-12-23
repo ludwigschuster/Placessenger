@@ -53,7 +53,13 @@ Go `1.27.5` ist für die technische Foundation festgelegt; PostgreSQL/PostGIS un
 
 ## Xcode Cloud und TestFlight
 
-`ios/Placessenger.xcodeproj/xcshareddata/xcodecloud/manifest.json` nennt das Target `Placessenger`. Lokale Workflow-YAML/Definitionen, Trigger und konkrete Cloud-Runs sind nicht vorhanden. Nach der Verschiebung muss der Projektinhaber die Xcode-Cloud-Workflowpfade und die App-Store-Connect-Zuordnung prüfen und einen freigegebenen Cloud-Build beziehungsweise TestFlight-Lauf gemeinsam validieren. Die frühere Einrichtung wurde berichtet, aber nicht unabhängig verifiziert. Keine Workflow-, Signing- oder Distributionseinstellung ohne Auftrag verändern.
+`ios/Placessenger.xcodeproj/xcshareddata/xcodecloud/manifest.json` nennt das Target `Placessenger`. Lokale Workflow-YAML/Definitionen und konkrete Cloud-Runs sind nicht vorhanden. Der Entwickler berichtet am 24. Dezember 2026 folgende Xcode-Cloud-Konfiguration:
+
+- Automatische Builds starten ausschließlich bei Änderungen auf `main` innerhalb von `ios/`; manuelle Builds sind auf beliebigen Branches möglich.
+- Die iOS-Build-Aktion bleibt bestehen; die macOS- und visionOS-Build-Aktionen wurden entfernt.
+- Automatische TestFlight-Nachaktionen sind nicht eingerichtet.
+
+Die Konfiguration wurde nicht unabhängig eingesehen; insbesondere steht die praktische Validierung der neuen Startbedingungen aus. Auch die Entfernung einer versionierten Datei unter `ios/` kann bei einem Push nach `main` von der Pfadbedingung erfasst werden. Ein Cloud-Build oder TestFlight-Lauf erfolgt nicht manuell ohne separate Freigabe. Keine Workflow-, Signing- oder Distributionseinstellung ohne Auftrag verändern.
 
 Der lokale Testablauf ist auch in Release enthalten und nur für nicht vertrauliche Inhalte bestimmt. Vor einem internen TestFlight-Test sind bestehende Signing-/Provisioning-Zuordnung, Version/Buildnummer, Workflowpfade, Export Compliance und App-Store-Connect-Voraussetzungen durch den Projektinhaber zu prüfen. Ein unsignierter Release-Build belegt weder ein Archive noch eine erfolgreiche Upload-, Apple- oder TestFlight-Validierung; ein Upload wurde nicht durchgeführt.
 

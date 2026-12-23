@@ -9,10 +9,15 @@ Vorgesehen beziehungsweise diskutiert, aber nicht implementiert: kryptografische
 ## Sicherheitsregeln
 
 - Keine Secrets, API-Schlüssel, Zugangsdaten oder privaten Schlüssel im Git-Repository oder im Quellcode.
+- Sicherheitslücken vertraulich und verantwortungsvoll behandeln; Details nicht unnötig öffentlich offenlegen. Als Meldeweg ist GitHub Private Vulnerability Reporting vorgesehen; dessen Aktivierung und Verfügbarkeit sind noch nicht bestätigt.
 - Sensible Informationen nicht unnötig protokollieren.
 - Datenschutz und Datensparsamkeit gelten für Inhalt **und Metadaten**. Ein Backend ohne Nachrichteninhalte ist nicht automatisch frei von personenbezogenen Daten.
 - Sicherheitsrelevante Architekturentscheidungen benötigen eigene ADRs und angemessene Prüfung.
 - Sichere Speicherung, Authentisierung, Autorisierung, Integrität, Schlüsselrotation, Wiederherstellung und Missbrauchsmodellierung sind vor produktiver Kommunikation zu entwerfen.
+
+## Sicherheitslücken melden
+
+Nach Aktivierung bitte vertrauliche Meldungen über **Security → Advisories → Report a vulnerability** im GitHub-Repository einreichen, nicht über öffentliche Issues. Die Einrichtung erfolgt durch den Entwickler unter **Settings → Advanced Security → Private vulnerability reporting → Enable**; anschließend muss die Meldefunktion überprüft werden. GitHub beschreibt diese Funktion für öffentliche Repositories. Falls die Aktivierung vorher nicht verfügbar ist, muss sie unmittelbar mit der öffentlichen Freigabe erfolgen. Bis zur bestätigten Aktivierung ist dieser Meldeweg nicht einsatzbereit; eine alternative Kontaktadresse ist nicht festgelegt. [GitHub-Anleitung](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configuring-private-vulnerability-reporting-for-a-repository).
 
 ## Lokale Pee-Persistenz
 

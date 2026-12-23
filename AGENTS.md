@@ -21,6 +21,8 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 - Akzeptierte ADRs und akzeptierte Einträge in `ARCHITECTURE_BASELINE.md` sind verbindlich. Ändere sie nicht stillschweigend. Neue weitreichende Entscheidungen sind als Proposed zu dokumentieren und mit dem Projektinhaber abzustimmen.
 - Behandle offene Technologien nicht als beschlossen. Die Produktphilosophie hat Vorrang.
 - Beachte das Versionsmanagement in `docs/DEVELOPMENT.md`: Bei Abschluss eines Entwicklungsmeilensteins eine fachliche Version vorschlagen und die Freigabe des Projektinhabers abwarten. Versionsnummern nicht eigenmächtig erhöhen; Xcode-Cloud-Buildnummern sind davon getrennt.
+- Placessenger wird gemäß ADR-036 als Open-Source-Projekt unter `AGPL-3.0-only` vorbereitet; Rechte und Lizenzen Dritter bleiben unberührt. Neue Abhängigkeiten vor Aufnahme auf Herkunft und Lizenzkompatibilität prüfen und Lizenzhinweise erhalten. Lizenzrelevante Änderungen dem Projektinhaber mitteilen; Lizenzänderungen und zusätzliche Ausnahmen benötigen seine Freigabe.
+- Keine Secrets, personenbezogenen Testdaten oder privaten Infrastrukturinformationen versionieren; Konfigurationsbeispiele verwenden Platzhalter. Sicherheitslücken vertraulich und verantwortungsvoll behandeln, nicht unnötig öffentlich offenlegen.
 
 ## Schutz von Xcode-Projekt und Deployment
 

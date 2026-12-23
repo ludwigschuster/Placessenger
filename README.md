@@ -18,6 +18,20 @@ Pees gehören zu echten Orten. Wer unterwegs ist, soll sie dort entdecken könne
 
 Die Inhalte sollen auf den Geräten der Beteiligten bleiben. Ein zentrales Backend ist für notwendige Metadaten und die Verwaltung der Gültigkeit vorgesehen, nicht als Speicher für Pee-Inhalte. Wie das zusammenspielt, steht in den [Architekturgrundlagen](docs/ARCHITECTURE_BASELINE.md).
 
+## Warum Open Source?
+
+Wenn ich Menschen bitte, einer App ihre Nachrichten und Standortinformationen anzuvertrauen, möchte ich ihnen auch die Möglichkeit geben, nachzuvollziehen, was die App damit macht.
+
+Deshalb habe ich mich bereits früh in der Entwicklung dafür entschieden, Placessenger als Open-Source-Projekt zu entwickeln. Jeder soll sich den Quellcode ansehen, meine Entscheidungen hinterfragen, Fehler finden und Ideen einbringen können.
+
+Vertrauen soll nicht allein auf einem Versprechen beruhen. Öffentlich einsehbarer Code allein beweist aber weder die Sicherheit der Anwendung noch, dass ein betriebenes Backend diesem Code entspricht.
+
+Placessenger entsteht als persönliches Projekt, das ich mit Unterstützung von KI-Agenten entwickle. Die Entscheidung für Open Source habe ich am 22. Dezember 2026 getroffen, als der erste funktionsfähige iOS-Prototyp existierte und das Backend gerade seine ersten Grundlagen erhielt. Die öffentliche Freigabe bereite ich noch vor.
+
+## Lizenz
+
+Für den eigenen Projektcode habe ich die [GNU AGPL v3](LICENSE) (`AGPL-3.0-only`) gewählt. Rechte und Lizenzbedingungen von Drittbestandteilen bleiben unberührt. Das Repository ist noch nicht öffentlich.
+
 ## Was bisher funktioniert
 
 Es gibt einen ersten lokalen iOS-Prototyp: Ich kann einen Text-Pee an meinem aktuellen Standort erstellen und auf der Karte und in einer Liste ansehen. Ein lokaler Widerruf ist ebenfalls implementiert. Auf meinem iPhone habe ich geprüft, dass die Karte funktioniert und ein erstellter Pee nach dem vollständigen Beenden und Neustarten der App erhalten bleibt.

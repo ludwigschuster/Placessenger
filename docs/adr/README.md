@@ -28,6 +28,7 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-033 | Standortfix-Qualität bei Pee-Erstellung | Accepted, vorläufig zu validieren | [033](ADR-033-pee-location-fix-policy.md) |
 | ADR-034 | Lokale Persistenz und Backup-Verhalten | Accepted | [034](ADR-034-local-pee-persistence-and-backup.md) |
 | ADR-035 | Backend-Technologie und Infrastrukturstrategie | Accepted | [035](ADR-035-backend-technology-and-infrastructure.md) |
+| ADR-036 | Open Source und Lizenzierung | Accepted | [036](ADR-036-open-source-licensing.md) |
 
 ## Historische Lücken
 

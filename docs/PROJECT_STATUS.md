@@ -1,6 +1,12 @@
 # Projektstatus – Bestandsaufnahme
 
-**Aktualisiert:** 22. Dezember 2026. **Phase:** Lokaler iOS-Testprototyp mit Text-Pee-Erstellung, nativer Standorterfassung, dauerhafter Speicherung, Karte und lokalem Widerruf implementiert. Der grundlegende Ablauf wurde vom Projektinhaber erstmals auf einem realen iPhone manuell bestätigt; weitere Geräteprüfungen, gerätegebundene Verschlüsselung und Backup-/Restore-Validierung stehen aus. Nur nicht vertrauliche Testinhalte verwenden. Die Backend-Foundation befindet sich in Entwicklung; Container- und Datenbankbetrieb sind noch nicht validiert.
+**Aktualisiert:** 24. Dezember 2026. **Phase:** Lokaler iOS-Testprototyp mit Text-Pee-Erstellung, nativer Standorterfassung, dauerhafter Speicherung, Karte und lokalem Widerruf implementiert. Der grundlegende Ablauf wurde vom Projektinhaber erstmals auf einem realen iPhone manuell bestätigt; weitere Geräteprüfungen, gerätegebundene Verschlüsselung und Backup-/Restore-Validierung stehen aus. Nur nicht vertrauliche Testinhalte verwenden. Die Backend-Foundation befindet sich in Entwicklung; Container- und Datenbankbetrieb sind noch nicht validiert.
+
+Am 22. Dezember 2026 entschied der Projektinhaber bewusst in der frühen Entwicklungsphase, Placessenger als Open-Source-Projekt unter `AGPL-3.0-only` zu entwickeln ([ADR-036](adr/ADR-036-open-source-licensing.md)). Die persönliche Freigabe und die abschließenden manuellen Prüfungen zur öffentlichen Freigabe sind laut Entwickler abgeschlossen; das Repository ist noch nicht öffentlich. Ein lokaler Gitleaks-Scan von erreichbarer Historie und Arbeitsbaum meldete keine Treffer; Grenzen und verbleibende Prüfungen stehen im [Readiness-Check](OPEN_SOURCE_READINESS.md).
+
+Am 23. Dezember bestätigte der Entwickler die KI-unterstützte Herkunft der vier vorhandenen Grafiken und entschied, die Git-Historie zu erhalten. Die persönlichen Freigaben und verbleibenden manuellen Prüfungen zur öffentlichen Freigabe bestätigte er am 24. Dezember als abgeschlossen. Eine Xcode-Nutzerdatei wurde aus dem Git-Index entfernt; sie bleibt lokal und in der Historie erhalten. Ein gezielter Gitleaks-Scan der aktualisierten Dokumente meldete keine Treffer.
+
+Laut Entwickler startet Xcode Cloud automatisch nur bei Änderungen auf `main` unter `ios/`; manuelle Builds sind auf beliebigen Branches möglich. Die iOS-Build-Aktion bleibt bestehen, macOS- und visionOS-Aktionen wurden entfernt, automatische TestFlight-Nachaktionen sind nicht eingerichtet. Die praktische Validierung der neuen Startbedingungen steht aus; die Cloud-Konfiguration wurde nicht unabhängig eingesehen.
 
 ## Tatsächlich vorhanden
 
