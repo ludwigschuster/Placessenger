@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1248" viewBox="0 0 1200 1248" role="img" aria-labelledby="title desc">
+<title id="title">Placessenger – was ich gerade baue</title>
+<desc id="desc">Ein persönliches Projekt mit Unterstützung von KI. Die ersten Pees sind da: Klappt schon; Die Regeln einbauen: Noch prüfen; App und Server verbinden: Geplant; Pees von Handy zu Handy: Geplant; Am selben Ort antworten: Geplant; Mit Bekannten ausprobieren: Geplant.</desc>
+<rect width="1200" height="1248" rx="24" fill="#092b23"/>
+<path d="M 715 -30 C 690 35 860 52 815 125 C 765 205 910 190 930 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 739 -30 C 714 35 884 52 839 125 C 789 205 934 190 954 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 763 -30 C 738 35 908 52 863 125 C 813 205 958 190 978 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 787 -30 C 762 35 932 52 887 125 C 837 205 982 190 1002 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 811 -30 C 786 35 956 52 911 125 C 861 205 1006 190 1026 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 835 -30 C 810 35 980 52 935 125 C 885 205 1030 190 1050 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<path d="M 859 -30 C 834 35 1004 52 959 125 C 909 205 1054 190 1074 240" fill="none" stroke="#b4d79a" stroke-opacity="0.13" stroke-width="1.5"/>
+<text x="56" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.00" font-weight="600" fill="#bdd7bb">PLACESSENGER / WAS ICH GERADE BAUE</text>
+<text x="56" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="42.00" font-weight="600" fill="#f4f6ed">Von der ersten Spur</text>
+<text x="56" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="42.00" font-weight="600" fill="#f4f6ed">zum Ortsgespräch.</text>
+<text x="56" y="218" font-family="DejaVu Sans, Arial, sans-serif" font-size="21.00" font-weight="400" fill="#c1d9bf">Die Welt ist kein Feed.</text>
+<rect x="941" y="40" width="203" height="44" rx="22" fill="#153d31" stroke="#52765b" stroke-width="1"/>
+<text x="977" y="69" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="600" fill="#e7efd7">iOS zuerst</text>
+<path d="M56 246 H1144" stroke="#315549"/>
+<rect x="56" y="276" width="526" height="246" rx="18" fill="#eaf1e7" stroke="#3a6051" stroke-width="1"/>
+<circle cx="87" cy="308" r="8" fill="#327649"/><path d="M83 308 l3 3 l5 -6" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="313" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#285a3d">KLAPPT SCHON</text>
+<text x="488" y="313" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#285a3d">START</text>
+<text x="81" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#123b2b">Die ersten Pees sind da</text>
+<text x="81" y="401" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#355344">Pees am Ort erstellen und speichern.</text>
+<text x="81" y="431" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#355344">Auf Karte und in Liste wiederfinden.</text>
+<text x="81" y="461" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#355344">Lokal widerrufen.</text>
+<path d="M81 483 H557" stroke="#3a6051" stroke-opacity="0.65"/>
+<text x="81" y="505" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#285a3d">LOKALER iOS-PROTOTYP</text>
+<rect x="618" y="276" width="526" height="246" rx="18" fill="#eee5c6" stroke="#ab9963" stroke-width="1"/>
+<circle cx="649" cy="308" r="7" fill="none" stroke="#285a3d" stroke-width="1.4"/>
+<text x="667" y="313" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#285a3d">NOCH PRÜFEN</text>
+<text x="1080" y="313" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#285a3d">M1</text>
+<text x="643" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#123b2b">Die Regeln einbauen</text>
+<text x="643" y="401" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#355344">67 Swift-Tests und iOS-Build bestehen.</text>
+<text x="643" y="431" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.73" font-weight="400" fill="#355344">Go-Format, Tests, Vet und Build bestehen.</text>
+<text x="643" y="461" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.73" font-weight="400" fill="#355344">Die echte PostGIS-Prüfung steht noch aus.</text>
+<path d="M643 483 H1119" stroke="#ab9963" stroke-opacity="0.65"/>
+<text x="643" y="505" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#285a3d">POSTGIS NOCH PRÜFEN</text>
+<rect x="56" y="558" width="526" height="246" rx="18" fill="#123c31" stroke="#3a6051" stroke-width="1"/>
+<circle cx="87" cy="590" r="7" fill="none" stroke="#b2c7b8" stroke-width="1.4"/>
+<text x="105" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">GEPLANT</text>
+<text x="518" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">M2</text>
+<text x="81" y="646" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#f1f3e7">App und Server verbinden</text>
+<text x="81" y="683" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Anmeldung und Zugriffe regeln.</text>
+<text x="81" y="713" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Nur nötige Metadaten übertragen.</text>
+<text x="81" y="743" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Die App an den Server anbinden.</text>
+<path d="M81 765 H557" stroke="#3a6051" stroke-opacity="0.65"/>
+<text x="81" y="787" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#b2c7b8">DER TEXT BLEIBT AUF DEN HANDYS</text>
+<rect x="618" y="558" width="526" height="246" rx="18" fill="#123c31" stroke="#3a6051" stroke-width="1"/>
+<circle cx="649" cy="590" r="7" fill="none" stroke="#b2c7b8" stroke-width="1.4"/>
+<text x="667" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">GEPLANT</text>
+<text x="1080" y="595" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">M3</text>
+<text x="643" y="646" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#f1f3e7">Pees von Handy zu Handy</text>
+<text x="643" y="683" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Nachrichten bewusst abrufen.</text>
+<text x="643" y="713" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Downloads später fortsetzen.</text>
+<text x="643" y="743" font-family="DejaVu Sans, Arial, sans-serif" font-size="19.69" font-weight="400" fill="#c6d6c9">Die Weitergabe mit drei Geräten testen.</text>
+<path d="M643 765 H1119" stroke="#3a6051" stroke-opacity="0.65"/>
+<text x="643" y="787" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#b2c7b8">KOPIEN VON ANDEREN TEILNEHMERN</text>
+<rect x="56" y="840" width="526" height="246" rx="18" fill="#123c31" stroke="#3a6051" stroke-width="1"/>
+<circle cx="87" cy="872" r="7" fill="none" stroke="#b2c7b8" stroke-width="1.4"/>
+<text x="105" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">GEPLANT</text>
+<text x="518" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">M4</text>
+<text x="81" y="928" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#f1f3e7">Am selben Ort antworten</text>
+<text x="81" y="965" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Mit eigenen Pees antworten.</text>
+<text x="81" y="995" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Pfoten und Emojis hinterlassen.</text>
+<text x="81" y="1025" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Sehen, wenn etwas Neues da ist.</text>
+<path d="M81 1047 H557" stroke="#3a6051" stroke-opacity="0.65"/>
+<text x="81" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#b2c7b8">DER GESPRÄCHSORT BLEIBT DERSELBE</text>
+<rect x="618" y="840" width="526" height="246" rx="18" fill="#123c31" stroke="#3a6051" stroke-width="1"/>
+<circle cx="649" cy="872" r="7" fill="none" stroke="#b2c7b8" stroke-width="1.4"/>
+<text x="667" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">GEPLANT</text>
+<text x="1080" y="877" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b2c7b8">M5</text>
+<text x="643" y="928" font-family="DejaVu Sans, Arial, sans-serif" font-size="25.00" font-weight="600" fill="#f1f3e7">Mit Bekannten ausprobieren</text>
+<text x="643" y="965" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Die App auf echten iPhones testen.</text>
+<text x="643" y="995" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Rückmeldungen von Bekannten sammeln.</text>
+<text x="643" y="1025" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.00" font-weight="400" fill="#c6d6c9">Schauen, was im Alltag noch hakt.</text>
+<path d="M643 1047 H1119" stroke="#3a6051" stroke-opacity="0.65"/>
+<text x="643" y="1069" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.00" font-weight="600" fill="#b2c7b8">ERST MAL IM KLEINEN KREIS</text>
+<text x="56" y="1141" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="600" fill="#b9d1b8">SPÄTER</text>
+<text x="56" y="1175" font-family="DejaVu Sans, Arial, sans-serif" font-size="22.00" font-weight="400" fill="#eef2df">Android · freiwillige Unterstützung · Kosmetik</text>
+<text x="56" y="1218" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.00" font-weight="400" fill="#aac0af">Stand 25. Dezember 2026 · Der Plan kann sich beim Bauen ändern.</text>
+</svg>

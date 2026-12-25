@@ -48,6 +48,21 @@ Diese Datei gilt für GitHub Copilot, Codex, Claude Code und andere Agenten. Sie
 
 Öffentliche Texte wie README und Roadmap sollen persönlich, natürlich und auch ohne technische Vorkenntnisse verständlich sein; die Ich-Perspektive des Entwicklers ist erlaubt. Placessenger ist ein persönliches Projekt eines einzelnen Entwicklers mit KI-Unterstützung: keine Teams, Biografien oder Erfolge erfinden und keine Unternehmenssprache oder generischen KI-Marketingformulierungen verwenden. Technische Dokumentation bleibt klar und präzise; Entscheidungen, Sicherheitsregeln, Nachweise und Status wie `Accepted`, `Proposed` und `Open` dürfen durch sprachliche Änderungen nicht abgeschwächt oder verändert werden.
 
+## Roadmap nach einem Meilenstein mitpflegen
+
+Nach jedem abgeschlossenen Entwicklungsmeilenstein und nach einer Rückmeldung des Projektinhabers, die den Status ändert, aktualisierst du ohne weitere Aufforderung die Roadmap. Das gehört zum Abschluss der Aufgabe.
+
+- Prüfe den tatsächlichen Stand und die vorgesehenen Nachweise. Ein erfolgreicher Build allein bedeutet nicht, dass die App-Funktion auf einem iPhone geprüft ist. Eine Simulation ist kein Nachweis echter Vernetzung.
+- Pflege Status, kurze öffentliche Texte und Änderungsdatum in `docs/roadmap.json`. Ein begonnenes Paket ist `in_progress`. Wenn etwas gebaut ist, aber wichtige Prüfungen oder persönliches Ausprobieren fehlen, verwende `needs_check`. Markiere es erst als `done`, wenn die vorgesehenen Nachweise und die gegebenenfalls nötige Bestätigung vorliegen. Bereits erteilte Bestätigungen nicht nochmals erfragen. Eine begonnene nächste Etappe darf entsprechend markiert werden; bloße Planung ist `planned`.
+- Aktualisiere `docs/PROJECT_STATUS.md` mit tatsächlichen Ergebnissen, Nachweisen und noch fehlenden Prüfungen. Behalte ausführliche Beschlüsse und Abnahmekriterien in `docs/ROADMAP.md` bei.
+- Führe `python3 scripts/update_roadmap.py` aus. Dadurch werden `docs/assets/placessenger-roadmap.svg` und ausschließlich die markierten Übersichten in `README.md` und `docs/ROADMAP.md` aktualisiert. Diese erzeugten Teile nicht von Hand bearbeiten.
+- Führe danach `python3 scripts/update_roadmap.py --check` aus. Behebe Abweichungen vor dem Abschlussbericht. Wenn Python 3 fehlt, nenne genau die ausstehende Aktualisierung; behaupte keinen erledigten Dokumentationsschritt.
+- Unter der großen Überschrift der Roadmap-Grafik steht der Claim „Die Welt ist kein Feed.“. Benenne die KI-Unterstützung im Projekttext und in der README.
+- Prüfe den öffentlichen Ton: Placessenger ist ein persönliches Projekt eines Entwicklers mit KI-Unterstützung. Schreibe einfach und konkret, bei Bedarf in der Ich-Perspektive. Keine erfundenen Teams oder Unternehmenssprache. Benenne klar, was schon klappt und was noch nicht geprüft wurde. Architektur- und Sicherheitsdokumentation behalten ihre fachliche Präzision und ihren Entscheidungsstatus.
+- Berichte kurz, welche Etappe ihren Status geändert hat. Wenn sich der Status nicht geändert hat, erzeuge keinen unnötigen Datums- oder Dokumentations-Diff.
+
+Diese laufende Pflege ändert die bestehenden Regeln für Architekturentscheidungen, Abnahme, Commit, Push, Merge, Versionierung und Veröffentlichung nicht. Ein aktualisierter Stand ist keine eigenständige Erlaubnis zum Veröffentlichen.
+
 ## Nach jeder Aufgabe
 
 Berichte über geänderte Dateien, Umfang, tatsächliche Testergebnisse und Build-Status, relevante Architekturentscheidungen, offene Punkte und Risiken, nicht ausgeführte Prüfungen sowie Abweichungen. Nenne ausdrücklich Branch, Implementierungs-, Test-, Commit-, Merge- und Push-Status, Sauberkeit des Arbeitsbaums und gegebenenfalls ausstehende Abnahme. Code und Tests allein schließen einen Auftrag nicht automatisch ab.

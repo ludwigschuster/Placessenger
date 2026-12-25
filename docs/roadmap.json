@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-25",
+  "title": [
+    "Von der ersten Spur",
+    "zum Ortsgespräch."
+  ],
+  "subtitle": "Die Welt ist kein Feed.",
+  "later": "Android · freiwillige Unterstützung · Kosmetik",
+  "steps": [
+    {
+      "id": "START",
+      "status": "done",
+      "title": "Die ersten Pees sind da",
+      "lines": [
+        "Pees am Ort erstellen und speichern.",
+        "Auf Karte und in Liste wiederfinden.",
+        "Lokal widerrufen."
+      ],
+      "footer": "LOKALER iOS-PROTOTYP",
+      "result": "Ich kann lokale Pees erstellen, wiederfinden und widerrufen. Auf meinem iPhone bleiben erstellte Pees nach einem Neustart erhalten."
+    },
+    {
+      "id": "M1",
+      "status": "needs_check",
+      "title": "Die Regeln einbauen",
+      "lines": [
+        "67 Swift-Tests und iOS-Build bestehen.",
+        "Go-Format, Tests, Vet und Build bestehen.",
+        "Die echte PostGIS-Prüfung steht noch aus."
+      ],
+      "footer": "POSTGIS NOCH PRÜFEN",
+      "result": "67 Swift-Tests, iOS-Build sowie Go-Tests und -Build bestehen. PostGIS ist noch nicht geprüft."
+    },
+    {
+      "id": "M2",
+      "status": "planned",
+      "title": "App und Server verbinden",
+      "lines": [
+        "Anmeldung und Zugriffe regeln.",
+        "Nur nötige Metadaten übertragen.",
+        "Die App an den Server anbinden."
+      ],
+      "footer": "DER TEXT BLEIBT AUF DEN HANDYS",
+      "result": "Die App kann sich anmelden und die nötigen Metadaten mit dem Server austauschen. Zugriffe werden geprüft; die Pee-Inhalte bleiben auf den Handys."
+    },
+    {
+      "id": "M3",
+      "status": "planned",
+      "title": "Pees von Handy zu Handy",
+      "lines": [
+        "Nachrichten bewusst abrufen.",
+        "Downloads später fortsetzen.",
+        "Die Weitergabe mit drei Geräten testen."
+      ],
+      "footer": "KOPIEN VON ANDEREN TEILNEHMERN",
+      "result": "Ein dritter Nutzer kann einen vor Ort angeforderten Pee von einem Leser bekommen, wenn das Handy des Autors offline ist. Verzögerte Downloads holen nur den damals angeforderten Stand nach."
+    },
+    {
+      "id": "M4",
+      "status": "planned",
+      "title": "Am selben Ort antworten",
+      "lines": [
+        "Mit eigenen Pees antworten.",
+        "Pfoten und Emojis hinterlassen.",
+        "Sehen, wenn etwas Neues da ist."
+      ],
+      "footer": "DER GESPRÄCHSORT BLEIBT DERSELBE",
+      "result": "Ich kann am selben Ort antworten, eine Unterhaltung abrufen und mit Pfoten oder Emojis reagieren. Neue Beiträge werden erst beim nächsten bewussten Abruf vor Ort lesbar."
+    },
+    {
+      "id": "M5",
+      "status": "planned",
+      "title": "Mit Bekannten ausprobieren",
+      "lines": [
+        "Die App auf echten iPhones testen.",
+        "Rückmeldungen von Bekannten sammeln.",
+        "Schauen, was im Alltag noch hakt."
+      ],
+      "footer": "ERST MAL IM KLEINEN KREIS",
+      "result": "Die nötigen Geräte- und Sicherheitsprüfungen sind erledigt. Bekannte können die App mit Antworten, Reaktionen und Sammelabrufen über TestFlight ausprobieren."
+    }
+  ]
+}
