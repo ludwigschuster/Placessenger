@@ -31,6 +31,10 @@ Die installationslokale Testidentität und eine Kennung für eine noch unbestät
 
 Widerruf kann regelkonforme Clients zur Unzugänglichmachung/Löschung anweisen, aber keine absolute Löschung von Screenshots, exportierten Kopien, Backups, offline befindlichen oder manipulierten Clients garantieren. Offline-Geräte können Änderungen verzögert erhalten. Diese Grenzen dürfen in Produkt- oder Datenschutztexten nicht verschleiert werden.
 
+Die am 24./25. Dezember 2026 bewusst bestätigte beidseitige Blockierung bewirkt in regelkonformen Clients, dass die betroffenen Accounts einander weder über Profile, Pees noch Kartenmarkierungen sehen noch neue soziale Interaktionen ausführen können. Vorhandene Kopien dürfen für berechtigte Dritte weiterverteilte P2P-Quellen bleiben; der jeweilige betroffene Nutzer erhält durch die Blockierung weder neue Lese-/Abrufrechte noch weitere Sichtbarkeit auf die blockierte Person. Die gewollte Weiterverteilung vorhandener Kopien ist kein globaler Widerruf und kein Löschgrund.
+
+Reaktionen speichern ihre Inhalte dezentral. Sie sind keine privaten Backend-Nachrichten und werden mit dem Gültigkeitsende ihres konkreten Pee ungültig.
+
 ## Export Compliance
 
 ### Letzte dokumentierte Bewertung
