@@ -40,6 +40,18 @@ Die technische Grundlage für das Backend ist ebenfalls implementiert. Der tats�
 
 Der Prototyp ist nur für **nicht vertrauliche Testinhalte** gedacht: Die lokale Speicherung hat noch keine eigene gerätegebundene Verschlüsselung, und bei Deinstallation oder Geräteverlust können Pees verloren gehen. Mehr dazu steht unter [Sicherheit](docs/SECURITY.md).
 
+## Was ich als Nächstes baue
+
+<!-- placessenger-roadmap:summary:start -->
+Ich entwickle Placessenger mit Unterstützung von KI. Hier zeige ich, was schon klappt und was ich als Nächstes baue.
+
+Noch zu prüfen: **Die Regeln einbauen**.
+
+[![Placessenger: was schon klappt, woran ich arbeite und was danach kommt.](docs/assets/placessenger-roadmap.svg)](docs/ROADMAP.md)
+
+Die [Roadmap](docs/ROADMAP.md) zeigt auch, was ich noch prüfen muss. Einen festen Veröffentlichungstermin gibt es noch nicht.
+<!-- placessenger-roadmap:summary:end -->
+
 ## Wie es weitergeht
 
 Als Nächstes stehen weitere Tests auf dem iPhone und die Prüfung von Backend und Datenbank an. Später sollen unter anderem die sichere Speicherung, das Entdecken und der bewusste Abruf fremder Pees sowie eine Android-App hinzukommen. Die [Roadmap](docs/ROADMAP.md) zeigt die Ideen und offenen Schritte; sie ist kein fester Zeitplan.

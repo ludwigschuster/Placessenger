@@ -1,5 +1,22 @@
 # Roadmap
 
+Ich entwickle Placessenger mit Unterstützung von KI. Hier halte ich fest, was schon klappt, woran ich gerade arbeite und was ich danach ausprobieren möchte. Die ausführlichen Beschlüsse und Prüfschritte stehen weiter unten.
+
+<!-- placessenger-roadmap:overview:start -->
+![Placessenger: was schon klappt, woran ich arbeite und was danach kommt.](assets/placessenger-roadmap.svg)
+
+| Schritt | Stand | Woran ich es erkenne |
+|---|---|---|
+| Die ersten Pees sind da | Klappt schon | Ich kann lokale Pees erstellen, wiederfinden und widerrufen. Auf meinem iPhone bleiben erstellte Pees nach einem Neustart erhalten. |
+| M1 – Die Regeln einbauen | Noch prüfen | 67 Swift-Tests, iOS-Build sowie Go-Tests und -Build bestehen. PostGIS ist noch nicht geprüft. |
+| M2 – App und Server verbinden | Geplant | Die App kann sich anmelden und die nötigen Metadaten mit dem Server austauschen. Zugriffe werden geprüft; die Pee-Inhalte bleiben auf den Handys. |
+| M3 – Pees von Handy zu Handy | Geplant | Ein dritter Nutzer kann einen vor Ort angeforderten Pee von einem Leser bekommen, wenn das Handy des Autors offline ist. Verzögerte Downloads holen nur den damals angeforderten Stand nach. |
+| M4 – Am selben Ort antworten | Geplant | Ich kann am selben Ort antworten, eine Unterhaltung abrufen und mit Pfoten oder Emojis reagieren. Neue Beiträge werden erst beim nächsten bewussten Abruf vor Ort lesbar. |
+| M5 – Mit Bekannten ausprobieren | Geplant | Die nötigen Geräte- und Sicherheitsprüfungen sind erledigt. Bekannte können die App mit Antworten, Reaktionen und Sammelabrufen über TestFlight ausprobieren. |
+
+Stand: 25. Dezember 2026. „Noch prüfen“ heißt: Es ist etwas gebaut, aber wichtige Prüfungen oder mein eigenes Ausprobieren stehen noch aus.
+<!-- placessenger-roadmap:overview:end -->
+
 Hier sammle ich, was für Placessenger bereits entstanden ist und was noch folgen könnte. Die Reihenfolge und Versionsnummern stehen nicht fest. Ob P2P, mobile Hintergrundkommunikation und die Zusammenarbeit zwischen den Plattformen wie geplant funktionieren, muss früh geprüft werden. Die beschlossenen technischen Grundlagen und offenen Entscheidungen gelten weiterhin.
 
 0. **Grundlagen** – Repository, Dokumentation und Hinweise für KI-Agenten, UI-Prototyp, Xcode Cloud und TestFlight. Die Angaben zu den beiden letzten Abläufen stammen teilweise vom Entwickler und sind anhand des Repositorys nicht vollständig überprüft.
