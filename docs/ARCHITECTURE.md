@@ -23,6 +23,18 @@ Die lokale Kartenansicht nutzt Apple MapKit als plattformspezifischen Kartendien
 
 Nicht vorhanden: fachliche Backend-Dienste, Peer-Verzeichnis, P2P, produktive Authentifizierung, gerätegebundene Datenverschlüsselung, sichere Schlüsselverwaltung, produktive Gültigkeitszertifikate oder Synchronisierung. Android und gemeinsame Fach-/Protokollschicht existieren nicht. SwiftPM-Tests prüfen Domain, Anwendung, Kartenlogik, Core-Location-unabhängigen Standortdienst und dateibasierte SwiftData-Persistenz; es gibt kein Xcode-Testtarget. Siehe [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 
+## Geplante vernetzte iOS-Fachlogik
+
+Die freigegebenen Beschlüsse aus ADR-037 bis ADR-043 ergänzen das Zielbild, ohne heute implementiert zu sein:
+
+- Unterhaltungen bestehen aus eigenständigen Antwort-Pees mit einem gemeinsamen 50-m-Ortsanker.
+- Bewusste Abrufe erzeugen ausstehende Berechtigungs- und Downloadaufträge; der Sammelabruf nutzt einen festen Stichtag.
+- Lokale Kopien können außerhalb des Ursprungsorts gelesen werden, werden aber von Gültigkeit, Widerruf, Blockierung und der sieben Tage lokalen Prüffrist getrennt verwaltet.
+- Reaktionen sind abhängige Interaktionen, keine Pees und keine Kartenmarkierungen.
+- Folgebeziehungen und bestätigte Verbindungen sind öffentliche beziehungsweise vom Nutzer eingeschränkte Metadaten; Blockierungen wirken beidseitig, löschen aber keine vorhandenen Kopien.
+- Autorlebenszeichen und 180-Tage-Inaktivitätsfristen betreffen Gültigkeit, nicht den 50-m-Abrufort oder die siebentägige lokale Prüffrist.
+- Unterstützung, Kosmetik und aggregierte Profilgestaltungsstatistik werden erst nach separater Plattform-, Datenschutz- und Backend-Ausarbeitung umgesetzt.
+
 ## Architekturübergreifende Anforderungen
 
 Bei künftiger Arbeit sind Interoperabilität iOS/Android, Testbarkeit, Datenschutz und Metadatenminimierung, sichere lokale Speicherung, kontrollierte Kommunikation, Offline-Fähigkeit, Energieverbrauch, begrenzte mobile Hintergrundausführung, Wartbarkeit, sichere Fehlerbehandlung und Barrierefreiheit zu berücksichtigen. Keine dauerhaften Hintergrundverbindungen oder Serverdienste auf mobilen Plattformen voraussetzen. Die Auswirkungen auf Peer-Erreichbarkeit, Replikation und Author KeepAlive frühzeitig prototypisch untersuchen.

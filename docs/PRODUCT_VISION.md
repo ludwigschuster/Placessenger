@@ -29,5 +29,8 @@ Aktuelles Branding: dunkles Waldgrün, helles frisches Grün, dezente topografis
 - Fremde Inhalte werden bewusst abgerufen, nicht ungefragt im Hintergrund vollständig geladen oder repliziert.
 - Autor-Widerruf und überprüfbare zeitliche Gültigkeit sind konzeptionelle Grundsätze, keine Aussage über die heutige Demo.
 - Metadaten sind ebenfalls sensibel und müssen minimiert werden.
+- Freiwillige Unterstützung darf keine Reichweiten-, Funktions- oder P2P-Vorteile erzeugen. Kosmetik ist eine transparente Anerkennung.
+- Unterhaltungspartner können eigenständige Antworten am gemeinsamen 50-m-Gesprächsort hinterlassen. Der gemeinsame Ort wandert bei Antworten nicht weiter.
+- Neue Aktivität darf als Hinweis angezeigt werden, ohne Inhalte oder neue Abrufrechte vorzugreifen.
 
 Die technischen Entscheidungen, Status und Implementierungsstand sind in [`ARCHITECTURE_BASELINE.md`](ARCHITECTURE_BASELINE.md), [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) und [`PROJECT_STATUS.md`](PROJECT_STATUS.md) dokumentiert.

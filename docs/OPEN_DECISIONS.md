@@ -4,11 +4,12 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Fachmodell und Speicherung
 
+- Die fachlichen Freigaben aus ADR-039 bis ADR-042 sind Teil des Zielmodells: 50-m-Abruf, feste Gesprächsorte, 180-Tage-Standard, veränderliche Ausnahme pro Pee, sieben Tage Offline-Prüfung und öffentliche Pees sind entschieden. Die sozialen Grundregeln aus ADR-040 einschließlich einseitigem Folgen, bestätigten Verbindungen, öffentlichen Beziehungslisten, beidseitiger Blockierung und erhaltener Weiterverteilung vorhandener Kopien an berechtigte Dritte sind ebenfalls beschlossen. Offen bleiben bei diesen Beschlüssen ausschließlich konkrete technische und gestalterische Details wie Sichtbarkeitsgranularität, Darstellung, Synchronisierung und Zustandsübergänge.
 - Plattformübergreifendes Feld-/Serialisierungsformat und Versionierung des in ADR-032 festgelegten Domain Models; Discovery-Metadatenprojektion und Identität über die Installationsgrenze hinaus.
 - Versionierte Persistenzmigrationen, Speichergrenzen, Retention und Lösch-/Eviction-Verhalten; die iOS-Technologie und der Backup-Ausschluss sind in ADR-034 entschieden.
 - Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Genauigkeit von Discovery-Geodaten.
-- Gültigkeitsnachweise: Format, Aussteller, Laufzeit, Erneuerung, Offline-Nutzung und manipulierte Gerätezeit.
-- KeepAlive-Intervalle, Toleranzfristen, Offline-/Gerätewechselverhalten und Wiederherstellung.
+- Gültigkeitsnachweise: Format, Aussteller, Laufzeit, Erneuerung und Manipulation; die 180-Tage-Inaktivitätsregel und die sieben Tage Offline-Prüfung sind fachlich entschieden.
+- Technische Lebenszeichen, KeepAlive-Nachweise, Toleranzfristen, Gerätewechselverhalten und Wiederherstellung.
 - Löschung, Tombstones (Vorschlag), Widerrufspropagation, Löschbestätigungen (Vorschlag) und Grenzen nicht erreichbarer Clients.
 - Replikationsfaktoren, Speicherfristen/-limits, Auswahl geeigneter Peers; Umsetzung muss ADR-029 respektieren.
 
@@ -31,8 +32,8 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 - Exakte zulässige Metadaten, Aufbewahrung, Zugriff, Protokollierung, Löschung und Datenschutzfolgen.
 - Zentrales Peer-Verzeichnis: Identifikatoren, Erreichbarkeitsdaten, Aktualisierung und minimale Disclosure.
 - Missbrauchsprävention, Moderation, Meldungen, Blockierung und sichere Konfliktbehandlung.
-- Discovery-Radius/-Genauigkeit, Standortnachweis, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen. Die vorläufigen Qualitätsgrenzen eines Erstellungs-Fixes stehen in ADR-033. Der native iOS-Core-Location-Dienst ist an den lokalen Pee-Erstellungsablauf angebunden; seine praktische Prüfung auf realen Geräten steht noch aus.
-- KeepAlive- und Gültigkeitsfristen einschließlich ADR-028; historische Fristen sind nicht überliefert.
+- Größere Discovery-Radius/-Genauigkeit, Standortnachweis beim Abruf, Sichtbarkeit, geografische Suche und Regeln für Standortbenachrichtigungen. Der 50-m-Abruf ist durch ADR-039 entschieden; genaue Abrufortprüfung und größere Discovery bleiben offen. Die vorläufigen Qualitätsgrenzen eines Erstellungs-Fixes stehen in ADR-033. Der native iOS-Core-Location-Dienst ist an den lokalen Pee-Erstellungsablauf angebunden; seine praktische Prüfung auf realen Geräten steht noch aus.
+- Technische Lebenszeichen-, Nachweis- und KeepAlive-Verfahren; historische konkrete Gültigkeitsfristen sind nicht überliefert.
 
 ## Plattform und Produkt
 
@@ -44,4 +45,23 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Diskutierte Vorschläge – nicht beschlossen
 
-Tombstones, digitale Signaturen, kryptografische Identitäten, Löschbestätigungen regelkonformer Clients und aggregierte Überwachung von Löschvorgängen sind zu bewertende Vorschläge. Konkrete Schlüsselverwaltung, Kryptografie, Replikationsstrategie und Gültigkeitsintervalle sind ebenfalls nicht festgelegt. Entscheidungen benötigen Sicherheits-/Datenschutzbewertung, nachvollziehbare Begründung und gegebenenfalls ein Proposed ADR.
+Tombstones, digitale Signaturen, kryptografische Identitäten, Löschbestätigungen regelkonformer Clients und aggregierte Überwachung von Löschvorgängen sind zu bewertende Vorschläge. Konkrete Schlüsselverwaltung, Kryptografie, Replikationsstrategie und technische Lebenszeichen-/Nachweisintervalle sind ebenfalls nicht festgelegt. Die fachlichen 180-Tage- und sieben Tage-Fristen sind hingegen durch ADR-041 entschieden. Entscheidungen benötigen Sicherheits-/Datenschutzbewertung, nachvollziehbare Begründung und gegebenenfalls ein Proposed ADR.
+
+## Nach der Produktübergabe vom 24./25. Dezember 2026 zu ergänzende technische Fragen
+
+- P2P-Transport, NAT-Traversal, Signaling, Push-/Hintergrundstrategie, Relay-Zulassung und flüchtige Pufferung.
+- Identität, Authentifizierung, Gerätewechsel, Schlüssel, Gültigkeitsnachweise und server-/gerätespezifische Berechtigungsprüfung.
+- Discovery-Reichweite außerhalb des 50-m-Bereichs, Metadaten, Karten-/Suchprojektion und Manipulationsschutz des Abruforts.
+- Unterhaltungskennung, gemeinsamer Ortsanker, Aufbewahrung und Verweise nach Wegfall des ersten Pee.
+- Stichtagssemantik für Sammelabrufe, verspätete Metadaten und gleichzeitige Veröffentlichungen.
+- Statusabgleich, Cache, Weitergabe bei veraltetem Prüfstatus und nicht erreichbare Gültigkeitsdienste.
+- Zustände beim Inaktivitätsablauf und bei Rückkehr des Autors; kein Reaktivieren terminal widerrufener Pees.
+- Accountlöschung bei Pees mit Ausnahme vom Inaktivitätsablauf.
+- Speichergrenzen, lokale Entfernung, Eviction und Verlust einer Kopie.
+- Anzahl und Änderung von Reaktionen, Reaktionsauswahl, Metadaten und Autor-Inaktivität.
+- Granularität der Beziehungssichtbarkeit, Verbindungsbestätigung und Beziehungen beim Blockieren/Entsperren.
+- Aktivitätshinweis als Kennzeichen oder mit Anzahl, Frequenz und Hintergrundmechanik.
+- Moderation und Meldung missbräuchlicher Inhalte für die geschlossene externe TestFlight-Beta.
+- Aboprodukte, Store-Review, kosmetische Veröffentlichung, Abo-Endzustände und Zahlungswiederherstellung.
+- Datenschutz- und Einwilligungsprüfung der Profilgestaltungsstatistik und anderer Metadatenflüsse.
+- Gamification über freiwillige kosmetische Anerkennung hinaus.

@@ -26,11 +26,11 @@ Deshalb habe ich mich bereits früh in der Entwicklung dafür entschieden, Place
 
 Vertrauen soll nicht allein auf einem Versprechen beruhen. Öffentlich einsehbarer Code allein beweist aber weder die Sicherheit der Anwendung noch, dass ein betriebenes Backend diesem Code entspricht.
 
-Placessenger entsteht als persönliches Projekt, das ich mit Unterstützung von KI-Agenten entwickle. Die Entscheidung für Open Source habe ich am 22. Dezember 2026 getroffen, als der erste funktionsfähige iOS-Prototyp existierte und das Backend gerade seine ersten Grundlagen erhielt. Die öffentliche Freigabe bereite ich noch vor.
+Placessenger entsteht als persönliches Projekt, das ich mit Unterstützung von KI-Agenten entwickle. Die Entscheidung für Open Source habe ich am 22. Dezember 2026 getroffen, als der erste funktionsfähige iOS-Prototyp existierte und das Backend gerade seine ersten Grundlagen erhielt. Das Repository ist öffentlich zugänglich.
 
 ## Lizenz
 
-Für den eigenen Projektcode habe ich die [GNU AGPL v3](LICENSE) (`AGPL-3.0-only`) gewählt. Rechte und Lizenzbedingungen von Drittbestandteilen bleiben unberührt. Das Repository ist noch nicht öffentlich.
+Für den eigenen Projektcode habe ich die [GNU AGPL v3](LICENSE) (`AGPL-3.0-only`) gewählt. Rechte und Lizenzbedingungen von Drittbestandteilen bleiben unberührt.
 
 ## Was bisher funktioniert
 

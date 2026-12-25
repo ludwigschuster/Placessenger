@@ -29,6 +29,13 @@ ADRs halten Architekturentscheidungen nachvollziehbar fest. Historische Beschlü
 | ADR-034 | Lokale Persistenz und Backup-Verhalten | Accepted | [034](ADR-034-local-pee-persistence-and-backup.md) |
 | ADR-035 | Backend-Technologie und Infrastrukturstrategie | Accepted | [035](ADR-035-backend-technology-and-infrastructure.md) |
 | ADR-036 | Open Source und Lizenzierung | Accepted | [036](ADR-036-open-source-licensing.md) |
+| ADR-037 | Freiwillige Unterstützung und kosmetische Anerkennung | Accepted | [037](ADR-037-support-model-and-cosmetics.md) |
+| ADR-038 | Aggregierte Statistik der Profilgestaltung | Accepted | [038](ADR-038-profile-design-statistics.md) |
+| ADR-039 | Räumliche Discovery und ausstehende Abrufe | Accepted | [039](ADR-039-spatial-discovery-and-pending-downloads.md) |
+| ADR-040 | Beziehungen, Öffentlichkeit und beidseitige Blockierung | Accepted | [040](ADR-040-social-relations-and-blocking.md) |
+| ADR-041 | Autorenlebenszeichen, Gültigkeit und Offline-Prüfung | Accepted | [041](ADR-041-authorship-validity-and-offline.md) |
+| ADR-042 | Unterhaltungen, Antwort-Pees, Reaktionen und Aktivität | Accepted | [042](ADR-042-conversations-reactions-and-activity.md) |
+| ADR-043 | Erste vernetzte iOS-Nutzungsversion | Accepted | [043](ADR-043-first-ios-connected-version.md) |
 
 ## Historische Lücken
 
