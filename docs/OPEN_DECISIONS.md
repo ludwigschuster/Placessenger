@@ -4,7 +4,7 @@ Hier dokumentierte Punkte sind **Open**. Sie sind nicht durch diese Liste entsch
 
 ## Fachmodell und Speicherung
 
-- Die fachlichen Freigaben aus ADR-039 bis ADR-042 sind Teil des Zielmodells: 50-m-Abruf, feste Gesprächsorte, 180-Tage-Standard, veränderliche Ausnahme pro Pee, sieben Tage Offline-Prüfung und öffentliche Pees sind entschieden. Open bleiben ausschließlich konkrete Datenfelder, Nachweise, Zustandsübergänge und Nebenläufigkeit.
+- Die fachlichen Freigaben aus ADR-039 bis ADR-042 sind Teil des Zielmodells: 50-m-Abruf, feste Gesprächsorte, 180-Tage-Standard, veränderliche Ausnahme pro Pee, sieben Tage Offline-Prüfung und öffentliche Pees sind entschieden. Die sozialen Grundregeln aus ADR-040 einschließlich einseitigem Folgen, bestätigten Verbindungen, öffentlichen Beziehungslisten, beidseitiger Blockierung und erhaltener Weiterverteilung vorhandener Kopien an berechtigte Dritte sind ebenfalls beschlossen. Offen bleiben bei diesen Beschlüssen ausschließlich konkrete technische und gestalterische Details wie Sichtbarkeitsgranularität, Darstellung, Synchronisierung und Zustandsübergänge.
 - Plattformübergreifendes Feld-/Serialisierungsformat und Versionierung des in ADR-032 festgelegten Domain Models; Discovery-Metadatenprojektion und Identität über die Installationsgrenze hinaus.
 - Versionierte Persistenzmigrationen, Speichergrenzen, Retention und Lösch-/Eviction-Verhalten; die iOS-Technologie und der Backup-Ausschluss sind in ADR-034 entschieden.
 - Nachrichten-/Metadatenformate, Serialisierung, Schemaevolution und Genauigkeit von Discovery-Geodaten.
